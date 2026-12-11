@@ -294,8 +294,9 @@ public sealed class CrossLanguageAlignmentTests : IDisposable
         string s09Dir = Path.Combine(_rootDir, "s09b");
         SyntheticFixtureGenerator.GenerateS09Fixtures(s09Dir);
 
-        // comparison-complex contains a move revision, which cannot be
-        // auto-projected, so comparison-only mode must block entirely.
+        // comparison-complex contains an unpaired moveFrom range (no
+        // matching moveTo), which cannot be auto-projected, so
+        // comparison-only mode must block entirely.
         AlignmentReport report = BuildUseCase().CompareAndAlign(new CompareAndAlignRequest(
             OldZhPath: null,
             NewZhPath: null,
@@ -305,6 +306,30 @@ public sealed class CrossLanguageAlignmentTests : IDisposable
         Assert.True(report.HasBlockingItems);
         Assert.Contains(BlockReason.UnsupportedRevision, report.GlobalBlockReasons);
         Assert.Empty(report.Items);
+    }
+
+
+    [Fact]
+    public void AnchorAlignment_InsertedEnglishSection_StillLocatesCorrectOldEn()
+    {
+        string dir = Path.Combine(_rootDir, "s12-anchor");
+        SyntheticFixtureGenerator.GenerateAnchorFixtures(dir);
+
+        AlignmentReport report = BuildUseCase().CompareAndAlign(new CompareAndAlignRequest(
+            OldZhPath: Path.Combine(dir, "old_zh.docx"),
+            NewZhPath: Path.Combine(dir, "new_zh.docx"),
+            OldEnPath: Path.Combine(dir, "old_en.docx")));
+
+        // old_en has two extra front paragraphs, so the revenue paragraph
+        // is p[4] in English but p[2] in Chinese; parallel position would
+        // land on the English heading. Anchors (113/2024, 50/5.0, 12.5, AI)
+        // must locate p[4].
+        AlignmentCandidate modified = Assert.Single(report.Items, i => i.Kind == DiffKind.Modified);
+        Assert.Contains(modified.NewZhBlocks, b => b.Text.Contains("56億元", StringComparison.Ordinal));
+        Assert.Equal(AlignmentStatus.AutoReady, modified.Status);
+        Assert.True(modified.CanAutoEmitPatch);
+        Assert.NotNull(modified.ProposedPatchLocator);
+        Assert.Equal("/w:document/w:body/w:p[4]", modified.ProposedPatchLocator!.StructuralPath);
     }
 
     private CrossLanguageAlignmentUseCase BuildUseCase() =>

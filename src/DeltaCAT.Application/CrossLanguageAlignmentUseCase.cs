@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
 using DeltaCAT.Domain;
 
 namespace DeltaCAT.Application;
@@ -439,13 +440,13 @@ public sealed class CrossLanguageAlignmentUseCase(
         var newDupHashes = CountHashes(newZh);
         var enDupHashes = CountHashes(oldEnActive);
 
-        // old_en counterpart by parallel source position; routed-out or
-        // excluded English blocks have no body-alignment counterpart.
-        DiffBlockRef? EnAt(int sourceIndex) =>
-            sourceIndex >= 0 && sourceIndex < oldEnAll.Count &&
-            !oldEnAll[sourceIndex].IsExcluded && !oldEnAll[sourceIndex].IsRoutedOut
-                ? oldEnAll[sourceIndex].Ref
-                : null;
+        // old_en counterpart by anchor alignment (numbers, latin terms,
+        // heading level, length ratio) with monotonic sequence matching,
+        // not parallel position: inserted/removed sections in either
+        // language must not shift every later counterpart.
+        Dictionary<int, EnAnchor> enAnchors = BuildEnAnchorMap(oldZh, oldEnActive);
+        EnAnchor? AnchorForOld(int oldIdx) => enAnchors.GetValueOrDefault(oldIdx);
+        DiffBlockRef? EnForOld(int oldIdx) => AnchorForOld(oldIdx)?.Ref;
 
         // Context signature: heading plus neighbouring active block hashes.
         string ContextSignature(List<DiffBlockRef> list, int idx) =>
@@ -492,7 +493,7 @@ public sealed class CrossLanguageAlignmentUseCase(
             foreach (int j in newIdxs.Where(j => !matchedNew.Contains(j)))
             {
                 matchedNew.Add(j);
-                DiffBlockRef? enMatch = EnAt(newZhIx[j].SourceIndex);
+                DiffBlockRef? enMatch = oldIdxs.Count > 0 ? EnForOld(oldIdxs[0]) : null;
                 items.Add(new AlignmentCandidate(
                     Guid.NewGuid(),
                     DiffKind.Blocked,
@@ -546,7 +547,7 @@ public sealed class CrossLanguageAlignmentUseCase(
         {
             DiffBlockRef oz = oldZh[oldIdx];
             DiffBlockRef nz = newZh[newIdx];
-            DiffBlockRef? oe = EnAt(oldZhIx[oldIdx].SourceIndex);
+            DiffBlockRef? oe = EnForOld(oldIdx);
 
             bool outOfOrder = !lisOldIndices.Contains(oldIdx);
             int moveThreshold = Math.Max(2, oldZh.Count / 10);
@@ -614,7 +615,7 @@ public sealed class CrossLanguageAlignmentUseCase(
                     consumedOld.Add(oi);
                     consumedNew.Add(nj1);
                     consumedNew.Add(nj2);
-                    DiffBlockRef? oe = EnAt(oldZhIx[oi].SourceIndex);
+                    DiffBlockRef? oe = EnForOld(oi);
                     items.Add(new AlignmentCandidate(
                         Guid.NewGuid(),
                         DiffKind.Split,
@@ -653,8 +654,8 @@ public sealed class CrossLanguageAlignmentUseCase(
                     consumedOld.Add(oi2);
                     consumedNew.Add(nj);
                     var oeList = new List<DiffBlockRef>();
-                    if (EnAt(oldZhIx[oi1].SourceIndex) is DiffBlockRef oe1) oeList.Add(oe1);
-                    if (EnAt(oldZhIx[oi2].SourceIndex) is DiffBlockRef oe2) oeList.Add(oe2);
+                    if (EnForOld(oi1) is DiffBlockRef oe1) oeList.Add(oe1);
+                    if (EnForOld(oi2) is DiffBlockRef oe2) oeList.Add(oe2);
 
                     items.Add(new AlignmentCandidate(
                         Guid.NewGuid(),
@@ -709,7 +710,12 @@ public sealed class CrossLanguageAlignmentUseCase(
 
                 DiffBlockRef oz = oldZh[oi];
                 DiffBlockRef nz = newZh[bestNew];
-                DiffBlockRef? oe = EnAt(oldZhIx[oi].SourceIndex);
+                EnAnchor? anchor = AnchorForOld(oi);
+                DiffBlockRef? oe = anchor?.Ref;
+                double enConfidence = anchor?.Confidence ?? 0.0;
+                double combinedConfidence = oe is not null
+                    ? Math.Round(0.6 * bestScore + 0.4 * enConfidence, 3)
+                    : Math.Round(bestScore, 3);
                 bool enUnique = oe is not null && enDupHashes.GetValueOrDefault(oe.TextHash) == 1;
 
                 if (oe is not null && !enUnique)
@@ -718,8 +724,8 @@ public sealed class CrossLanguageAlignmentUseCase(
                         Guid.NewGuid(),
                         DiffKind.Blocked,
                         AlignmentStatus.Blocked,
-                        Math.Round(bestScore, 3),
-                        "StructuralOrdinalAnchor",
+                        combinedConfidence,
+                        "AnchorAlignedOldEn",
                         [oz],
                         [nz],
                         [oe],
@@ -728,19 +734,21 @@ public sealed class CrossLanguageAlignmentUseCase(
                         CanAutoEmitPatch: false,
                         ProposedPatchLocator: null));
                 }
-                else if (oe is not null && bestScore >= autoReadyThreshold)
+                else if (oe is not null &&
+                         ((bestScore >= autoReadyThreshold && enConfidence >= 0.45) ||
+                          (bestScore >= 0.62 && enConfidence >= 0.72)))
                 {
                     items.Add(new AlignmentCandidate(
                         Guid.NewGuid(),
                         DiffKind.Modified,
                         AlignmentStatus.AutoReady,
-                        Math.Round(bestScore, 3),
-                        "StructuralOrdinalAndBigram",
+                        combinedConfidence,
+                        "AnchorAlignedModified",
                         [oz],
                         [nz],
                         [oe],
                         BlockReason.None,
-                        "High-confidence unique 1:1 modification aligned to old_en.",
+                        $"Unique 1:1 modification; old_en located by anchor alignment (anchor confidence {enConfidence:0.00}).",
                         CanAutoEmitPatch: true,
                         ProposedPatchLocator: new BlockLocator("/word/document.xml", oe.StructuralPath, oe.TextHash, oe.ContextHash)));
                 }
@@ -750,13 +758,13 @@ public sealed class CrossLanguageAlignmentUseCase(
                         Guid.NewGuid(),
                         DiffKind.Modified,
                         AlignmentStatus.NeedsReview,
-                        Math.Round(bestScore, 3),
+                        combinedConfidence,
                         "LowConfidence1To1",
                         [oz],
                         [nz],
                         oe is not null ? [oe] : [],
                         BlockReason.LowConfidenceRequiresReview,
-                        "Alignment confidence below auto-ready threshold; manual review required.",
+                        $"Alignment confidence below auto-ready threshold (zh similarity {bestScore:0.00}, old_en anchor confidence {enConfidence:0.00}); manual review required.",
                         CanAutoEmitPatch: false,
                         ProposedPatchLocator: null));
                 }
@@ -766,7 +774,7 @@ public sealed class CrossLanguageAlignmentUseCase(
         // Remaining unmatched -> Deleted (oldZh) and Added (newZh).
         foreach (int oi in leftOld.Where(i => !consumedOld.Contains(i)))
         {
-            DiffBlockRef? oe = EnAt(oldZhIx[oi].SourceIndex);
+            DiffBlockRef? oe = EnForOld(oi);
             items.Add(new AlignmentCandidate(
                 Guid.NewGuid(),
                 DiffKind.Deleted,
@@ -798,6 +806,240 @@ public sealed class CrossLanguageAlignmentUseCase(
                 CanAutoEmitPatch: false,
                 ProposedPatchLocator: null));
         }
+    }
+
+
+    private sealed record EnAnchor(DiffBlockRef Ref, double Confidence, double Score);
+
+    private sealed record AnchorFeatures(
+        HashSet<string> Numbers,
+        HashSet<string> LatinTokens,
+        bool IsHeading,
+        int HeadingLevel,
+        int Length,
+        int SentenceEnds);
+
+    private static readonly HashSet<string> LatinStopwords = new(StringComparer.Ordinal)
+    {
+        "the", "and", "for", "with", "from", "that", "this", "are", "was", "were",
+        "has", "have", "its", "per", "year", "company", "nt", "million", "billion",
+    };
+
+    private static AnchorFeatures ExtractAnchorFeatures(DiffBlockRef block)
+    {
+        var numbers = new HashSet<string>(StringComparer.Ordinal);
+        foreach (Match match in Regex.Matches(block.Text, @"\d[\d,]*(?:\.\d+)?%?"))
+        {
+            string raw = match.Value.TrimEnd('%').Replace(",", string.Empty);
+            if (!double.TryParse(raw, System.Globalization.NumberStyles.Any,
+                    System.Globalization.CultureInfo.InvariantCulture, out double value))
+            {
+                continue;
+            }
+            numbers.Add(CanonicalNumber(value));
+            // ROC year (113) vs AD year (2024) in the English version.
+            if (value is >= 80 and <= 130 && value == Math.Floor(value))
+            {
+                numbers.Add(CanonicalNumber(value + 1911));
+            }
+            // Chinese 億 vs English billion scaling (50億元 = NT$5.0 billion).
+            if (value >= 10)
+            {
+                numbers.Add(CanonicalNumber(value / 10.0));
+            }
+        }
+
+        var latin = new HashSet<string>(StringComparer.Ordinal);
+        foreach (Match match in Regex.Matches(block.Text, @"[A-Za-z][A-Za-z0-9&.-]{1,}"))
+        {
+            string token = match.Value.Trim('.', '-').ToLowerInvariant();
+            if (token.Length >= 2 && !LatinStopwords.Contains(token))
+            {
+                latin.Add(token);
+            }
+        }
+
+        bool isHeading = !string.IsNullOrWhiteSpace(block.StyleId) &&
+                         block.StyleId.StartsWith("Heading", StringComparison.OrdinalIgnoreCase);
+        int level = 0;
+        if (isHeading && block.StyleId!.Length > 7 && char.IsDigit(block.StyleId[7]))
+        {
+            level = block.StyleId[7] - '0';
+        }
+
+        int sentenceEnds = block.Text.Count(c => c is '。' or '.' or '；' or ';');
+        return new AnchorFeatures(numbers, latin, isHeading, level, block.Text.Length, sentenceEnds);
+    }
+
+    private static string CanonicalNumber(double value) =>
+        value.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
+
+    private static double AnchorScore(AnchorFeatures zh, AnchorFeatures en, double positionDelta)
+    {
+        double score = 0.0;
+
+        if (zh.IsHeading && en.IsHeading)
+        {
+            score += 0.9 + (zh.HeadingLevel == en.HeadingLevel ? 0.3 : 0.0);
+        }
+        else if (zh.IsHeading != en.IsHeading)
+        {
+            score -= 1.2;
+        }
+
+        int sharedNumbers = zh.Numbers.Count(en.Numbers.Contains);
+        if (sharedNumbers > 0)
+        {
+            score += 0.55 * Math.Min(sharedNumbers, 3);
+            int union = zh.Numbers.Count + en.Numbers.Count - sharedNumbers;
+            if (union > 0)
+            {
+                score += 0.4 * sharedNumbers / union;
+            }
+        }
+        else if (zh.Numbers.Count > 0 && en.Numbers.Count > 0)
+        {
+            score -= 0.7;
+        }
+
+        int sharedLatin = zh.LatinTokens.Count(en.LatinTokens.Contains);
+        if (sharedLatin > 0)
+        {
+            score += 0.5 * Math.Min(sharedLatin, 2);
+        }
+        else if (zh.LatinTokens.Count > 0 && en.LatinTokens.Count > 0)
+        {
+            score -= 0.3;
+        }
+
+        if (!zh.IsHeading && zh.Length > 0 && en.Length > 0)
+        {
+            double ratio = (double)en.Length / zh.Length;
+            double logDelta = Math.Log(ratio / 2.4);
+            score += 0.5 * Math.Exp(-(logDelta * logDelta) / (2 * 0.55 * 0.55)) - 0.1;
+        }
+
+        score -= 0.08 * Math.Min(Math.Abs(zh.SentenceEnds - en.SentenceEnds), 4);
+        score -= 0.15 * Math.Abs(positionDelta);
+        return score;
+    }
+
+    // Monotonic (order-preserving) banded alignment of old_zh body blocks
+    // to old_en body blocks. Gaps absorb sections present in only one
+    // language; weak or ambiguous matches keep low confidence so callers
+    // fail closed to NeedsReview instead of blindly patching.
+    private static Dictionary<int, EnAnchor> BuildEnAnchorMap(
+        List<DiffBlockRef> oldZh,
+        List<DiffBlockRef> oldEn)
+    {
+        var result = new Dictionary<int, EnAnchor>();
+        int n = oldZh.Count;
+        int m = oldEn.Count;
+        if (n == 0 || m == 0)
+        {
+            return result;
+        }
+
+        AnchorFeatures[] zhFeatures = oldZh.Select(ExtractAnchorFeatures).ToArray();
+        AnchorFeatures[] enFeatures = oldEn.Select(ExtractAnchorFeatures).ToArray();
+        double ScoreAt(int i, int j) => AnchorScore(
+            zhFeatures[i], enFeatures[j],
+            (n > 1 ? (double)i / (n - 1) : 0) - (m > 1 ? (double)j / (m - 1) : 0));
+
+        int band = Math.Clamp(Math.Abs(n - m) + 80, 80, 320);
+        int width = 2 * band + 1;
+        const double gapPenalty = -0.6;
+        const double negInf = -1e18;
+        var dp = new double[n + 1, width];
+        var back = new byte[n + 1, width]; // 1=match 2=skipZh 3=skipEn
+        for (int i = 0; i <= n; i++)
+        {
+            for (int k = 0; k < width; k++)
+            {
+                dp[i, k] = negInf;
+            }
+        }
+        int Col(int i, int j) => j - i + band;
+        bool InBand(int i, int j) => j >= 0 && j <= m && Math.Abs(j - i) <= band;
+
+        dp[0, Col(0, 0)] = 0;
+        for (int i = 0; i <= n; i++)
+        {
+            for (int j = Math.Max(0, i - band); j <= Math.Min(m, i + band); j++)
+            {
+                double current = dp[i, Col(i, j)];
+                if (current <= negInf / 2)
+                {
+                    continue;
+                }
+                if (i < n && j < m && InBand(i + 1, j + 1))
+                {
+                    double s = ScoreAt(i, j);
+                    if (s > -0.35 && current + s > dp[i + 1, Col(i + 1, j + 1)])
+                    {
+                        dp[i + 1, Col(i + 1, j + 1)] = current + s;
+                        back[i + 1, Col(i + 1, j + 1)] = 1;
+                    }
+                }
+                if (i < n && InBand(i + 1, j) && current + gapPenalty > dp[i + 1, Col(i + 1, j)])
+                {
+                    dp[i + 1, Col(i + 1, j)] = current + gapPenalty;
+                    back[i + 1, Col(i + 1, j)] = 2;
+                }
+                if (j < m && InBand(i, j + 1) && current + gapPenalty > dp[i, Col(i, j + 1)])
+                {
+                    dp[i, Col(i, j + 1)] = current + gapPenalty;
+                    back[i, Col(i, j + 1)] = 3;
+                }
+            }
+        }
+
+        if (!InBand(n, m) || dp[n, Col(n, m)] <= negInf / 2)
+        {
+            return result;
+        }
+
+        int ci = n;
+        int cj = m;
+        while (ci > 0 || cj > 0)
+        {
+            byte step = back[ci, Col(ci, cj)];
+            if (step == 1 && ci > 0 && cj > 0)
+            {
+                int i = ci - 1;
+                int j = cj - 1;
+                double s = ScoreAt(i, j);
+                double bestAlternative = double.NegativeInfinity;
+                for (int jj = Math.Max(0, j - 15); jj <= Math.Min(m - 1, j + 15); jj++)
+                {
+                    if (jj != j)
+                    {
+                        bestAlternative = Math.Max(bestAlternative, ScoreAt(i, jj));
+                    }
+                }
+                double margin = double.IsNegativeInfinity(bestAlternative)
+                    ? 1.0
+                    : Math.Min(s - bestAlternative, 1.0);
+                double confidence = Math.Clamp(0.35 + 0.28 * s + 0.25 * margin, 0.05, 0.98);
+                result[i] = new EnAnchor(oldEn[j], Math.Round(confidence, 3), Math.Round(s, 3));
+                ci--;
+                cj--;
+            }
+            else if (step == 2 && ci > 0)
+            {
+                ci--;
+            }
+            else if (step == 3 && cj > 0)
+            {
+                cj--;
+            }
+            else
+            {
+                break; // unreachable state; fail closed with partial map
+            }
+        }
+
+        return result;
     }
 
     private static Dictionary<string, int> CountHashes(List<DiffBlockRef> list)

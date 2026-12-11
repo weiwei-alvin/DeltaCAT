@@ -76,6 +76,16 @@ public static class SyntheticFixtureGenerator
             all[$"p0-009/{kv.Key}"] = kv.Value;
         }
 
+        foreach (var kv in GenerateMoveFixtures(Path.Combine(syntheticRootDir, "s11-move")))
+        {
+            all[$"s11-move/{kv.Key}"] = kv.Value;
+        }
+
+        foreach (var kv in GenerateAnchorFixtures(Path.Combine(syntheticRootDir, "s12-anchor")))
+        {
+            all[$"s12-anchor/{kv.Key}"] = kv.Value;
+        }
+
         return all;
     }
 
@@ -528,6 +538,87 @@ public static class SyntheticFixtureGenerator
             "<w:ins w:id=\"2\" w:author=\"Reviewer\" w:date=\"2026-01-01T00:00:00Z\"><w:r><w:t>2025</w:t></w:r></w:ins>" +
             "<w:r><w:t>年度營收為新台幣999億元。</w:t></w:r>" +
             "</w:p>");
+
+        return FinalizeFixtureDirectory(outputDirectory);
+    }
+
+
+    // Paired move ranges (Word encoding: range markers + moveFrom/moveTo
+    // containers sharing a range name), a range spanning paragraphs, and
+    // an unpaired moveFrom range that must stay blocking.
+    public static IReadOnlyDictionary<string, string> GenerateMoveFixtures(string outputDirectory)
+    {
+        Directory.CreateDirectory(outputDirectory);
+        const string author = "w:author=\"Reviewer\" w:date=\"2026-01-01T00:00:00Z\"";
+
+        // Clause moved from paragraph 1 to paragraph 3.
+        WriteBodyDocx(
+            Path.Combine(outputDirectory, "comparison-move.docx"),
+            "<w:p><w:r><w:t xml:space=\"preserve\">Intro. </w:t></w:r>" +
+            $"<w:moveFromRangeStart w:id=\"1\" w:name=\"moveA\" {author}/>" +
+            $"<w:moveFrom w:id=\"2\" {author}><w:r><w:t>Moved clause about AI governance.</w:t></w:r></w:moveFrom>" +
+            "<w:moveFromRangeEnd w:id=\"1\"/></w:p>" +
+            "<w:p><w:r><w:t>Middle paragraph stays.</w:t></w:r></w:p>" +
+            "<w:p><w:r><w:t xml:space=\"preserve\">Closing. </w:t></w:r>" +
+            $"<w:moveToRangeStart w:id=\"3\" w:name=\"moveA\" {author}/>" +
+            $"<w:moveTo w:id=\"4\" {author}><w:r><w:t>Moved clause about AI governance.</w:t></w:r></w:moveTo>" +
+            "<w:moveToRangeEnd w:id=\"3\"/></w:p>");
+
+        // Range spanning two paragraphs moved after a third paragraph.
+        WriteBodyDocx(
+            Path.Combine(outputDirectory, "comparison-move-span.docx"),
+            "<w:p>" +
+            $"<w:moveFromRangeStart w:id=\"1\" w:name=\"moveB\" {author}/>" +
+            $"<w:moveFrom w:id=\"2\" {author}><w:r><w:t>First moved paragraph.</w:t></w:r></w:moveFrom></w:p>" +
+            $"<w:p><w:moveFrom w:id=\"3\" {author}><w:r><w:t>Second moved paragraph.</w:t></w:r></w:moveFrom>" +
+            "<w:moveFromRangeEnd w:id=\"1\"/></w:p>" +
+            "<w:p><w:r><w:t>Anchor paragraph stays.</w:t></w:r></w:p>" +
+            "<w:p>" +
+            $"<w:moveToRangeStart w:id=\"4\" w:name=\"moveB\" {author}/>" +
+            $"<w:moveTo w:id=\"5\" {author}><w:r><w:t>First moved paragraph.</w:t></w:r></w:moveTo></w:p>" +
+            $"<w:p><w:moveTo w:id=\"6\" {author}><w:r><w:t>Second moved paragraph.</w:t></w:r></w:moveTo>" +
+            "<w:moveToRangeEnd w:id=\"4\"/></w:p>");
+
+        // moveFrom range with no matching moveTo: fail closed.
+        WriteBodyDocx(
+            Path.Combine(outputDirectory, "comparison-move-unpaired.docx"),
+            "<w:p><w:r><w:t xml:space=\"preserve\">Intro. </w:t></w:r>" +
+            $"<w:moveFromRangeStart w:id=\"1\" w:name=\"moveC\" {author}/>" +
+            $"<w:moveFrom w:id=\"2\" {author}><w:r><w:t>Orphan moved clause.</w:t></w:r></w:moveFrom>" +
+            "<w:moveFromRangeEnd w:id=\"1\"/></w:p>");
+
+        return FinalizeFixtureDirectory(outputDirectory);
+    }
+
+    // old_en carries an extra front section absent from old_zh, so parallel
+    // position mapping lands on the wrong English paragraph; numeric and
+    // latin anchors must still locate the correct counterpart.
+    public static IReadOnlyDictionary<string, string> GenerateAnchorFixtures(string outputDirectory)
+    {
+        Directory.CreateDirectory(outputDirectory);
+
+        WriteDocxWithNumberingAndStyles(
+            Path.Combine(outputDirectory, "old_zh.docx"),
+            "    <w:p><w:pPr><w:pStyle w:val=\"Heading1\"/></w:pPr><w:r><w:t>壹、營運概況</w:t></w:r></w:p>\n" +
+            "    <w:p><w:r><w:t>113年度營業收入為新台幣50億元，毛利率為12.5%，AI產品線貢獻成長。</w:t></w:r></w:p>\n" +
+            "    <w:p><w:r><w:t>董事會共有9名董事，其中獨立董事3名，任期3年。</w:t></w:r></w:p>\n" +
+            "    <w:p><w:r><w:t>公司於民國88年成立，資本額為新台幣20億元。</w:t></w:r></w:p>\n");
+
+        WriteDocxWithNumberingAndStyles(
+            Path.Combine(outputDirectory, "new_zh.docx"),
+            "    <w:p><w:pPr><w:pStyle w:val=\"Heading1\"/></w:pPr><w:r><w:t>壹、營運概況</w:t></w:r></w:p>\n" +
+            "    <w:p><w:r><w:t>114年度營業收入為新台幣56億元，毛利率為13.0%，AI產品線貢獻大幅成長。</w:t></w:r></w:p>\n" +
+            "    <w:p><w:r><w:t>董事會共有9名董事，其中獨立董事3名，任期3年。</w:t></w:r></w:p>\n" +
+            "    <w:p><w:r><w:t>公司於民國88年成立，資本額為新台幣20億元。</w:t></w:r></w:p>\n");
+
+        WriteDocxWithNumberingAndStyles(
+            Path.Combine(outputDirectory, "old_en.docx"),
+            "    <w:p><w:pPr><w:pStyle w:val=\"Heading1\"/></w:pPr><w:r><w:t>Notice to Shareholders</w:t></w:r></w:p>\n" +
+            "    <w:p><w:r><w:t>This English version is provided for reference only; the Chinese version prevails in case of discrepancy.</w:t></w:r></w:p>\n" +
+            "    <w:p><w:pPr><w:pStyle w:val=\"Heading1\"/></w:pPr><w:r><w:t>I. Operational Overview</w:t></w:r></w:p>\n" +
+            "    <w:p><w:r><w:t>2024 operating revenue was NT$5.0 billion with a gross margin of 12.5%, driven by the AI product line.</w:t></w:r></w:p>\n" +
+            "    <w:p><w:r><w:t>The board comprises 9 directors, including 3 independent directors, each serving a 3-year term.</w:t></w:r></w:p>\n" +
+            "    <w:p><w:r><w:t>Founded in 1999, the Company has share capital of NT$2.0 billion.</w:t></w:r></w:p>\n");
 
         return FinalizeFixtureDirectory(outputDirectory);
     }

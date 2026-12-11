@@ -157,4 +157,56 @@ public sealed class DocxInventoryAndProjectionsTests : IDisposable
         Assert.Equal(before.Sha256, after.Sha256);
         Assert.Equal(before.LastWriteTimeUtc, after.LastWriteTimeUtc);
     }
+
+    [Fact]
+    public void S11_PairedMoveRange_ProjectsOriginalAndLatest()
+    {
+        string dir = Path.Combine(_rootDir, "s11-move");
+        SyntheticFixtureGenerator.GenerateMoveFixtures(dir);
+        var projector = new OpenXmlRevisionProjector(_safety, _hasher);
+
+        RevisionProjectionResult projection = projector.ProjectRevisions(
+            Path.Combine(dir, "comparison-move.docx"));
+
+        Assert.False(projection.HasBlockingRevisions);
+        Assert.Equal("Intro. Moved clause about AI governance.", projection.Blocks[0].OriginalText);
+        Assert.Equal("Intro. ", projection.Blocks[0].LatestText);
+        Assert.Equal("Closing. ", projection.Blocks[2].OriginalText);
+        Assert.Equal("Closing. Moved clause about AI governance.", projection.Blocks[2].LatestText);
+    }
+
+    [Fact]
+    public void S11_MoveRangeSpanningParagraphs_ProjectsOriginalAndLatest()
+    {
+        string dir = Path.Combine(_rootDir, "s11-move-span");
+        SyntheticFixtureGenerator.GenerateMoveFixtures(dir);
+        var projector = new OpenXmlRevisionProjector(_safety, _hasher);
+
+        RevisionProjectionResult projection = projector.ProjectRevisions(
+            Path.Combine(dir, "comparison-move-span.docx"));
+
+        Assert.False(projection.HasBlockingRevisions);
+        Assert.Equal("First moved paragraph.", projection.Blocks[0].OriginalText);
+        Assert.Equal(string.Empty, projection.Blocks[0].LatestText);
+        Assert.Equal("Second moved paragraph.", projection.Blocks[1].OriginalText);
+        Assert.Equal(string.Empty, projection.Blocks[1].LatestText);
+        Assert.Equal(string.Empty, projection.Blocks[3].OriginalText);
+        Assert.Equal("First moved paragraph.", projection.Blocks[3].LatestText);
+        Assert.Equal("Second moved paragraph.", projection.Blocks[4].LatestText);
+    }
+
+    [Fact]
+    public void S11_UnpairedMoveRange_FailsClosed()
+    {
+        string dir = Path.Combine(_rootDir, "s11-move-unpaired");
+        SyntheticFixtureGenerator.GenerateMoveFixtures(dir);
+        var projector = new OpenXmlRevisionProjector(_safety, _hasher);
+
+        RevisionProjectionResult projection = projector.ProjectRevisions(
+            Path.Combine(dir, "comparison-move-unpaired.docx"));
+
+        Assert.True(projection.HasBlockingRevisions);
+        Assert.Contains(projection.UnsupportedRevisions,
+            u => u.Kind == UnsupportedBoundaryKind.MoveRevision && u.IsBlocking);
+    }
 }
