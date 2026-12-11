@@ -324,16 +324,20 @@ public sealed class DocxSafetyInspector : IDocxSafetyInspector
                 {
                     string? targetMode = reader.GetAttribute("TargetMode");
                     string? target = reader.GetAttribute("Target");
+                    string? relType = reader.GetAttribute("Type");
 
-                    if (string.Equals(targetMode, "External", StringComparison.OrdinalIgnoreCase))
+                    bool isExternal = string.Equals(targetMode, "External", StringComparison.OrdinalIgnoreCase) ||
+                                      IsExternalTargetUri(target);
+
+                    // Plain hyperlinks are inert references, not loaded content:
+                    // allow hyperlink relationships to http/https/mailto targets.
+                    // Every other external relationship (attachedTemplate,
+                    // external image/object, altChunk, oleObject, ...) can make
+                    // Word fetch or embed outside content and stays blocked.
+                    if (isExternal && !IsAllowedHyperlink(relType, target))
                     {
                         reasons.Add(BlockReason.UnsafeExternalRelationship);
-                        details.Add($"External relationship blocked in '{normalizedPath}': Target='{target}'.");
-                    }
-                    else if (IsExternalTargetUri(target))
-                    {
-                        reasons.Add(BlockReason.UnsafeExternalRelationship);
-                        details.Add($"External relationship URI blocked in '{normalizedPath}': Target='{target}'.");
+                        details.Add($"External relationship blocked in '{normalizedPath}': Type='{relType}'.");
                     }
                 }
                 else if (isContentTypes &&
@@ -364,6 +368,19 @@ public sealed class DocxSafetyInspector : IDocxSafetyInspector
                 details.Add($"Malformed XML in '{normalizedPath}': {ex.Message}");
             }
         }
+    }
+
+    private static bool IsAllowedHyperlink(string? relType, string? target)
+    {
+        if (string.IsNullOrWhiteSpace(relType) ||
+            !relType.EndsWith("/hyperlink", StringComparison.OrdinalIgnoreCase) ||
+            string.IsNullOrWhiteSpace(target))
+        {
+            return false;
+        }
+
+        return Uri.TryCreate(target.Trim(), UriKind.Absolute, out Uri? uri) &&
+               uri.Scheme is "http" or "https" or "mailto";
     }
 
     private static bool IsExternalTargetUri(string? target)

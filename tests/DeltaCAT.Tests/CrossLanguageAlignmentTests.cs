@@ -263,6 +263,50 @@ public sealed class CrossLanguageAlignmentTests : IDisposable
         Assert.Equal("In 2024, the Company achieved steady operational growth.", afterEn.MainBodyBlocks[1].Text);
     }
 
+    [Fact]
+    public void ComparisonOnly_TrackedZhPlusOldEn_ListsModifiedParagraphs()
+    {
+        string s09Dir = Path.Combine(_rootDir, "s09");
+        SyntheticFixtureGenerator.GenerateS09Fixtures(s09Dir);
+        string comparison = Path.Combine(s09Dir, "comparison-matching.docx");
+        string oldEn = Path.Combine(s09Dir, "old_en.docx");
+
+        AlignmentReport report = BuildUseCase().CompareAndAlign(new CompareAndAlignRequest(
+            OldZhPath: null,
+            NewZhPath: null,
+            OldEnPath: oldEn,
+            ComparisonPath: comparison));
+
+        Assert.True(report.OldZhPresent);
+        Assert.Empty(report.GlobalBlockReasons);
+        Assert.Equal(Path.GetFullPath(comparison), report.NewZhPath);
+        AlignmentCandidate modified = Assert.Single(report.Items, i => i.Kind == DiffKind.Modified);
+        Assert.Contains(modified.OldZhBlocks, b => b.Text.Contains("100億元", StringComparison.Ordinal));
+        Assert.Contains(modified.NewZhBlocks, b => b.Text.Contains("120億元", StringComparison.Ordinal));
+        Assert.NotEmpty(modified.OldEnBlocks);
+    }
+
+    [Fact]
+    public void ComparisonOnly_BlockingRevisions_FailClosed()
+    {
+        string s04Dir = Path.Combine(_rootDir, "s04");
+        SyntheticFixtureGenerator.GenerateS04Fixtures(s04Dir);
+        string s09Dir = Path.Combine(_rootDir, "s09b");
+        SyntheticFixtureGenerator.GenerateS09Fixtures(s09Dir);
+
+        // comparison-complex contains a move revision, which cannot be
+        // auto-projected, so comparison-only mode must block entirely.
+        AlignmentReport report = BuildUseCase().CompareAndAlign(new CompareAndAlignRequest(
+            OldZhPath: null,
+            NewZhPath: null,
+            OldEnPath: Path.Combine(s09Dir, "old_en.docx"),
+            ComparisonPath: Path.Combine(s04Dir, "comparison-complex.docx")));
+
+        Assert.True(report.HasBlockingItems);
+        Assert.Contains(BlockReason.UnsupportedRevision, report.GlobalBlockReasons);
+        Assert.Empty(report.Items);
+    }
+
     private CrossLanguageAlignmentUseCase BuildUseCase() =>
         new(
             _hasher,

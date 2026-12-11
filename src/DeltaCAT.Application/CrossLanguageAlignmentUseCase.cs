@@ -1,10 +1,15 @@
+using System.Security.Cryptography;
+using System.Text;
 using DeltaCAT.Domain;
 
 namespace DeltaCAT.Application;
 
 public sealed record CompareAndAlignRequest(
     string? OldZhPath,
-    string NewZhPath,
+    // Null enables comparison-only mode: ComparisonPath (tracked-revision
+    // Chinese annual report) supplies old_zh via its reject projection and
+    // new_zh via its accept projection.
+    string? NewZhPath,
     string OldEnPath,
     string? ComparisonPath = null,
     IReadOnlyList<string>? ExcludeSectionPatterns = null,
@@ -18,7 +23,10 @@ public sealed class CrossLanguageAlignmentUseCase(
 {
     private sealed record IndexedBlock(
         DiffBlockRef Ref,
-        bool IsExcluded);
+        bool IsExcluded,
+        DocxBlockKind Kind,
+        int SourceIndex,
+        bool IsRoutedOut);
 
     public AlignmentReport CompareAndAlign(CompareAndAlignRequest request)
     {
@@ -29,74 +37,173 @@ public sealed class CrossLanguageAlignmentUseCase(
         var globalReasons = new List<BlockReason>();
         var warnings = new List<string>();
 
-        string newZhFull = Path.GetFullPath(request.NewZhPath);
+        bool comparisonOnly = string.IsNullOrWhiteSpace(request.NewZhPath);
+        string? newZhFull = comparisonOnly ? null : Path.GetFullPath(request.NewZhPath!);
         string oldEnFull = Path.GetFullPath(request.OldEnPath);
         string? oldZhFull = string.IsNullOrWhiteSpace(request.OldZhPath) ? null : Path.GetFullPath(request.OldZhPath);
         string? compFull = string.IsNullOrWhiteSpace(request.ComparisonPath) ? null : Path.GetFullPath(request.ComparisonPath);
+        // In comparison-only mode the tracked file is both baselines.
+        string reportNewZhPath = newZhFull ?? compFull ?? string.Empty;
+        string? reportOldZhPath = oldZhFull ?? (comparisonOnly ? compFull : null);
 
-        if (!CheckInputSafety(newZhFull, globalReasons, warnings) ||
+        if (comparisonOnly && compFull is null)
+        {
+            globalReasons.Add(BlockReason.MissingRequiredRole);
+            warnings.Add("new_zh is missing and no comparison (tracked-revision) document was supplied; nothing to align.");
+            return new AlignmentReport(
+                reportId, oldZhFull, oldZhFull is not null, reportNewZhPath, oldEnFull, compFull,
+                excludes, HasBlockingItems: true, Items: [],
+                GlobalBlockReasons: globalReasons.Distinct().ToArray(), Warnings: warnings);
+        }
+
+        if ((newZhFull is not null && !CheckInputSafety(newZhFull, globalReasons, warnings)) ||
             !CheckInputSafety(oldEnFull, globalReasons, warnings) ||
             (oldZhFull is not null && !CheckInputSafety(oldZhFull, globalReasons, warnings)) ||
             (compFull is not null && !CheckInputSafety(compFull, globalReasons, warnings)))
         {
             return new AlignmentReport(
-                reportId, oldZhFull, oldZhFull is not null, newZhFull, oldEnFull, compFull,
+                reportId, reportOldZhPath, reportOldZhPath is not null, reportNewZhPath, oldEnFull, compFull,
                 excludes, HasBlockingItems: true, Items: [],
                 GlobalBlockReasons: globalReasons.Distinct().ToArray(), Warnings: warnings);
         }
 
-        DocxStructureInventory newZhInv = inventoryReader.ReadInventory(newZhFull);
         DocxStructureInventory oldEnInv = inventoryReader.ReadInventory(oldEnFull);
         DocxStructureInventory? oldZhInv = oldZhFull is not null ? inventoryReader.ReadInventory(oldZhFull) : null;
+        IReadOnlyList<DocxBlock> newZhSourceBlocks;
+        IReadOnlyList<DocxBlock>? oldZhSourceBlocks = oldZhInv?.MainBodyBlocks;
 
-        if (compFull is not null)
+        if (comparisonOnly)
         {
-            RevisionProjectionResult compProj = revisionProjector.ProjectRevisions(compFull);
-            if (compProj.HasBlockingRevisions ||
-                !string.Equals(NormalizeBlocks(compProj.Blocks.Select(b => b.LatestText)),
-                               NormalizeBlocks(newZhInv.MainBodyBlocks.Select(b => b.Text)), StringComparison.Ordinal) ||
-                (oldZhInv is not null &&
-                 !string.Equals(NormalizeBlocks(compProj.Blocks.Select(b => b.OriginalText)),
-                                NormalizeBlocks(oldZhInv.MainBodyBlocks.Select(b => b.Text)), StringComparison.Ordinal)))
+            RevisionProjectionResult compProj = revisionProjector.ProjectRevisions(compFull!);
+            if (compProj.HasBlockingRevisions)
             {
-                globalReasons.Add(BlockReason.ContradictoryComparison);
-                warnings.Add("Comparison document contradicts source new_zh/old_zh content; auto-emission blocked.");
+                globalReasons.Add(BlockReason.UnsupportedRevision);
+                warnings.Add("Comparison document contains blocking revisions (e.g. move/section) that cannot be auto-projected; comparison-only alignment blocked.");
                 return new AlignmentReport(
-                    reportId, oldZhFull, oldZhInv is not null, newZhFull, oldEnFull, compFull,
+                    reportId, reportOldZhPath, OldZhPresent: true, reportNewZhPath, oldEnFull, compFull,
                     excludes, HasBlockingItems: true, Items: [],
                     GlobalBlockReasons: globalReasons.Distinct().ToArray(), Warnings: warnings);
             }
+
+            // Styles (headings) come from the comparison inventory; texts
+            // come from the accept/reject projections.
+            DocxStructureInventory compInv = inventoryReader.ReadInventory(compFull!);
+            Dictionary<string, string?> styleByPath = compInv.MainBodyBlocks
+                .GroupBy(b => b.StructuralPath, StringComparer.Ordinal)
+                .ToDictionary(g => g.Key, g => g.First().StyleId, StringComparer.Ordinal);
+
+            newZhSourceBlocks = ProjectedToBlocks(compProj, latest: true, styleByPath);
+            if (oldZhSourceBlocks is null)
+            {
+                oldZhSourceBlocks = ProjectedToBlocks(compProj, latest: false, styleByPath);
+            }
+            else if (!string.Equals(NormalizeBlocks(compProj.Blocks.Select(b => b.OriginalText)),
+                                    NormalizeBlocks(oldZhSourceBlocks.Select(b => b.Text)), StringComparison.Ordinal))
+            {
+                globalReasons.Add(BlockReason.ContradictoryComparison);
+                warnings.Add("Comparison document reject projection contradicts supplied old_zh; auto-emission blocked.");
+                return new AlignmentReport(
+                    reportId, reportOldZhPath, OldZhPresent: true, reportNewZhPath, oldEnFull, compFull,
+                    excludes, HasBlockingItems: true, Items: [],
+                    GlobalBlockReasons: globalReasons.Distinct().ToArray(), Warnings: warnings);
+            }
+
+            warnings.Add("Comparison-only mode: old_zh derived from reject projection, new_zh from accept projection of the tracked comparison document.");
+        }
+        else
+        {
+            DocxStructureInventory newZhInv = inventoryReader.ReadInventory(newZhFull!);
+            newZhSourceBlocks = newZhInv.MainBodyBlocks;
+
+            if (compFull is not null)
+            {
+                RevisionProjectionResult compProj = revisionProjector.ProjectRevisions(compFull);
+                if (compProj.HasBlockingRevisions ||
+                    !string.Equals(NormalizeBlocks(compProj.Blocks.Select(b => b.LatestText)),
+                                   NormalizeBlocks(newZhInv.MainBodyBlocks.Select(b => b.Text)), StringComparison.Ordinal) ||
+                    (oldZhInv is not null &&
+                     !string.Equals(NormalizeBlocks(compProj.Blocks.Select(b => b.OriginalText)),
+                                    NormalizeBlocks(oldZhInv.MainBodyBlocks.Select(b => b.Text)), StringComparison.Ordinal)))
+                {
+                    globalReasons.Add(BlockReason.ContradictoryComparison);
+                    warnings.Add("Comparison document contradicts source new_zh/old_zh content; auto-emission blocked.");
+                    return new AlignmentReport(
+                        reportId, oldZhFull, oldZhInv is not null, reportNewZhPath, oldEnFull, compFull,
+                        excludes, HasBlockingItems: true, Items: [],
+                        GlobalBlockReasons: globalReasons.Distinct().ToArray(), Warnings: warnings);
+                }
+            }
         }
 
-        List<IndexedBlock> newZhBlocks = IndexBlocks(newZhInv.MainBodyBlocks, excludes);
+        List<IndexedBlock> newZhBlocks = IndexBlocks(newZhSourceBlocks, excludes);
         List<IndexedBlock> oldEnBlocks = IndexBlocks(oldEnInv.MainBodyBlocks, excludes);
+        List<IndexedBlock> oldZhBlocks = oldZhSourceBlocks is not null
+            ? IndexBlocks(oldZhSourceBlocks, excludes)
+            : [];
+
+        int routedNew = newZhBlocks.Count(b => b.IsRoutedOut);
+        int routedOld = oldZhBlocks.Count(b => b.IsRoutedOut);
+        int routedEn = oldEnBlocks.Count(b => b.IsRoutedOut);
+        if (routedNew + routedOld + routedEn > 0)
+        {
+            warnings.Add(
+                $"Routed out of body alignment (empty or table-cell blocks, handled by table/numeric review): old_zh={routedOld}, new_zh={routedNew}, old_en={routedEn}.");
+        }
 
         var items = new List<AlignmentCandidate>();
 
         // Record excluded section blocks explicitly (AC06).
-        EmitExcludedItems(oldZhInv is not null ? IndexBlocks(oldZhInv.MainBodyBlocks, excludes) : [], newZhBlocks, oldEnBlocks, items);
+        EmitExcludedItems(oldZhBlocks, newZhBlocks, oldEnBlocks, items);
 
-        if (oldZhInv is null)
+        if (oldZhSourceBlocks is null)
         {
             globalReasons.Add(BlockReason.MissingOldZhRequiresConfirmation);
             warnings.Add("old_zh is missing; all alignment candidates require explicit manual confirmation (AC12/S09).");
             BuildMissingOldZhCandidates(newZhBlocks, oldEnBlocks, items);
 
             return new AlignmentReport(
-                reportId, null, OldZhPresent: false, newZhFull, oldEnFull, compFull,
+                reportId, null, OldZhPresent: false, reportNewZhPath, oldEnFull, compFull,
                 excludes, HasBlockingItems: true, Items: items,
                 GlobalBlockReasons: globalReasons.Distinct().ToArray(), Warnings: warnings);
         }
 
-        List<IndexedBlock> oldZhBlocks = IndexBlocks(oldZhInv.MainBodyBlocks, excludes);
         BuildThreeWayCandidates(oldZhBlocks, newZhBlocks, oldEnBlocks, request.AutoReadyConfidenceThreshold, items);
 
         bool hasBlocking = items.Any(i => i.Status is AlignmentStatus.Blocked or AlignmentStatus.NeedsReview);
         return new AlignmentReport(
-            reportId, oldZhFull, OldZhPresent: true, newZhFull, oldEnFull, compFull,
+            reportId, reportOldZhPath, OldZhPresent: true, reportNewZhPath, oldEnFull, compFull,
             excludes, HasBlockingItems: hasBlocking, Items: items,
             GlobalBlockReasons: globalReasons.Distinct().ToArray(), Warnings: warnings);
     }
+
+    private static IReadOnlyList<DocxBlock> ProjectedToBlocks(
+        RevisionProjectionResult projection,
+        bool latest,
+        Dictionary<string, string?> styleByPath)
+    {
+        var blocks = new List<DocxBlock>(projection.Blocks.Count);
+        for (int i = 0; i < projection.Blocks.Count; i++)
+        {
+            ProjectedBlock b = projection.Blocks[i];
+            string text = latest ? b.LatestText : b.OriginalText;
+            string textHash = ComputeStringSha256(text);
+            blocks.Add(new DocxBlock(
+                Id: $"{b.StructuralPath}#{textHash[..8]}",
+                PartUri: "/word/document.xml",
+                StructuralPath: b.StructuralPath,
+                Kind: b.Kind,
+                Text: text,
+                TextHash: textHash,
+                ContextHash: string.Empty,
+                StyleId: styleByPath.GetValueOrDefault(b.StructuralPath),
+                Ordinal: i + 1,
+                RunSpans: []));
+        }
+        return blocks;
+    }
+
+    private static string ComputeStringSha256(string input) =>
+        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(input))).ToLowerInvariant();
 
     public ConfirmedAlignmentResult ConfirmAlignments(
         AlignmentReport report,
@@ -228,8 +335,9 @@ public sealed class CrossLanguageAlignmentUseCase(
         var list = new List<IndexedBlock>(blocks.Count);
         var headingStack = new List<string>();
 
-        foreach (DocxBlock b in blocks)
+        for (int sourceIndex = 0; sourceIndex < blocks.Count; sourceIndex++)
         {
+            DocxBlock b = blocks[sourceIndex];
             bool isHeading = !string.IsNullOrWhiteSpace(b.StyleId) &&
                              b.StyleId.StartsWith("Heading", StringComparison.OrdinalIgnoreCase);
 
@@ -246,7 +354,10 @@ public sealed class CrossLanguageAlignmentUseCase(
                  (isHeading && b.Text.Contains(pat.Trim(), StringComparison.OrdinalIgnoreCase))));
 
             var r = new DiffBlockRef(b.StructuralPath, b.Ordinal, b.StyleId, headingPath, b.Text, b.TextHash, b.ContextHash);
-            list.Add(new IndexedBlock(r, isExcluded));
+            // Empty blocks carry no translatable text and table cells are
+            // aligned by the table/numeric review path, not body alignment.
+            bool isRoutedOut = string.IsNullOrWhiteSpace(b.Text) || b.Kind == DocxBlockKind.TableCell;
+            list.Add(new IndexedBlock(r, isExcluded, b.Kind, sourceIndex, isRoutedOut));
         }
 
         return list;
@@ -286,8 +397,8 @@ public sealed class CrossLanguageAlignmentUseCase(
         List<IndexedBlock> oldEnBlocks,
         List<AlignmentCandidate> items)
     {
-        var activeNew = newZhBlocks.Where(b => !b.IsExcluded).ToList();
-        var activeEn = oldEnBlocks.Where(b => !b.IsExcluded).ToList();
+        var activeNew = newZhBlocks.Where(b => !b.IsExcluded && !b.IsRoutedOut).ToList();
+        var activeEn = oldEnBlocks.Where(b => !b.IsExcluded && !b.IsRoutedOut).ToList();
 
         for (int i = 0; i < activeNew.Count; i++)
         {
@@ -316,42 +427,83 @@ public sealed class CrossLanguageAlignmentUseCase(
         double autoReadyThreshold,
         List<AlignmentCandidate> items)
     {
-        var oldZh = oldZhAll.Where(b => !b.IsExcluded).Select(b => b.Ref).ToList();
-        var newZh = newZhAll.Where(b => !b.IsExcluded).Select(b => b.Ref).ToList();
-        var oldEn = oldEnAll.Where(b => !b.IsExcluded).Select(b => b.Ref).ToList();
+        // Body alignment only: excluded sections, empty blocks and table
+        // cells (routed to table/numeric review) never enter this stage.
+        var oldZhIx = oldZhAll.Where(b => !b.IsExcluded && !b.IsRoutedOut).ToList();
+        var newZhIx = newZhAll.Where(b => !b.IsExcluded && !b.IsRoutedOut).ToList();
+        var oldZh = oldZhIx.Select(b => b.Ref).ToList();
+        var newZh = newZhIx.Select(b => b.Ref).ToList();
+        var oldEnActive = oldEnAll.Where(b => !b.IsExcluded && !b.IsRoutedOut).Select(b => b.Ref).ToList();
 
         var oldDupHashes = CountHashes(oldZh);
         var newDupHashes = CountHashes(newZh);
-        var enDupHashes = CountHashes(oldEn);
+        var enDupHashes = CountHashes(oldEnActive);
 
-        // Emit Blocked candidates for duplicate paragraphs first (S01/AC12).
+        // old_en counterpart by parallel source position; routed-out or
+        // excluded English blocks have no body-alignment counterpart.
+        DiffBlockRef? EnAt(int sourceIndex) =>
+            sourceIndex >= 0 && sourceIndex < oldEnAll.Count &&
+            !oldEnAll[sourceIndex].IsExcluded && !oldEnAll[sourceIndex].IsRoutedOut
+                ? oldEnAll[sourceIndex].Ref
+                : null;
+
+        // Context signature: heading plus neighbouring active block hashes.
+        string ContextSignature(List<DiffBlockRef> list, int idx) =>
+            $"{list[idx].HeadingPath}|{(idx > 0 ? list[idx - 1].TextHash : "<START>")}|{(idx + 1 < list.Count ? list[idx + 1].TextHash : "<END>")}";
+
         var matchedOld = new HashSet<int>();
         var matchedNew = new HashSet<int>();
+        var exactPairs = new List<(int OldIdx, int NewIdx)>();
 
-        for (int i = 0; i < oldZh.Count; i++)
+        // Duplicate paragraphs (S01/AC12): a duplicate is only resolvable
+        // when heading + neighbour context identifies exactly one old and
+        // one new occurrence. Anything still ambiguous stays Blocked.
+        var duplicateHashes = oldDupHashes.Where(kv => kv.Value > 1).Select(kv => kv.Key)
+            .Union(newDupHashes.Where(kv => kv.Value > 1).Select(kv => kv.Key), StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        foreach (string hash in duplicateHashes)
         {
-            if (oldDupHashes.GetValueOrDefault(oldZh[i].TextHash) > 1)
+            var oldIdxs = Enumerable.Range(0, oldZh.Count)
+                .Where(i => string.Equals(oldZh[i].TextHash, hash, StringComparison.OrdinalIgnoreCase)).ToList();
+            var newIdxs = Enumerable.Range(0, newZh.Count)
+                .Where(j => string.Equals(newZh[j].TextHash, hash, StringComparison.OrdinalIgnoreCase)).ToList();
+
+            var oldByContext = oldIdxs.GroupBy(i => ContextSignature(oldZh, i), StringComparer.Ordinal)
+                .ToDictionary(g => g.Key, g => g.ToList(), StringComparer.Ordinal);
+            var newByContext = newIdxs.GroupBy(j => ContextSignature(newZh, j), StringComparer.Ordinal)
+                .ToDictionary(g => g.Key, g => g.ToList(), StringComparer.Ordinal);
+
+            foreach (var (context, olds) in oldByContext)
+            {
+                if (olds.Count == 1 &&
+                    newByContext.TryGetValue(context, out var news) && news.Count == 1)
+                {
+                    exactPairs.Add((olds[0], news[0]));
+                    matchedOld.Add(olds[0]);
+                    matchedNew.Add(news[0]);
+                }
+            }
+
+            foreach (int i in oldIdxs.Where(i => !matchedOld.Contains(i)))
             {
                 matchedOld.Add(i);
             }
-        }
-        for (int j = 0; j < newZh.Count; j++)
-        {
-            if (newDupHashes.GetValueOrDefault(newZh[j].TextHash) > 1)
+            foreach (int j in newIdxs.Where(j => !matchedNew.Contains(j)))
             {
                 matchedNew.Add(j);
-                DiffBlockRef? enMatch = j < oldEn.Count ? oldEn[j] : null;
+                DiffBlockRef? enMatch = EnAt(newZhIx[j].SourceIndex);
                 items.Add(new AlignmentCandidate(
                     Guid.NewGuid(),
                     DiffKind.Blocked,
                     AlignmentStatus.Blocked,
                     0.0,
                     "DuplicateGuard",
-                    oldZh.Where(o => o.TextHash == newZh[j].TextHash).Take(1).ToArray(),
+                    oldIdxs.Take(1).Select(i => oldZh[i]).ToArray(),
                     [newZh[j]],
                     enMatch is not null ? [enMatch] : [],
                     BlockReason.DuplicateParagraphBlocked,
-                    "Duplicate paragraph text detected; auto-alignment blocked (S01/AC12).",
+                    "Duplicate paragraph text with ambiguous context; auto-alignment blocked (S01/AC12).",
                     CanAutoEmitPatch: false,
                     ProposedPatchLocator: null));
             }
@@ -367,29 +519,38 @@ public sealed class CrossLanguageAlignmentUseCase(
             }
         }
 
-        var exactPairs = new List<(int OldIdx, int NewIdx)>();
         for (int i = 0; i < oldZh.Count; i++)
         {
             if (matchedOld.Contains(i)) continue;
-            if (newByHash.TryGetValue(oldZh[i].TextHash, out int j))
+            if (newByHash.TryGetValue(oldZh[i].TextHash, out int j) && !matchedNew.Contains(j))
             {
                 exactPairs.Add((i, j));
                 matchedOld.Add(i);
                 matchedNew.Add(j);
             }
         }
+        exactPairs.Sort((a, b) => a.OldIdx.CompareTo(b.OldIdx));
 
-        // Classify exact matches as Unchanged vs Moved.
+        // Classify exact matches as Unchanged vs Moved. Position shift is
+        // measured against the median drift of all exact pairs, because
+        // inserted sections/tables shift every later ordinal in real
+        // annual reports without anything actually moving.
         var lisOldIndices = ComputeLisOfNewIndices(exactPairs);
+        int medianShift = 0;
+        if (exactPairs.Count > 0)
+        {
+            var shifts = exactPairs.Select(pr => pr.NewIdx - pr.OldIdx).OrderBy(v => v).ToList();
+            medianShift = shifts[shifts.Count / 2];
+        }
         foreach (var (oldIdx, newIdx) in exactPairs)
         {
             DiffBlockRef oz = oldZh[oldIdx];
             DiffBlockRef nz = newZh[newIdx];
-            DiffBlockRef? oe = oldIdx < oldEn.Count ? oldEn[oldIdx] : null;
+            DiffBlockRef? oe = EnAt(oldZhIx[oldIdx].SourceIndex);
 
             bool outOfOrder = !lisOldIndices.Contains(oldIdx);
-            bool ordinalShifted = Math.Abs(oz.Ordinal - nz.Ordinal) >= 2 &&
-                                  !string.Equals(oz.ContextHash, nz.ContextHash, StringComparison.Ordinal);
+            int moveThreshold = Math.Max(2, oldZh.Count / 10);
+            bool ordinalShifted = Math.Abs((newIdx - oldIdx) - medianShift) >= moveThreshold;
 
             if (outOfOrder || ordinalShifted)
             {
@@ -453,7 +614,7 @@ public sealed class CrossLanguageAlignmentUseCase(
                     consumedOld.Add(oi);
                     consumedNew.Add(nj1);
                     consumedNew.Add(nj2);
-                    DiffBlockRef? oe = oi < oldEn.Count ? oldEn[oi] : null;
+                    DiffBlockRef? oe = EnAt(oldZhIx[oi].SourceIndex);
                     items.Add(new AlignmentCandidate(
                         Guid.NewGuid(),
                         DiffKind.Split,
@@ -492,8 +653,8 @@ public sealed class CrossLanguageAlignmentUseCase(
                     consumedOld.Add(oi2);
                     consumedNew.Add(nj);
                     var oeList = new List<DiffBlockRef>();
-                    if (oi1 < oldEn.Count) oeList.Add(oldEn[oi1]);
-                    if (oi2 < oldEn.Count) oeList.Add(oldEn[oi2]);
+                    if (EnAt(oldZhIx[oi1].SourceIndex) is DiffBlockRef oe1) oeList.Add(oe1);
+                    if (EnAt(oldZhIx[oi2].SourceIndex) is DiffBlockRef oe2) oeList.Add(oe2);
 
                     items.Add(new AlignmentCandidate(
                         Guid.NewGuid(),
@@ -524,7 +685,11 @@ public sealed class CrossLanguageAlignmentUseCase(
             foreach (int nj in leftNew)
             {
                 if (consumedNew.Contains(nj)) continue;
-                double textSim = Math.Max(BigramDice(oldZh[oi].Text, newZh[nj].Text), LcsSimilarity(oldZh[oi].Text, newZh[nj].Text));
+                double bigram = BigramDice(oldZh[oi].Text, newZh[nj].Text);
+                // LCS is quadratic; only skip it for very long paragraphs.
+                double textSim = oldZh[oi].Text.Length > 1500 || newZh[nj].Text.Length > 1500
+                    ? bigram
+                    : Math.Max(bigram, LcsSimilarity(oldZh[oi].Text, newZh[nj].Text));
                 bool sameHeading = string.Equals(oldZh[oi].HeadingPath, newZh[nj].HeadingPath, StringComparison.Ordinal);
                 bool exactOrdinal = oldZh[oi].Ordinal == newZh[nj].Ordinal;
                 bool closeOrdinal = Math.Abs(oldZh[oi].Ordinal - newZh[nj].Ordinal) <= 1;
@@ -544,7 +709,7 @@ public sealed class CrossLanguageAlignmentUseCase(
 
                 DiffBlockRef oz = oldZh[oi];
                 DiffBlockRef nz = newZh[bestNew];
-                DiffBlockRef? oe = oi < oldEn.Count ? oldEn[oi] : null;
+                DiffBlockRef? oe = EnAt(oldZhIx[oi].SourceIndex);
                 bool enUnique = oe is not null && enDupHashes.GetValueOrDefault(oe.TextHash) == 1;
 
                 if (oe is not null && !enUnique)
@@ -601,7 +766,7 @@ public sealed class CrossLanguageAlignmentUseCase(
         // Remaining unmatched -> Deleted (oldZh) and Added (newZh).
         foreach (int oi in leftOld.Where(i => !consumedOld.Contains(i)))
         {
-            DiffBlockRef? oe = oi < oldEn.Count ? oldEn[oi] : null;
+            DiffBlockRef? oe = EnAt(oldZhIx[oi].SourceIndex);
             items.Add(new AlignmentCandidate(
                 Guid.NewGuid(),
                 DiffKind.Deleted,

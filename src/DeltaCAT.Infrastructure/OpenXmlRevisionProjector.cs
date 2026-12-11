@@ -84,12 +84,13 @@ public sealed class OpenXmlRevisionProjector(
         var originalSb = new StringBuilder();
         var latestSb = new StringBuilder();
         var blocked = new List<UnsupportedBoundaryFinding>();
+        var paragraphMarkRevisions = new List<string>();
         bool hasIns = false;
         bool hasDel = false;
 
         if (paragraph.ParagraphProperties is ParagraphProperties pPr)
         {
-            ScanUnsupportedRevisionElements(pPr, structuralPath, blocked);
+            ScanUnsupportedRevisionElements(pPr, structuralPath, blocked, paragraphMarkRevisions);
         }
 
         ProjectChildren(
@@ -103,12 +104,31 @@ public sealed class OpenXmlRevisionProjector(
             inInsertion: false,
             inDeletion: false);
 
+        string originalText = originalSb.ToString();
+        string latestText = latestSb.ToString();
+
+        // Paragraph-mark revisions never move text between blocks in this
+        // projection: each w:p is a block in both projections, and a mark
+        // insertion/deletion (including whole-paragraph insert/delete,
+        // where one projection is empty) still attributes every character
+        // to exactly one block. They are recorded for audit and for the
+        // patch/export gates, but do not block projection or alignment.
+        foreach (string markKind in paragraphMarkRevisions)
+        {
+            blocked.Add(new UnsupportedBoundaryFinding(
+                UnsupportedBoundaryKind.ParagraphMarkRevision,
+                "/word/document.xml",
+                $"{structuralPath}/w:pPr/w:rPr/w:{markKind}",
+                $"Paragraph mark revision (w:{markKind}) recorded; block text attribution unchanged.",
+                IsBlocking: false));
+        }
+
         return new ProjectedBlock(
             BlockId: structuralPath,
             StructuralPath: structuralPath,
             Kind: kind,
-            OriginalText: originalSb.ToString(),
-            LatestText: latestSb.ToString(),
+            OriginalText: originalText,
+            LatestText: latestText,
             HasSimpleInsertions: hasIns,
             HasSimpleDeletions: hasDel,
             BlockedRevisions: blocked);
@@ -219,18 +239,27 @@ public sealed class OpenXmlRevisionProjector(
     private static void ScanUnsupportedRevisionElements(
         OpenXmlElement container,
         string structuralPath,
-        List<UnsupportedBoundaryFinding> blocked)
+        List<UnsupportedBoundaryFinding> blocked,
+        List<string>? paragraphMarkRevisions = null)
     {
         foreach (OpenXmlElement desc in container.Descendants())
         {
             if (desc.LocalName is "ins" or "del" && desc.Parent is ParagraphMarkRunProperties)
             {
-                blocked.Add(new UnsupportedBoundaryFinding(
-                    UnsupportedBoundaryKind.ParagraphMarkRevision,
-                    "/word/document.xml",
-                    $"{structuralPath}/w:pPr/w:rPr/w:{desc.LocalName}",
-                    $"Paragraph mark revision (w:{desc.LocalName}) is blocked for manual review.",
-                    IsBlocking: true));
+                if (paragraphMarkRevisions is not null)
+                {
+                    // Decided by the caller once both projections are known.
+                    paragraphMarkRevisions.Add(desc.LocalName);
+                }
+                else
+                {
+                    blocked.Add(new UnsupportedBoundaryFinding(
+                        UnsupportedBoundaryKind.ParagraphMarkRevision,
+                        "/word/document.xml",
+                        $"{structuralPath}/w:pPr/w:rPr/w:{desc.LocalName}",
+                        $"Paragraph mark revision (w:{desc.LocalName}) is blocked for manual review.",
+                        IsBlocking: true));
+                }
             }
             else if (IsUnsupportedRevisionElement(desc))
             {
@@ -252,11 +281,19 @@ public sealed class OpenXmlRevisionProjector(
             _ => UnsupportedBoundaryKind.UnknownRevision
         };
 
+        // Formatting revisions (rPrChange/pPrChange/table property changes)
+        // do not alter the projected text, so they are recorded for audit
+        // but must not block projection. Section and unknown revisions can
+        // change document structure/attribution and stay blocking.
+        bool isBlocking = kind != UnsupportedBoundaryKind.FormattingRevision;
+
         return new UnsupportedBoundaryFinding(
             kind,
             "/word/document.xml",
             $"{structuralPath}/w:{el.LocalName}",
-            $"Unsupported revision element (w:{el.LocalName}) blocked rather than silently accepted.",
-            IsBlocking: true);
+            isBlocking
+                ? $"Unsupported revision element (w:{el.LocalName}) blocked rather than silently accepted."
+                : $"Formatting revision element (w:{el.LocalName}) recorded; projected text unaffected.",
+            IsBlocking: isBlocking);
     }
 }

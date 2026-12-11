@@ -31,6 +31,7 @@ public sealed class DocxSafetyInspectorTests : IDisposable
     [InlineData("old_en.docx")]
     [InlineData("new_zh.docx")]
     [InlineData("comparison.docx")]
+    [InlineData("hyperlink-rel.docx")]
     public void ValidS10Fixtures_PassSafetyInspection_WithUnchangedHashAndTimestamp(string fileName)
     {
         string path = Path.Combine(_tempDir, fileName);

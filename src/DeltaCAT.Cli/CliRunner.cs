@@ -746,9 +746,13 @@ public static class CliRunner
             }
         }
 
-        if (string.IsNullOrWhiteSpace(newZh) || string.IsNullOrWhiteSpace(oldEn))
+        // --new-zh may be omitted only in comparison-only mode, where the
+        // tracked comparison document supplies both Chinese baselines.
+        if (string.IsNullOrWhiteSpace(oldEn) ||
+            (string.IsNullOrWhiteSpace(newZh) && string.IsNullOrWhiteSpace(comparison)))
         {
             stderr.WriteLine("Usage: deltacat align compare [--old-zh <path>] --new-zh <path> --old-en <path> [--comparison <path>] [--exclude <pattern>...] [--out <jsonPath>]");
+            stderr.WriteLine("   or: deltacat align compare --comparison <tracked-zh.docx> --old-en <path> [--exclude <pattern>...] [--out <jsonPath>]");
             return 1;
         }
 
@@ -776,7 +780,7 @@ public static class CliRunner
         }
 
         stdout.WriteLine(json);
-        return report.GlobalBlockReasons.Contains(BlockReason.ContradictoryComparison) ? 3 : 0;
+        return report.GlobalBlockReasons.Count > 0 ? 3 : 0;
     }
 
     private static int RunAlignConfirm(string[] args, TextWriter stdout, TextWriter stderr)

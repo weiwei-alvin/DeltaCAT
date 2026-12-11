@@ -66,7 +66,7 @@ public sealed class DocxInventoryAndProjectionsTests : IDisposable
     }
 
     [Fact]
-    public void S04_ComplexComparison_FlagsMoveAndFormattingRevisionsAsBlocked()
+    public void S04_ComplexComparison_FlagsMoveAsBlocked_AndFormattingAsRecordedOnly()
     {
         string path = Path.Combine(_s04Dir, "comparison-complex.docx");
         FileIntegritySnapshot before = _hasher.CaptureSnapshot(path);
@@ -80,7 +80,8 @@ public sealed class DocxInventoryAndProjectionsTests : IDisposable
 
         Assert.True(projection.HasBlockingRevisions);
         Assert.Contains(projection.UnsupportedRevisions, u => u.Kind == UnsupportedBoundaryKind.MoveRevision && u.IsBlocking);
-        Assert.Contains(projection.UnsupportedRevisions, u => u.Kind == UnsupportedBoundaryKind.FormattingRevision && u.IsBlocking);
+        // Formatting revisions do not change projected text: recorded, not blocking.
+        Assert.Contains(projection.UnsupportedRevisions, u => u.Kind == UnsupportedBoundaryKind.FormattingRevision && !u.IsBlocking);
 
         Assert.Equal("Simple part: old", projection.Blocks[0].OriginalText);
         Assert.Equal("Simple part: new", projection.Blocks[0].LatestText);

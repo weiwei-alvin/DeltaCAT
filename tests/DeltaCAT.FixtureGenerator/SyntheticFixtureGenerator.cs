@@ -471,6 +471,7 @@ public static class SyntheticFixtureGenerator
         WriteEncryptedOle2Docx(Path.Combine(outputDirectory, "encrypted-ole.docx"));
         WriteZipSlipDocx(Path.Combine(outputDirectory, "zip-slip.docx"));
         WriteExternalRelDocx(Path.Combine(outputDirectory, "external-rel.docx"));
+        WriteHyperlinkRelDocx(Path.Combine(outputDirectory, "hyperlink-rel.docx"));
         WriteZipBombDocx(Path.Combine(outputDirectory, "zip-bomb.docx"));
         WriteMacroEmbeddedDocx(Path.Combine(outputDirectory, "macro-embedded.docx"));
         WritePreExistingRevisionsDocx(Path.Combine(outputDirectory, "preexisting-revisions.docx"));
@@ -1297,13 +1298,29 @@ public static class SyntheticFixtureGenerator
 
     private static void WriteExternalRelDocx(string path)
     {
+        // Dangerous external relationship: an attached template makes Word
+        // fetch outside content, so it must stay blocked. (Plain hyperlinks
+        // are inert and covered by hyperlink-rel.docx instead.)
         using var fs = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None);
         using var archive = new ZipArchive(fs, ZipArchiveMode.Create, leaveOpen: false);
 
         AddTextEntry(archive, "[Content_Types].xml", BuildContentTypesXml(includeVba: false));
         AddTextEntry(archive, "_rels/.rels", BuildRootRelsXml());
-        AddTextEntry(archive, "word/_rels/document.xml.rels", BuildDocumentRelsXml("https://example.invalid/exfil"));
+        AddTextEntry(archive, "word/_rels/document.xml.rels", BuildDocumentRelsXml(
+            "https://example.invalid/template.dotx",
+            "http://schemas.openxmlformats.org/officeDocument/2006/relationships/attachedTemplate"));
         AddTextEntry(archive, "word/document.xml", BuildDocumentXml("External relationship negative fixture", false));
+    }
+
+    private static void WriteHyperlinkRelDocx(string path)
+    {
+        using var fs = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None);
+        using var archive = new ZipArchive(fs, ZipArchiveMode.Create, leaveOpen: false);
+
+        AddTextEntry(archive, "[Content_Types].xml", BuildContentTypesXml(includeVba: false));
+        AddTextEntry(archive, "_rels/.rels", BuildRootRelsXml());
+        AddTextEntry(archive, "word/_rels/document.xml.rels", BuildDocumentRelsXml("https://example.invalid/report"));
+        AddTextEntry(archive, "word/document.xml", BuildDocumentXml("Hyperlink relationship fixture", false));
     }
 
     private static void WriteZipBombDocx(string path)
@@ -1375,11 +1392,13 @@ public static class SyntheticFixtureGenerator
         "  <Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/>\n" +
         "</Relationships>\n";
 
-    private static string BuildDocumentRelsXml(string? externalTarget)
+    private static string BuildDocumentRelsXml(
+        string? externalTarget,
+        string externalRelType = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink")
     {
         var extRel = externalTarget is null
             ? string.Empty
-            : $"\n  <Relationship Id=\"rId99\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink\" Target=\"{externalTarget}\" TargetMode=\"External\"/>";
+            : $"\n  <Relationship Id=\"rId99\" Type=\"{externalRelType}\" Target=\"{externalTarget}\" TargetMode=\"External\"/>";
 
         return
             "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n" +
