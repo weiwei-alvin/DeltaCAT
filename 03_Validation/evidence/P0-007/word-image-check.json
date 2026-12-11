@@ -1,0 +1,103 @@
+﻿{
+    "openedWithoutRepair":  true,
+    "wordVersion":  "16.0",
+    "inlineCountMatches":  true,
+    "floatingCountMatches":  true,
+    "logo1ExtentPreserved":  true,
+    "oldShapes":  {
+                      "inlineCount":  4,
+                      "floatingCount":  1,
+                      "inlineShapes":  [
+                                           {
+                                               "index":  1,
+                                               "type":  3,
+                                               "widthPt":  72,
+                                               "heightPt":  72,
+                                               "cropLeft":  0.15,
+                                               "cropRight":  0.15
+                                           },
+                                           {
+                                               "index":  2,
+                                               "type":  3,
+                                               "widthPt":  72,
+                                               "heightPt":  72,
+                                               "cropLeft":  0,
+                                               "cropRight":  0
+                                           },
+                                           {
+                                               "index":  3,
+                                               "type":  3,
+                                               "widthPt":  144,
+                                               "heightPt":  72,
+                                               "cropLeft":  0,
+                                               "cropRight":  0
+                                           },
+                                           {
+                                               "index":  4,
+                                               "type":  3,
+                                               "widthPt":  72,
+                                               "heightPt":  72,
+                                               "cropLeft":  0,
+                                               "cropRight":  0
+                                           }
+                                       ],
+                      "floatingShapes":  [
+                                             {
+                                                 "index":  1,
+                                                 "name":  "FloatingBanner",
+                                                 "widthPt":  72,
+                                                 "heightPt":  72
+                                             }
+                                         ]
+                  },
+    "replacedShapes":  {
+                           "inlineCount":  4,
+                           "floatingCount":  1,
+                           "inlineShapes":  [
+                                                {
+                                                    "index":  1,
+                                                    "type":  3,
+                                                    "widthPt":  72,
+                                                    "heightPt":  72,
+                                                    "cropLeft":  0.15,
+                                                    "cropRight":  0.15
+                                                },
+                                                {
+                                                    "index":  2,
+                                                    "type":  3,
+                                                    "widthPt":  72,
+                                                    "heightPt":  72,
+                                                    "cropLeft":  0,
+                                                    "cropRight":  0
+                                                },
+                                                {
+                                                    "index":  3,
+                                                    "type":  3,
+                                                    "widthPt":  144,
+                                                    "heightPt":  72,
+                                                    "cropLeft":  0,
+                                                    "cropRight":  0
+                                                },
+                                                {
+                                                    "index":  4,
+                                                    "type":  3,
+                                                    "widthPt":  72,
+                                                    "heightPt":  72,
+                                                    "cropLeft":  0,
+                                                    "cropRight":  0
+                                                }
+                                            ],
+                           "floatingShapes":  [
+                                                  {
+                                                      "index":  1,
+                                                      "name":  "FloatingBanner",
+                                                      "widthPt":  72,
+                                                      "heightPt":  72
+                                                  }
+                                              ]
+                       },
+    "preExistingWinwordPidCount":  1,
+    "newLingeringWinwordPids":  [
+
+                                ]
+}

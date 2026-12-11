@@ -1,0 +1,48 @@
+{
+  "blocks": [
+    {
+      "blockId": "/w:document/w:body/w:p[1]",
+      "blockedRevisions": [],
+      "hasSimpleDeletions": false,
+      "hasSimpleInsertions": false,
+      "kind": "Paragraph",
+      "latestText": "Main story paragraph with footnote and comment.",
+      "originalText": "Main story paragraph with footnote and comment.",
+      "structuralPath": "/w:document/w:body/w:p[1]"
+    },
+    {
+      "blockId": "/w:document/w:body/w:p[2]",
+      "blockedRevisions": [],
+      "hasSimpleDeletions": false,
+      "hasSimpleInsertions": false,
+      "kind": "Paragraph",
+      "latestText": "1",
+      "originalText": "1",
+      "structuralPath": "/w:document/w:body/w:p[2]"
+    },
+    {
+      "blockId": "/w:document/w:body/w:p[3]",
+      "blockedRevisions": [],
+      "hasSimpleDeletions": false,
+      "hasSimpleInsertions": false,
+      "kind": "Paragraph",
+      "latestText": "",
+      "originalText": "",
+      "structuralPath": "/w:document/w:body/w:p[3]"
+    },
+    {
+      "blockId": "/w:document/w:body/w:p[4]",
+      "blockedRevisions": [],
+      "hasSimpleDeletions": false,
+      "hasSimpleInsertions": false,
+      "kind": "Paragraph",
+      "latestText": "",
+      "originalText": "",
+      "structuralPath": "/w:document/w:body/w:p[4]"
+    }
+  ],
+  "filePath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s08\\stories-and-protected.docx",
+  "fileSha256": "c2483c00a2105ad0ae48b64fd98336927a42f234b0aa731d3baca6add2acd136",
+  "hasBlockingRevisions": false,
+  "unsupportedRevisions": []
+}

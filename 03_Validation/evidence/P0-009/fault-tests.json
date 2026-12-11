@@ -1,0 +1,165 @@
+{
+  "expectedHashMismatch": {
+    "destinationUnchanged": true,
+    "exitCode": 3,
+    "report": {
+      "blockReasons": [
+        "SourceHashDrift"
+      ],
+      "destinationPath": "C:\\Users\\m8508\\AppData\\Local\\Temp\\deltacat_p009_smoke_d2704265\\fault-existing.docx",
+      "errors": [
+        "Expected source SHA-256 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff' differed from actual '53a03080c14d022998bb89426b57793a0d04cfb1276cf662ccf59ea413cde236'."
+      ],
+      "partHashDiffs": [],
+      "publishedSha256": null,
+      "sourcePostSha256": "53a03080c14d022998bb89426b57793a0d04cfb1276cf662ccf59ea413cde236",
+      "sourcePreSha256": "53a03080c14d022998bb89426b57793a0d04cfb1276cf662ccf59ea413cde236",
+      "stagingCleanedUp": true,
+      "stagingDirectoryUsed": "",
+      "status": "BLOCKED",
+      "succeeded": false,
+      "validationNewErrorCount": 0
+    }
+  },
+  "injectedMidFlightValidationFailure": {
+    "destinationUnchanged": true,
+    "exitCode": 3,
+    "report": {
+      "blockReasons": [
+        "ExportFaultInjected"
+      ],
+      "destinationPath": "C:\\Users\\m8508\\AppData\\Local\\Temp\\deltacat_p009_smoke_d2704265\\fault-existing.docx",
+      "errors": [
+        "Injected mid-flight validation failure aborted publish; staging rolled back."
+      ],
+      "partHashDiffs": [
+        {
+          "changed": true,
+          "outputSha256": "1df744963f5ab57afe584c83f71655b98fe8d66911a4b57bcfd6c3d30e22403f",
+          "partUri": "/word/document.xml",
+          "sourceSha256": "b5805ed51b6994d619f9736162e93997960f69affa1db030269f1bd091edc0ea"
+        },
+        {
+          "changed": false,
+          "outputSha256": "b4c8bf935d25ea95ea66e18da3d9fc5f6a460c52f562cdce676833c71985cf24",
+          "partUri": "/word/numbering.xml",
+          "sourceSha256": "b4c8bf935d25ea95ea66e18da3d9fc5f6a460c52f562cdce676833c71985cf24"
+        },
+        {
+          "changed": false,
+          "outputSha256": "d057b3aaa2860498471914872aa3fe5c553c2acde3f058869a17fe78880a27bc",
+          "partUri": "/word/styles.xml",
+          "sourceSha256": "d057b3aaa2860498471914872aa3fe5c553c2acde3f058869a17fe78880a27bc"
+        },
+        {
+          "changed": false,
+          "outputSha256": "a371fe9bad00dffc5a3c6d697739e6b282e04735a752592190cdd3bcbcf0156b",
+          "partUri": "/word/_rels/document.xml.rels",
+          "sourceSha256": "a371fe9bad00dffc5a3c6d697739e6b282e04735a752592190cdd3bcbcf0156b"
+        },
+        {
+          "changed": false,
+          "outputSha256": "5c9412b4ce6e91ffbecd5aa650989f8d363e22e0506a63a79112f84325aa5271",
+          "partUri": "/[Content_Types].xml",
+          "sourceSha256": "5c9412b4ce6e91ffbecd5aa650989f8d363e22e0506a63a79112f84325aa5271"
+        },
+        {
+          "changed": false,
+          "outputSha256": "dfe8ca92b00d3513ff30194bc94c45c589f059886a3fb8055a6c069d39abd478",
+          "partUri": "/_rels/.rels",
+          "sourceSha256": "dfe8ca92b00d3513ff30194bc94c45c589f059886a3fb8055a6c069d39abd478"
+        }
+      ],
+      "publishedSha256": null,
+      "sourcePostSha256": "53a03080c14d022998bb89426b57793a0d04cfb1276cf662ccf59ea413cde236",
+      "sourcePreSha256": "53a03080c14d022998bb89426b57793a0d04cfb1276cf662ccf59ea413cde236",
+      "stagingCleanedUp": true,
+      "stagingDirectoryUsed": "C:\\Users\\m8508\\AppData\\Local\\Temp\\deltacat_p009_smoke_d2704265\\.deltacat-stage-7310515e77bf4440bf6c99dd5be14fab",
+      "status": "BLOCKED",
+      "succeeded": false,
+      "validationNewErrorCount": 0
+    }
+  },
+  "injectedSourceDrift": {
+    "destinationUnchanged": true,
+    "exitCode": 3,
+    "report": {
+      "blockReasons": [
+        "SourceHashDrift"
+      ],
+      "destinationPath": "C:\\Users\\m8508\\AppData\\Local\\Temp\\deltacat_p009_smoke_d2704265\\fault-existing.docx",
+      "errors": [
+        "Injected source SHA-256 drift prior to publish; destination preserved unchanged."
+      ],
+      "partHashDiffs": [
+        {
+          "changed": true,
+          "outputSha256": "1df744963f5ab57afe584c83f71655b98fe8d66911a4b57bcfd6c3d30e22403f",
+          "partUri": "/word/document.xml",
+          "sourceSha256": "b5805ed51b6994d619f9736162e93997960f69affa1db030269f1bd091edc0ea"
+        },
+        {
+          "changed": false,
+          "outputSha256": "b4c8bf935d25ea95ea66e18da3d9fc5f6a460c52f562cdce676833c71985cf24",
+          "partUri": "/word/numbering.xml",
+          "sourceSha256": "b4c8bf935d25ea95ea66e18da3d9fc5f6a460c52f562cdce676833c71985cf24"
+        },
+        {
+          "changed": false,
+          "outputSha256": "d057b3aaa2860498471914872aa3fe5c553c2acde3f058869a17fe78880a27bc",
+          "partUri": "/word/styles.xml",
+          "sourceSha256": "d057b3aaa2860498471914872aa3fe5c553c2acde3f058869a17fe78880a27bc"
+        },
+        {
+          "changed": false,
+          "outputSha256": "a371fe9bad00dffc5a3c6d697739e6b282e04735a752592190cdd3bcbcf0156b",
+          "partUri": "/word/_rels/document.xml.rels",
+          "sourceSha256": "a371fe9bad00dffc5a3c6d697739e6b282e04735a752592190cdd3bcbcf0156b"
+        },
+        {
+          "changed": false,
+          "outputSha256": "5c9412b4ce6e91ffbecd5aa650989f8d363e22e0506a63a79112f84325aa5271",
+          "partUri": "/[Content_Types].xml",
+          "sourceSha256": "5c9412b4ce6e91ffbecd5aa650989f8d363e22e0506a63a79112f84325aa5271"
+        },
+        {
+          "changed": false,
+          "outputSha256": "dfe8ca92b00d3513ff30194bc94c45c589f059886a3fb8055a6c069d39abd478",
+          "partUri": "/_rels/.rels",
+          "sourceSha256": "dfe8ca92b00d3513ff30194bc94c45c589f059886a3fb8055a6c069d39abd478"
+        }
+      ],
+      "publishedSha256": null,
+      "sourcePostSha256": "53a03080c14d022998bb89426b57793a0d04cfb1276cf662ccf59ea413cde236",
+      "sourcePreSha256": "53a03080c14d022998bb89426b57793a0d04cfb1276cf662ccf59ea413cde236",
+      "stagingCleanedUp": true,
+      "stagingDirectoryUsed": "C:\\Users\\m8508\\AppData\\Local\\Temp\\deltacat_p009_smoke_d2704265\\.deltacat-stage-56314253667d4d94b8f5da6418d9274e",
+      "status": "BLOCKED",
+      "succeeded": false,
+      "validationNewErrorCount": 0
+    }
+  },
+  "priorDestinationSha256": "53a03080c14d022998bb89426b57793a0d04cfb1276cf662ccf59ea413cde236",
+  "unresolvedNieQaFailure": {
+    "destinationUnchanged": true,
+    "exitCode": 3,
+    "report": {
+      "blockReasons": [
+        "NumericQaFailed"
+      ],
+      "destinationPath": "C:\\Users\\m8508\\AppData\\Local\\Temp\\deltacat_p009_smoke_d2704265\\fault-existing.docx",
+      "errors": [
+        "Formal delivery blocked: NIE independent QA did not pass all expected numeric events."
+      ],
+      "partHashDiffs": [],
+      "publishedSha256": null,
+      "sourcePostSha256": "53a03080c14d022998bb89426b57793a0d04cfb1276cf662ccf59ea413cde236",
+      "sourcePreSha256": "53a03080c14d022998bb89426b57793a0d04cfb1276cf662ccf59ea413cde236",
+      "stagingCleanedUp": true,
+      "stagingDirectoryUsed": "",
+      "status": "BLOCKED",
+      "succeeded": false,
+      "validationNewErrorCount": 0
+    }
+  }
+}

@@ -1,0 +1,520 @@
+{
+  "manualConfirmationSplitAndMerge": {
+    "exitCode": 0,
+    "result": {
+      "blockReasons": [],
+      "confirmedItems": [
+        {
+          "confirmedAtUtc": "2026-12-09T16:49:00.5941713+08:00",
+          "confirmedBy": "smoke-reviewer",
+          "diffId": "d67d63cb-c626-43e2-b308-6e41cbfe2e3e",
+          "kind": "Split",
+          "newZhPaths": [
+            "/w:document/w:body/w:p[9]",
+            "/w:document/w:body/w:p[10]"
+          ],
+          "verifiedTargetLocators": [
+            {
+              "expectedContextHash": "034b46a743634a826e5371e6dbcc9281d1a35a1a023a52cbf4b253bd97308ddf",
+              "expectedTextHash": "825b5f7ce9eeed651c603505615abffef3b506119c414bdcc4f07b25a214113d",
+              "partUri": "/word/document.xml",
+              "structuralPath": "/w:document/w:body/w:p[9]"
+            }
+          ]
+        },
+        {
+          "confirmedAtUtc": "2026-12-09T16:49:00.5941713+08:00",
+          "confirmedBy": "smoke-reviewer",
+          "diffId": "d33a94a7-fbbe-4e62-9383-dd231847e4d3",
+          "kind": "Merged",
+          "newZhPaths": [
+            "/w:document/w:body/w:p[11]"
+          ],
+          "verifiedTargetLocators": [
+            {
+              "expectedContextHash": "fe40ab4c19ac57a9cb5e51cc26684ee1936b56a62e1d6c2f2dff5d6d75625ea6",
+              "expectedTextHash": "17b8e7b1350eb2ddbf6488cc8095e154890107cb94db9927eeb6a44e72418ddd",
+              "partUri": "/word/document.xml",
+              "structuralPath": "/w:document/w:body/w:p[10]"
+            },
+            {
+              "expectedContextHash": "96ee17ce79e0b9ceeaf6053ec9cba899d2826fdbb206d6baaf5a3de2df39563f",
+              "expectedTextHash": "3de498f4fd1859bceed3da97dc1ee3751ce71d63a08a058a224180c9df2bd26b",
+              "partUri": "/word/document.xml",
+              "structuralPath": "/w:document/w:body/w:p[11]"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "PASS",
+      "succeeded": true
+    }
+  },
+  "threeDocMissingOldZh": {
+    "exitCode": 0,
+    "report": {
+      "comparisonPath": null,
+      "excludeSectionPatterns": [
+        "壹、致股東會報告書",
+        "I. Letter to Shareholders"
+      ],
+      "globalBlockReasons": [
+        "MissingOldZhRequiresConfirmation"
+      ],
+      "hasBlockingItems": true,
+      "items": [
+        {
+          "alignmentMethod": "SectionExclusionRule",
+          "blockReason": "None",
+          "canAutoEmitPatch": false,
+          "confidence": 1,
+          "diffId": "797d37ab-9579-4eb7-b711-1274f23186ed",
+          "kind": "Excluded",
+          "newZhBlocks": [
+            {
+              "contextHash": "05ace37f95e4d34ce873ba87e6480528932b7c856a987375a50296af455d2bf2",
+              "headingPath": "壹、致股東會報告書",
+              "ordinal": 1,
+              "structuralPath": "/w:document/w:body/w:p[1]",
+              "styleId": "Heading1",
+              "text": "壹、致股東會報告書",
+              "textHash": "642654aa8804b778d9929f32e900ed911817bcb7cf4a878456ac48e60f4c4395"
+            }
+          ],
+          "oldEnBlocks": [
+            {
+              "contextHash": "9ac6c784859a7e5eeed1b5095f168a253c0b37e68616284c7da947596af7db38",
+              "headingPath": "I. Letter to Shareholders",
+              "ordinal": 1,
+              "structuralPath": "/w:document/w:body/w:p[1]",
+              "styleId": "Heading1",
+              "text": "I. Letter to Shareholders",
+              "textHash": "ea7adefab061b10975e1c2694cf10765c5e1a043aa8ed73e896191fc13dfa51d"
+            }
+          ],
+          "oldZhBlocks": [],
+          "proposedPatchLocator": null,
+          "reason": "Block belongs to an excluded section (AC06); zero patches permitted.",
+          "status": "Excluded"
+        },
+        {
+          "alignmentMethod": "SectionExclusionRule",
+          "blockReason": "None",
+          "canAutoEmitPatch": false,
+          "confidence": 1,
+          "diffId": "a3e7289e-bdd8-4b81-9c78-ee04b7fb4cc4",
+          "kind": "Excluded",
+          "newZhBlocks": [
+            {
+              "contextHash": "6a4441e6629884ee662201e49c1cca9fbd75f4f23c49f3b8a5e1f1f98a3c9489",
+              "headingPath": "壹、致股東會報告書",
+              "ordinal": 2,
+              "structuralPath": "/w:document/w:body/w:p[2]",
+              "styleId": null,
+              "text": "本公司114年度營運大幅成長，新增致詞段落。",
+              "textHash": "757233f31058d3158b6cf94cbd0d4ae881da14221a0b5dd98c0b84a2320aceee"
+            }
+          ],
+          "oldEnBlocks": [
+            {
+              "contextHash": "aca8099e1bf40ff331d99fd82563caf2a79349a685edb9d305fb505a79e59127",
+              "headingPath": "I. Letter to Shareholders",
+              "ordinal": 2,
+              "structuralPath": "/w:document/w:body/w:p[2]",
+              "styleId": null,
+              "text": "In 2024, the Company achieved steady operational growth.",
+              "textHash": "b0a962aaa5c9219e663af03783a24456bd90d767b9eb918e5c07b1605997239d"
+            }
+          ],
+          "oldZhBlocks": [],
+          "proposedPatchLocator": null,
+          "reason": "Block belongs to an excluded section (AC06); zero patches permitted.",
+          "status": "Excluded"
+        },
+        {
+          "alignmentMethod": "OrdinalFallbackWithoutOldZh",
+          "blockReason": "MissingOldZhRequiresConfirmation",
+          "canAutoEmitPatch": false,
+          "confidence": 0.4,
+          "diffId": "220d96a0-d823-4278-83f0-69a2ecfe4065",
+          "kind": "Blocked",
+          "newZhBlocks": [
+            {
+              "contextHash": "696c3449a444946bea90b2422a2b17cb80bf14fd0a427a1c7060e5ec9e391491",
+              "headingPath": "貳、營運概況",
+              "ordinal": 3,
+              "structuralPath": "/w:document/w:body/w:p[3]",
+              "styleId": "Heading1",
+              "text": "貳、營運概況",
+              "textHash": "a6ee28661753ee27a89c9aa2eaa0b372b99d725abbd18d1bf9269b7cd6df6afd"
+            }
+          ],
+          "oldEnBlocks": [
+            {
+              "contextHash": "d79cd468d88814bb0bb87e799910697d12bccad0beae98fa74443c3f20723fd1",
+              "headingPath": "II. Operational Overview",
+              "ordinal": 3,
+              "structuralPath": "/w:document/w:body/w:p[3]",
+              "styleId": "Heading1",
+              "text": "II. Operational Overview",
+              "textHash": "40973068746dee57d33edc0b84d17dd5ba5dd224c51781c735bac6c5c82be58a"
+            }
+          ],
+          "oldZhBlocks": [],
+          "proposedPatchLocator": null,
+          "reason": "old_zh baseline is missing; manual confirmation required before patching (S09/AC12).",
+          "status": "NeedsReview"
+        },
+        {
+          "alignmentMethod": "OrdinalFallbackWithoutOldZh",
+          "blockReason": "MissingOldZhRequiresConfirmation",
+          "canAutoEmitPatch": false,
+          "confidence": 0.4,
+          "diffId": "cf57ed3e-cbfa-441c-a17b-c2f054ecb420",
+          "kind": "Blocked",
+          "newZhBlocks": [
+            {
+              "contextHash": "099d677ebf04262947162666c1d13aca09cb76dfebb68072ac737e3bc984ce93",
+              "headingPath": "貳、營運概況",
+              "ordinal": 4,
+              "structuralPath": "/w:document/w:body/w:p[4]",
+              "styleId": null,
+              "text": "本公司成立於民國88年，持續深耕核心業務。",
+              "textHash": "0c45075bb130f85963f63cc66658346cc2e873e843f97e9a2f6ac3293d7c5153"
+            }
+          ],
+          "oldEnBlocks": [
+            {
+              "contextHash": "8331ab57f2485483c9bba99ef6e8c051230e4dad4fe9c63d895e9fb572c0d16c",
+              "headingPath": "II. Operational Overview",
+              "ordinal": 4,
+              "structuralPath": "/w:document/w:body/w:p[4]",
+              "styleId": null,
+              "text": "Founded in 1999, the Company remains focused on core operations.",
+              "textHash": "e70b6595091eeee487ae6ea8a1b7b0b3109b32c7d0f36624343fa440733d2033"
+            }
+          ],
+          "oldZhBlocks": [],
+          "proposedPatchLocator": null,
+          "reason": "old_zh baseline is missing; manual confirmation required before patching (S09/AC12).",
+          "status": "NeedsReview"
+        },
+        {
+          "alignmentMethod": "OrdinalFallbackWithoutOldZh",
+          "blockReason": "MissingOldZhRequiresConfirmation",
+          "canAutoEmitPatch": false,
+          "confidence": 0.4,
+          "diffId": "764f3e57-2c75-4c88-8491-e138540ec3b3",
+          "kind": "Blocked",
+          "newZhBlocks": [
+            {
+              "contextHash": "632055f7dc85dfae05c6170d129d8f3c85ed54892abebd3aef24c762f6b78909",
+              "headingPath": "貳、營運概況",
+              "ordinal": 5,
+              "structuralPath": "/w:document/w:body/w:p[5]",
+              "styleId": null,
+              "text": "114年度營業收入為新台幣56億元，較113年度歷史基準成長12%。",
+              "textHash": "d8fd9e8e42d3594e0eb38c9a573fb8bf67484704b5dfc72bce6eed3b97895115"
+            }
+          ],
+          "oldEnBlocks": [
+            {
+              "contextHash": "c3de8c40d16852e1c690b7427f93d23b2b7e2df2849051aad73465dc1f430b06",
+              "headingPath": "II. Operational Overview",
+              "ordinal": 5,
+              "structuralPath": "/w:document/w:body/w:p[5]",
+              "styleId": null,
+              "text": "2024 operating revenue was NT$5.0 billion, up 10% from 2023.",
+              "textHash": "e5a68dcf0967c84952c424c3bd066b0067544f3c669948af9699c352869b7b0a"
+            }
+          ],
+          "oldZhBlocks": [],
+          "proposedPatchLocator": null,
+          "reason": "old_zh baseline is missing; manual confirmation required before patching (S09/AC12).",
+          "status": "NeedsReview"
+        },
+        {
+          "alignmentMethod": "OrdinalFallbackWithoutOldZh",
+          "blockReason": "MissingOldZhRequiresConfirmation",
+          "canAutoEmitPatch": false,
+          "confidence": 0.4,
+          "diffId": "b805537b-88f5-45b2-b331-a84557c10e9f",
+          "kind": "Blocked",
+          "newZhBlocks": [
+            {
+              "contextHash": "ea1d273b1d01a44bb5af41141a9575e449e38ca8f54783c40fc97b3588636aad",
+              "headingPath": "貳、營運概況",
+              "ordinal": 6,
+              "structuralPath": "/w:document/w:body/w:p[6]",
+              "styleId": null,
+              "text": "重複條款：請參閱附錄說明。",
+              "textHash": "0074dbb7c0fdfe3e79c02904a29e18968f1a88529198a35cca0b6f8631083488"
+            }
+          ],
+          "oldEnBlocks": [
+            {
+              "contextHash": "c353492648b47246103a952dfcb9bfbcd426f0eb6a8488075d2684eb420aa7bb",
+              "headingPath": "II. Operational Overview",
+              "ordinal": 6,
+              "structuralPath": "/w:document/w:body/w:p[6]",
+              "styleId": null,
+              "text": "The quality policy remains unchanged under existing internal controls.",
+              "textHash": "b224446658bb4bb666f02f786bdab9f175cf69e5acd1f414729e27e05be9b602"
+            }
+          ],
+          "oldZhBlocks": [],
+          "proposedPatchLocator": null,
+          "reason": "old_zh baseline is missing; manual confirmation required before patching (S09/AC12).",
+          "status": "NeedsReview"
+        },
+        {
+          "alignmentMethod": "OrdinalFallbackWithoutOldZh",
+          "blockReason": "MissingOldZhRequiresConfirmation",
+          "canAutoEmitPatch": false,
+          "confidence": 0.4,
+          "diffId": "f72738e2-0334-4631-8701-2ef09a9fd2a5",
+          "kind": "Blocked",
+          "newZhBlocks": [
+            {
+              "contextHash": "10a69598d86edc139829bfa5a86ec862d92a4920ed932b6abfbb324cb7c4461d",
+              "headingPath": "貳、營運概況",
+              "ordinal": 7,
+              "structuralPath": "/w:document/w:body/w:p[7]",
+              "styleId": null,
+              "text": "重複條款：請參閱附錄說明。",
+              "textHash": "0074dbb7c0fdfe3e79c02904a29e18968f1a88529198a35cca0b6f8631083488"
+            }
+          ],
+          "oldEnBlocks": [
+            {
+              "contextHash": "68a39f93d462d68a378fd7fdc953d8a2c63c5e16a9cfceed4a6e553b3a87ff43",
+              "headingPath": "II. Operational Overview",
+              "ordinal": 7,
+              "structuralPath": "/w:document/w:body/w:p[7]",
+              "styleId": null,
+              "text": "Repeated clause: please refer to the appendix.",
+              "textHash": "53042e78c2b887f697498521ce301047b5dd4d8539aec3c72ed5b6c404d9ed3b"
+            }
+          ],
+          "oldZhBlocks": [],
+          "proposedPatchLocator": null,
+          "reason": "old_zh baseline is missing; manual confirmation required before patching (S09/AC12).",
+          "status": "NeedsReview"
+        },
+        {
+          "alignmentMethod": "OrdinalFallbackWithoutOldZh",
+          "blockReason": "MissingOldZhRequiresConfirmation",
+          "canAutoEmitPatch": false,
+          "confidence": 0.4,
+          "diffId": "dcdeef87-8384-429a-ab81-f9a5da9f6f00",
+          "kind": "Blocked",
+          "newZhBlocks": [
+            {
+              "contextHash": "69b5b196edcdd41c9fffe8cd1d196919a5c6ea9af284b453979ac363db2a032f",
+              "headingPath": "貳、營運概況",
+              "ordinal": 8,
+              "structuralPath": "/w:document/w:body/w:p[8]",
+              "styleId": null,
+              "text": "品質政策維持不變，並遵循既有內控規範。",
+              "textHash": "295de2295488d331aba721ab483ef40d0dc2212fa2e0cdf4c35cde78ec510ab0"
+            }
+          ],
+          "oldEnBlocks": [
+            {
+              "contextHash": "e4791381c5355c29d09bcb25c07c6ab55558b6765bb463b40905aebe3b5d2af7",
+              "headingPath": "II. Operational Overview",
+              "ordinal": 8,
+              "structuralPath": "/w:document/w:body/w:p[8]",
+              "styleId": null,
+              "text": "Repeated clause: please refer to the appendix.",
+              "textHash": "53042e78c2b887f697498521ce301047b5dd4d8539aec3c72ed5b6c404d9ed3b"
+            }
+          ],
+          "oldZhBlocks": [],
+          "proposedPatchLocator": null,
+          "reason": "old_zh baseline is missing; manual confirmation required before patching (S09/AC12).",
+          "status": "NeedsReview"
+        },
+        {
+          "alignmentMethod": "OrdinalFallbackWithoutOldZh",
+          "blockReason": "MissingOldZhRequiresConfirmation",
+          "canAutoEmitPatch": false,
+          "confidence": 0.4,
+          "diffId": "7c04ed19-eb72-4fb3-ade0-78b558f29a52",
+          "kind": "Blocked",
+          "newZhBlocks": [
+            {
+              "contextHash": "e1bc38645d2ef24ea0c45b302050a4af878d50bd53b26a1fb46d38f4c7bacce5",
+              "headingPath": "貳、營運概況",
+              "ordinal": 9,
+              "structuralPath": "/w:document/w:body/w:p[9]",
+              "styleId": null,
+              "text": "研發重點包含AI系統。",
+              "textHash": "02266e5c10d94ab1c01466b8b5a250b57841288b65c1b4e82c234883b12bb912"
+            }
+          ],
+          "oldEnBlocks": [
+            {
+              "contextHash": "034b46a743634a826e5371e6dbcc9281d1a35a1a023a52cbf4b253bd97308ddf",
+              "headingPath": "II. Operational Overview",
+              "ordinal": 9,
+              "structuralPath": "/w:document/w:body/w:p[9]",
+              "styleId": null,
+              "text": "R&D priorities cover AI systems and automation workflows.",
+              "textHash": "825b5f7ce9eeed651c603505615abffef3b506119c414bdcc4f07b25a214113d"
+            }
+          ],
+          "oldZhBlocks": [],
+          "proposedPatchLocator": null,
+          "reason": "old_zh baseline is missing; manual confirmation required before patching (S09/AC12).",
+          "status": "NeedsReview"
+        },
+        {
+          "alignmentMethod": "OrdinalFallbackWithoutOldZh",
+          "blockReason": "MissingOldZhRequiresConfirmation",
+          "canAutoEmitPatch": false,
+          "confidence": 0.4,
+          "diffId": "3d41c924-542b-4b20-9c13-9347547fec09",
+          "kind": "Blocked",
+          "newZhBlocks": [
+            {
+              "contextHash": "33d4528f7c50923257852196ba3cf57a79f2493f298d1a81231d396764a21310",
+              "headingPath": "貳、營運概況",
+              "ordinal": 10,
+              "structuralPath": "/w:document/w:body/w:p[10]",
+              "styleId": null,
+              "text": "研發重點包含自動化流程。",
+              "textHash": "abdfc3e914b7d82094a1dcc3f70a971629835b5727060385aa6da8cb03fd1543"
+            }
+          ],
+          "oldEnBlocks": [
+            {
+              "contextHash": "fe40ab4c19ac57a9cb5e51cc26684ee1936b56a62e1d6c2f2dff5d6d75625ea6",
+              "headingPath": "II. Operational Overview",
+              "ordinal": 10,
+              "structuralPath": "/w:document/w:body/w:p[10]",
+              "styleId": null,
+              "text": "Sustainability Goal 1: carbon reduction.",
+              "textHash": "17b8e7b1350eb2ddbf6488cc8095e154890107cb94db9927eeb6a44e72418ddd"
+            }
+          ],
+          "oldZhBlocks": [],
+          "proposedPatchLocator": null,
+          "reason": "old_zh baseline is missing; manual confirmation required before patching (S09/AC12).",
+          "status": "NeedsReview"
+        },
+        {
+          "alignmentMethod": "OrdinalFallbackWithoutOldZh",
+          "blockReason": "MissingOldZhRequiresConfirmation",
+          "canAutoEmitPatch": false,
+          "confidence": 0.4,
+          "diffId": "bb3e3931-279b-442f-9344-ff11352df188",
+          "kind": "Blocked",
+          "newZhBlocks": [
+            {
+              "contextHash": "7a5e4b6b055af1d16d69989861379077b47c28151ad7282bedce291b0cf6fcf6",
+              "headingPath": "貳、營運概況",
+              "ordinal": 11,
+              "structuralPath": "/w:document/w:body/w:p[11]",
+              "styleId": null,
+              "text": "永續發展目標整合為減碳與節水雙軌推動。",
+              "textHash": "e8c01db6ba72e3daef4d16095b9331bb06b5d783a04fa82f3a68afabf97aea50"
+            }
+          ],
+          "oldEnBlocks": [
+            {
+              "contextHash": "96ee17ce79e0b9ceeaf6053ec9cba899d2826fdbb206d6baaf5a3de2df39563f",
+              "headingPath": "II. Operational Overview",
+              "ordinal": 11,
+              "structuralPath": "/w:document/w:body/w:p[11]",
+              "styleId": null,
+              "text": "Sustainability Goal 2: water conservation.",
+              "textHash": "3de498f4fd1859bceed3da97dc1ee3751ce71d63a08a058a224180c9df2bd26b"
+            }
+          ],
+          "oldZhBlocks": [],
+          "proposedPatchLocator": null,
+          "reason": "old_zh baseline is missing; manual confirmation required before patching (S09/AC12).",
+          "status": "NeedsReview"
+        },
+        {
+          "alignmentMethod": "OrdinalFallbackWithoutOldZh",
+          "blockReason": "MissingOldZhRequiresConfirmation",
+          "canAutoEmitPatch": false,
+          "confidence": 0.4,
+          "diffId": "cf0df7aa-3657-4876-a5d3-4acf7f0b237e",
+          "kind": "Blocked",
+          "newZhBlocks": [
+            {
+              "contextHash": "0e1f11a099fa011d2992b53756d19d336c683421a157cbddf6b00d4a0eb08593",
+              "headingPath": "貳、營運概況",
+              "ordinal": 12,
+              "structuralPath": "/w:document/w:body/w:p[12]",
+              "styleId": null,
+              "text": "新增風險揭露段落：說明供應鏈韌性。",
+              "textHash": "43dd99d3a438135489839f7f52238c90cbf74b8e9204c0f8d69cd0a73f8704cc"
+            }
+          ],
+          "oldEnBlocks": [
+            {
+              "contextHash": "de4be65562813708d84f630a44c95e1b22b4c630bc127e9c79a940785493d98e",
+              "headingPath": "II. Operational Overview",
+              "ordinal": 12,
+              "structuralPath": "/w:document/w:body/w:p[12]",
+              "styleId": null,
+              "text": "Legacy obsolete clause scheduled for removal this year.",
+              "textHash": "f39dce75fab9d80c5076d1293f1287a1606e7639c300e489fffbdff0fcd04904"
+            }
+          ],
+          "oldZhBlocks": [],
+          "proposedPatchLocator": null,
+          "reason": "old_zh baseline is missing; manual confirmation required before patching (S09/AC12).",
+          "status": "NeedsReview"
+        }
+      ],
+      "newZhPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s08-align\\new_zh.docx",
+      "oldEnPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s08-align\\old_en.docx",
+      "oldZhPath": null,
+      "oldZhPresent": false,
+      "reportId": "edbb06b1-2bd1-4f57-82b9-8cb771f9bba8",
+      "warnings": [
+        "old_zh is missing; all alignment candidates require explicit manual confirmation (AC12/S09)."
+      ]
+    }
+  },
+  "threeWayWithExclusions": {
+    "exitCode": 0,
+    "itemCount": 12,
+    "kindCounts": [
+      {
+        "Added": 1
+      },
+      {
+        "Blocked": 2
+      },
+      {
+        "Deleted": 1
+      },
+      {
+        "Excluded": 2
+      },
+      {
+        "Merged": 1
+      },
+      {
+        "Modified": 1
+      },
+      {
+        "Moved": 1
+      },
+      {
+        "Split": 1
+      },
+      {
+        "Unchanged": 2
+      }
+    ],
+    "reportId": "aac51613-b960-4f99-95c5-c96d0d4b5a00"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "allPrePostHashesIdentical": true,
+  "fixtureDirectory": "tests/fixtures/synthetic/s09",
+  "postRunSha256": {
+    "comparison-contradictory.docx": "105cbbc2d7aafffdeb261658f534755b5cf54b109a28bafbffec110147f5447e",
+    "comparison-matching.docx": "23bb3e655b97671f4da87b2c0c2120ce9336a082ac6fdfe5fb0f740291ec8b54",
+    "new_zh.docx": "e13fbbe81ebafc33a3818364446ff855b790bb1f2735ba3e88318c99c08a866d",
+    "old_en.docx": "c8b218b94aeee80c9de9a2b9d3e4b259454aae2a8918dfdb52428357db9afe9e",
+    "old_zh.docx": "a3cfbeae6a85e2237c3af15ebc127b56cb02bf3ffb7ed70ae7a062fe74b80c91"
+  },
+  "preRunSha256": {
+    "comparison-contradictory.docx": "105cbbc2d7aafffdeb261658f534755b5cf54b109a28bafbffec110147f5447e",
+    "comparison-matching.docx": "23bb3e655b97671f4da87b2c0c2120ce9336a082ac6fdfe5fb0f740291ec8b54",
+    "new_zh.docx": "e13fbbe81ebafc33a3818364446ff855b790bb1f2735ba3e88318c99c08a866d",
+    "old_en.docx": "c8b218b94aeee80c9de9a2b9d3e4b259454aae2a8918dfdb52428357db9afe9e",
+    "old_zh.docx": "a3cfbeae6a85e2237c3af15ebc127b56cb02bf3ffb7ed70ae7a062fe74b80c91"
+  },
+  "screenshotOutputs": {
+    "t11-desktop-blocked.png": "3056ae560cd447ce5302249695a5954944f2d65fe1d23c3703b409e30a8e5877",
+    "t11-desktop-import.png": "50515448af853706057207792eeb9ba5387b46d25ebdf22e6ed8a1e6d7686841"
+  }
+}

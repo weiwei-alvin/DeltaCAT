@@ -1,0 +1,142 @@
+{
+  "byteSize": 1401,
+  "filePath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s04\\comparison-complex.docx",
+  "fileSha256": "cee7ab367ff0a462ab49298f7ca4ab4d40ec9446d3ef615123a54a7b33108788",
+  "mainBodyBlocks": [
+    {
+      "contextHash": "fb657c343ce4af5c11205022de3687434bd8ea06ed31dbe4be299991889607d2",
+      "gridSpan": null,
+      "id": "/w:document/w:body/w:p[1]#8e648810",
+      "kind": "Paragraph",
+      "ordinal": 1,
+      "partUri": "/word/document.xml",
+      "runSpans": [
+        {
+          "colorHex": null,
+          "endUtf16": 13,
+          "formatHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "isBold": false,
+          "isItalic": false,
+          "protectedBoundary": null,
+          "startUtf16": 0,
+          "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+        },
+        {
+          "colorHex": null,
+          "endUtf16": 16,
+          "formatHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "isBold": false,
+          "isItalic": false,
+          "protectedBoundary": "del",
+          "startUtf16": 13,
+          "xmlPath": "/w:document/w:body/w:p[1]/w:del/w:r[2]"
+        },
+        {
+          "colorHex": null,
+          "endUtf16": 19,
+          "formatHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "isBold": false,
+          "isItalic": false,
+          "protectedBoundary": "ins",
+          "startUtf16": 16,
+          "xmlPath": "/w:document/w:body/w:p[1]/w:ins/w:r[3]"
+        }
+      ],
+      "structuralPath": "/w:document/w:body/w:p[1]",
+      "styleId": null,
+      "tableColumnIndex": null,
+      "tableRowIndex": null,
+      "text": "Simple part: oldnew",
+      "textHash": "8e6488101d79ae0804dbebc8adf322096c908d44596e85e56b76a1dbf1a74059",
+      "verticalMerge": null
+    },
+    {
+      "contextHash": "b24d8848e8ff9818fb64a0887b097dfaa97e07776607bd8c17a2049f913c91b3",
+      "gridSpan": null,
+      "id": "/w:document/w:body/w:p[2]#206458e6",
+      "kind": "Paragraph",
+      "ordinal": 2,
+      "partUri": "/word/document.xml",
+      "runSpans": [
+        {
+          "colorHex": null,
+          "endUtf16": 12,
+          "formatHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "isBold": false,
+          "isItalic": false,
+          "protectedBoundary": "moveFrom",
+          "startUtf16": 0,
+          "xmlPath": "/w:document/w:body/w:p[2]/w:moveFrom/w:r[1]"
+        }
+      ],
+      "structuralPath": "/w:document/w:body/w:p[2]",
+      "styleId": null,
+      "tableColumnIndex": null,
+      "tableRowIndex": null,
+      "text": "Moved clause",
+      "textHash": "206458e6c3ccd6517e033993f1f007c3d65b70a1740e8b70257757c84f09dd5e",
+      "verticalMerge": null
+    },
+    {
+      "contextHash": "0a011bda7c587d4d35b4dd091347ccb01e5bd14791ec29b6ee12e757ba5f8a07",
+      "gridSpan": null,
+      "id": "/w:document/w:body/w:p[3]#f2324bdf",
+      "kind": "Paragraph",
+      "ordinal": 3,
+      "partUri": "/word/document.xml",
+      "runSpans": [
+        {
+          "colorHex": null,
+          "endUtf16": 16,
+          "formatHash": "3fc1d45af95b62a8c67b23b94af5a7654b6f092b221d84ca64095dadae6e0115",
+          "isBold": true,
+          "isItalic": false,
+          "protectedBoundary": null,
+          "startUtf16": 0,
+          "xmlPath": "/w:document/w:body/w:p[3]/w:r[1]"
+        }
+      ],
+      "structuralPath": "/w:document/w:body/w:p[3]",
+      "styleId": null,
+      "tableColumnIndex": null,
+      "tableRowIndex": null,
+      "text": "Formatted change",
+      "textHash": "f2324bdf96b895f69ceddf9c71e2dd7639a0a24eddde36b00e0db8672c99729e",
+      "verticalMerge": null
+    }
+  ],
+  "parts": [
+    {
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml",
+      "isSupportedMainStory": true,
+      "partUri": "/word/document.xml",
+      "relationships": [],
+      "uncompressedSha256": "b6f4087bf616923c8b2702224e5845e96f32c9f3d7c0924f27401c84c956eeb7",
+      "uncompressedSize": 977
+    }
+  ],
+  "sdkValidationErrors": [],
+  "unsupportedBoundaries": [
+    {
+      "description": "Move revision (w:moveFrom) detected; requires explicit review.",
+      "isBlocking": true,
+      "kind": "MoveRevision",
+      "partUri": "/word/document.xml",
+      "structuralPath": "/document/body/p/moveFrom"
+    },
+    {
+      "description": "Formatting revision (w:pPrChange) detected; blocked from auto-projection.",
+      "isBlocking": true,
+      "kind": "FormattingRevision",
+      "partUri": "/word/document.xml",
+      "structuralPath": "/document/body/p/pPr/pPrChange"
+    },
+    {
+      "description": "Formatting revision (w:rPrChange) detected; blocked from auto-projection.",
+      "isBlocking": true,
+      "kind": "FormattingRevision",
+      "partUri": "/word/document.xml",
+      "structuralPath": "/document/body/p/r/rPr/rPrChange"
+    }
+  ]
+}

@@ -1,0 +1,3117 @@
+[
+  {
+    "blockReasons": [],
+    "caseId": "n01",
+    "decisions": [
+      {
+        "action": "Exact",
+        "batchId": "e3522f21-8aa7-4ef9-b8ca-2784807beec3",
+        "blockReason": "None",
+        "caseId": "n01",
+        "evidence": [
+          {
+            "detail": "HeadingOrLabel",
+            "source": "Location"
+          },
+          {
+            "detail": "Year (Calendar=Roc)",
+            "source": "Semantic"
+          }
+        ],
+        "expectedHash": "1cb76f4a48c0981d16e53599a93e429e32de157d8b7a29d5ebda24a50b30d23e",
+        "id": "9b058531-314a-474b-a25f-d4a44e90b130",
+        "policyVersion": "1.0.0",
+        "reason": "Deterministic numeric conversion verified (115 + 1911 = 2026).",
+        "rendered": "2026",
+        "sourceOccurrenceId": "77d7ffdc-38d8-4a34-a1d3-685ce30895be",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "20934ef6898a4887c2a4f43e1b234313d2ad5fefb3d1687027f822f25ea0d041",
+          "expectedTextHash": "1cb76f4a48c0981d16e53599a93e429e32de157d8b7a29d5ebda24a50b30d23e",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:p[1]"
+        },
+        "targetOccurrenceId": "197bf45e-24b7-490c-bf63-590a52150abf",
+        "tmRoute": "None",
+        "transformationFormula": "115 + 1911 = 2026"
+      }
+    ],
+    "policyVersion": "1.0.0",
+    "sourceOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:p[1]#1fdc74d4",
+        "blockText": "年份：115年",
+        "blockTextHash": "1fdc74d42c1f9d3cc353a7cf369a32320770e3098b9feacd7b2b815a63b309bd",
+        "calendar": "Roc",
+        "canonicalDecimalString": "2026",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "77d7ffdc-38d8-4a34-a1d3-685ce30895be",
+        "locationType": "HeadingOrLabel",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "115",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": null,
+        "semanticType": "Year",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "年份：",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+          },
+          {
+            "endUtf16": 6,
+            "rawFragment": "115",
+            "startUtf16": 3,
+            "xmlPath": "/w:document/w:body/w:p[1]/w:r[2]"
+          },
+          {
+            "endUtf16": 7,
+            "rawFragment": "年",
+            "startUtf16": 6,
+            "xmlPath": "/w:document/w:body/w:p[1]/w:r[3]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[1]",
+        "tableId": null,
+        "unit": "年"
+      }
+    ],
+    "succeeded": true,
+    "targetOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:p[1]#1cb76f4a",
+        "blockText": "Year: 2025",
+        "blockTextHash": "1cb76f4a48c0981d16e53599a93e429e32de157d8b7a29d5ebda24a50b30d23e",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "2025",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "197bf45e-24b7-490c-bf63-590a52150abf",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "2025",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": 1,
+        "semanticType": "Quantity",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 10,
+            "rawFragment": "2025",
+            "startUtf16": 6,
+            "xmlPath": "/w:document/w:body/w:p[1]/w:r[2]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[1]",
+        "tableId": null,
+        "unit": null
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "blockReasons": [],
+    "caseId": "n02",
+    "decisions": [
+      {
+        "action": "Unchanged",
+        "batchId": "14d8aa86-e269-4662-87ae-7df4a84b2fc4",
+        "blockReason": "None",
+        "caseId": "n02",
+        "evidence": [
+          {
+            "detail": "TableNumericCell",
+            "source": "Location"
+          },
+          {
+            "detail": "Amount (Calendar=Unknown)",
+            "source": "Semantic"
+          },
+          {
+            "detail": "營業收入 (NT$ 千元) > 財務年度 > 2025",
+            "source": "TableHeaders"
+          }
+        ],
+        "expectedHash": "dcbe686b61e5069f892afca4468c6d4c4d9f47b5f99b1d6868b4df71d46ba679",
+        "id": "3118091d-d6a6-4fb0-b9b0-0c2b819f4e0d",
+        "policyVersion": "1.0.0",
+        "reason": "Value unchanged between old_zh and new_zh; existing target value preserved.",
+        "rendered": "50,000",
+        "sourceOccurrenceId": "14b94509-c44a-43b1-88e6-85b60de5f5de",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "f0e25ed5b8f90058bd6ddb43b4ed93284e6573bd9dc80b93b3e3d18d3e0b9a5b",
+          "expectedTextHash": "dcbe686b61e5069f892afca4468c6d4c4d9f47b5f99b1d6868b4df71d46ba679",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]"
+        },
+        "targetOccurrenceId": "338c718e-45a8-4035-9783-4fe098d14672",
+        "tmRoute": "NoneNumericTableCell",
+        "transformationFormula": "decimal(50,000) * 1000 = 50000000"
+      },
+      {
+        "action": "Exact",
+        "batchId": "14d8aa86-e269-4662-87ae-7df4a84b2fc4",
+        "blockReason": "None",
+        "caseId": "n02",
+        "evidence": [
+          {
+            "detail": "TableNumericCell",
+            "source": "Location"
+          },
+          {
+            "detail": "Amount (Calendar=Unknown)",
+            "source": "Semantic"
+          },
+          {
+            "detail": "營業收入 (NT$ 千元) > 財務年度 > 2026",
+            "source": "TableHeaders"
+          }
+        ],
+        "expectedHash": "374c2e9f527ec3577ca0c15cf00245a2e84778a73170a8a1880c90220325ab08",
+        "id": "6cdcd3b2-f116-4b11-8006-ec7e3ca8be70",
+        "policyVersion": "1.0.0",
+        "reason": "Deterministic numeric conversion verified (decimal(56,000) * 1000 = 56000000).",
+        "rendered": "56,000",
+        "sourceOccurrenceId": "ffd96f37-ce97-4ffa-bb87-8da862072f10",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "de11ca083b9998ceb0fe0f27c2742f55396121f0bfb0aa353fb4d8e7b8cb75b1",
+          "expectedTextHash": "374c2e9f527ec3577ca0c15cf00245a2e84778a73170a8a1880c90220325ab08",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[3]/w:p[1]"
+        },
+        "targetOccurrenceId": "cf8580f8-f14d-4cf4-9603-a753ed7db8f6",
+        "tmRoute": "NoneNumericTableCell",
+        "transformationFormula": "decimal(56,000) * 1000 = 56000000"
+      }
+    ],
+    "policyVersion": "1.0.0",
+    "sourceOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]#dcbe686b",
+        "blockText": "50,000",
+        "blockTextHash": "dcbe686b61e5069f892afca4468c6d4c4d9f47b5f99b1d6868b4df71d46ba679",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "50000000",
+        "colIndex": 1,
+        "currency": "NT$",
+        "headerIds": [
+          "營業收入 (NT$ 千元)",
+          "財務年度",
+          "2025"
+        ],
+        "headingPath": null,
+        "id": "14b94509-c44a-43b1-88e6-85b60de5f5de",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "50,000",
+        "rowIndex": 2,
+        "rowLabel": "營業收入 (NT$ 千元)",
+        "scale": 1000,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 6,
+            "rawFragment": "50,000",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": "千元"
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[3]/w:p[1]#a200c830",
+        "blockText": "56,000",
+        "blockTextHash": "a200c8307cc666ac948ed4b5bf347fa8884a88868345ec181731ef6ffc35de01",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "56000000",
+        "colIndex": 2,
+        "currency": "NT$",
+        "headerIds": [
+          "營業收入 (NT$ 千元)",
+          "財務年度",
+          "2026"
+        ],
+        "headingPath": null,
+        "id": "ffd96f37-ce97-4ffa-bb87-8da862072f10",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "56,000",
+        "rowIndex": 2,
+        "rowLabel": "營業收入 (NT$ 千元)",
+        "scale": 1000,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 6,
+            "rawFragment": "56,000",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[3]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[3]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": "千元"
+      }
+    ],
+    "succeeded": true,
+    "targetOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]#dcbe686b",
+        "blockText": "50,000",
+        "blockTextHash": "dcbe686b61e5069f892afca4468c6d4c4d9f47b5f99b1d6868b4df71d46ba679",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "50000000",
+        "colIndex": 1,
+        "currency": "NT$",
+        "headerIds": [
+          "Operating Revenue (NT$ Thousands)",
+          "Fiscal Year",
+          "2025"
+        ],
+        "headingPath": null,
+        "id": "338c718e-45a8-4035-9783-4fe098d14672",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "50,000",
+        "rowIndex": 2,
+        "rowLabel": "Operating Revenue (NT$ Thousands)",
+        "scale": 1000,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 6,
+            "rawFragment": "50,000",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": "千元"
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[3]/w:p[1]#374c2e9f",
+        "blockText": "52,000",
+        "blockTextHash": "374c2e9f527ec3577ca0c15cf00245a2e84778a73170a8a1880c90220325ab08",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "52000000",
+        "colIndex": 2,
+        "currency": "NT$",
+        "headerIds": [
+          "Operating Revenue (NT$ Thousands)",
+          "Fiscal Year",
+          "2026"
+        ],
+        "headingPath": null,
+        "id": "cf8580f8-f14d-4cf4-9603-a753ed7db8f6",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "52,000",
+        "rowIndex": 2,
+        "rowLabel": "Operating Revenue (NT$ Thousands)",
+        "scale": 1000,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 6,
+            "rawFragment": "52,000",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[3]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[3]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": "千元"
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "blockReasons": [],
+    "caseId": "n03",
+    "decisions": [
+      {
+        "action": "Exact",
+        "batchId": "2b2e6789-94f6-4e47-9e19-bd56c8a0a039",
+        "blockReason": "None",
+        "caseId": "n03",
+        "evidence": [
+          {
+            "detail": "TableNumericCell",
+            "source": "Location"
+          },
+          {
+            "detail": "Year (Calendar=Roc)",
+            "source": "Semantic"
+          },
+          {
+            "detail": "民國年度 > 值",
+            "source": "TableHeaders"
+          }
+        ],
+        "expectedHash": "b2b2f104d32c638903e151a9b20d6e27b41d8c0c84cf8458738f83ca2f1dd744",
+        "id": "00a48762-67bd-4568-8862-3141760dffd2",
+        "policyVersion": "1.0.0",
+        "reason": "Deterministic numeric conversion verified (115 + 1911 = 2026).",
+        "rendered": "2026",
+        "sourceOccurrenceId": "531863dd-e905-49ed-bde4-d6c455d0a8b7",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "152bc605d65f91f5d177170a6e66e9f6f255c1801119d76f76c2c2870005dd24",
+          "expectedTextHash": "b2b2f104d32c638903e151a9b20d6e27b41d8c0c84cf8458738f83ca2f1dd744",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]"
+        },
+        "targetOccurrenceId": "b702f545-597d-46c6-b45f-072ac8878c20",
+        "tmRoute": "NoneNumericTableCell",
+        "transformationFormula": "115 + 1911 = 2026"
+      },
+      {
+        "action": "Exact",
+        "batchId": "2b2e6789-94f6-4e47-9e19-bd56c8a0a039",
+        "blockReason": "None",
+        "caseId": "n03",
+        "evidence": [
+          {
+            "detail": "TableNumericCell",
+            "source": "Location"
+          },
+          {
+            "detail": "Quantity (Calendar=Unknown)",
+            "source": "Semantic"
+          },
+          {
+            "detail": "員工人數 > 值",
+            "source": "TableHeaders"
+          }
+        ],
+        "expectedHash": "9f1f9dce319c4700ef28ec8c53bd3cc8e6abe64c68385479ab89215806a5bdd6",
+        "id": "9f61a71f-ba90-4a75-8459-0cff2f8b0d09",
+        "policyVersion": "1.0.0",
+        "reason": "Deterministic numeric conversion verified (exact(115) -> 115).",
+        "rendered": "115",
+        "sourceOccurrenceId": "f7afebe4-6f2e-440b-8fdb-d6c9e07a910c",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "a9ce01075a38e161bcd80bcc155f0bf06a8b55737008c5ccf3f2268fa56373ba",
+          "expectedTextHash": "9f1f9dce319c4700ef28ec8c53bd3cc8e6abe64c68385479ab89215806a5bdd6",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]"
+        },
+        "targetOccurrenceId": "4982f762-1d5d-4573-a2ef-08c8947eb52d",
+        "tmRoute": "NoneNumericTableCell",
+        "transformationFormula": "exact(115) -> 115"
+      },
+      {
+        "action": "Unchanged",
+        "batchId": "2b2e6789-94f6-4e47-9e19-bd56c8a0a039",
+        "blockReason": "None",
+        "caseId": "n03",
+        "evidence": [
+          {
+            "detail": "TableTextCell",
+            "source": "Location"
+          },
+          {
+            "detail": "Identifier (Calendar=Unknown)",
+            "source": "Semantic"
+          },
+          {
+            "detail": "股票代碼 > 值",
+            "source": "TableHeaders"
+          }
+        ],
+        "expectedHash": "7435242c50614bf90b6cf5f4eaed709af3afea3bf9c0c71f2383f4bb5f33d84c",
+        "id": "798c17d8-e122-420f-a3e9-55ba9ca313d2",
+        "policyVersion": "1.0.0",
+        "reason": "Value unchanged between old_zh and new_zh; existing target value preserved.",
+        "rendered": "0115",
+        "sourceOccurrenceId": "1689693d-fbcb-4e03-81ab-2e5a5eda6b9b",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "b817fe0672262c674859eb1a5496efba60ec673b060cbfdd6ca3dd665b406b8e",
+          "expectedTextHash": "7435242c50614bf90b6cf5f4eaed709af3afea3bf9c0c71f2383f4bb5f33d84c",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[2]/w:p[1]"
+        },
+        "targetOccurrenceId": "62963948-d995-4cd6-aa16-ebeccd3e6510",
+        "tmRoute": "None",
+        "transformationFormula": "exact(0115) -> 0115"
+      }
+    ],
+    "policyVersion": "1.0.0",
+    "sourceOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]#28dae7c8",
+        "blockText": "115",
+        "blockTextHash": "28dae7c8bde2f3ca608f86d0e16a214dee74c74bee011cdfdd46bc04b655bc14",
+        "calendar": "Roc",
+        "canonicalDecimalString": "2026",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "民國年度",
+          "值"
+        ],
+        "headingPath": null,
+        "id": "531863dd-e905-49ed-bde4-d6c455d0a8b7",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "115",
+        "rowIndex": 1,
+        "rowLabel": "民國年度",
+        "scale": null,
+        "semanticType": "Year",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "115",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]#6f266485",
+        "blockText": "115人",
+        "blockTextHash": "6f2664858a23e1a181bf48d6f6769a58bbc7fe66482e15fcb454f77157b01a11",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "115",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "員工人數",
+          "值"
+        ],
+        "headingPath": null,
+        "id": "f7afebe4-6f2e-440b-8fdb-d6c9e07a910c",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "115",
+        "rowIndex": 2,
+        "rowLabel": "員工人數",
+        "scale": 1,
+        "semanticType": "Quantity",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 4,
+            "rawFragment": "115人",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": "人"
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[2]/w:p[1]#7435242c",
+        "blockText": "0115",
+        "blockTextHash": "7435242c50614bf90b6cf5f4eaed709af3afea3bf9c0c71f2383f4bb5f33d84c",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "0115",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "股票代碼",
+          "值"
+        ],
+        "headingPath": null,
+        "id": "1689693d-fbcb-4e03-81ab-2e5a5eda6b9b",
+        "locationType": "TableTextCell",
+        "partUri": "/word/document.xml",
+        "precision": null,
+        "raw": "0115",
+        "rowIndex": 3,
+        "rowLabel": "股票代碼",
+        "scale": null,
+        "semanticType": "Identifier",
+        "sign": "NotApplicable",
+        "spanList": [
+          {
+            "endUtf16": 4,
+            "rawFragment": "0115",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      }
+    ],
+    "succeeded": true,
+    "targetOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]#b2b2f104",
+        "blockText": "2025",
+        "blockTextHash": "b2b2f104d32c638903e151a9b20d6e27b41d8c0c84cf8458738f83ca2f1dd744",
+        "calendar": "Roc",
+        "canonicalDecimalString": "3936",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "ROC Year",
+          "Value"
+        ],
+        "headingPath": null,
+        "id": "b702f545-597d-46c6-b45f-072ac8878c20",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "2025",
+        "rowIndex": 1,
+        "rowLabel": "ROC Year",
+        "scale": null,
+        "semanticType": "Year",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 4,
+            "rawFragment": "2025",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]#9f1f9dce",
+        "blockText": "114",
+        "blockTextHash": "9f1f9dce319c4700ef28ec8c53bd3cc8e6abe64c68385479ab89215806a5bdd6",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "114",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "Employees",
+          "Value"
+        ],
+        "headingPath": null,
+        "id": "4982f762-1d5d-4573-a2ef-08c8947eb52d",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "114",
+        "rowIndex": 2,
+        "rowLabel": "Employees",
+        "scale": 1,
+        "semanticType": "Quantity",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "114",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[2]/w:p[1]#7435242c",
+        "blockText": "0115",
+        "blockTextHash": "7435242c50614bf90b6cf5f4eaed709af3afea3bf9c0c71f2383f4bb5f33d84c",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "0115",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "Stock Code",
+          "Value"
+        ],
+        "headingPath": null,
+        "id": "62963948-d995-4cd6-aa16-ebeccd3e6510",
+        "locationType": "TableTextCell",
+        "partUri": "/word/document.xml",
+        "precision": null,
+        "raw": "0115",
+        "rowIndex": 3,
+        "rowLabel": "Stock Code",
+        "scale": null,
+        "semanticType": "Identifier",
+        "sign": "NotApplicable",
+        "spanList": [
+          {
+            "endUtf16": 4,
+            "rawFragment": "0115",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "blockReasons": [],
+    "caseId": "n04",
+    "decisions": [
+      {
+        "action": "Review",
+        "batchId": "dfa83609-15f7-4783-b336-da79e553dd77",
+        "blockReason": "AmbiguousNumericContext",
+        "caseId": "n04",
+        "evidence": [
+          {
+            "detail": "Prose",
+            "source": "Location"
+          },
+          {
+            "detail": "Unknown (Calendar=Unknown)",
+            "source": "Semantic"
+          }
+        ],
+        "expectedHash": "9f1f9dce319c4700ef28ec8c53bd3cc8e6abe64c68385479ab89215806a5bdd6",
+        "id": "807a68d9-9ad7-4469-92b0-b703e87e949c",
+        "policyVersion": "1.0.0",
+        "reason": "Numeric context or calendar system is ambiguous; manual review required.",
+        "rendered": "115",
+        "sourceOccurrenceId": "2b726276-ddba-494c-b6c5-e508ace8c190",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "20934ef6898a4887c2a4f43e1b234313d2ad5fefb3d1687027f822f25ea0d041",
+          "expectedTextHash": "9f1f9dce319c4700ef28ec8c53bd3cc8e6abe64c68385479ab89215806a5bdd6",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:p[1]"
+        },
+        "targetOccurrenceId": "041ea6fc-08a8-4781-8083-1227e54cb1fb",
+        "tmRoute": "None",
+        "transformationFormula": null
+      }
+    ],
+    "policyVersion": "1.0.0",
+    "sourceOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:p[1]#28dae7c8",
+        "blockText": "115",
+        "blockTextHash": "28dae7c8bde2f3ca608f86d0e16a214dee74c74bee011cdfdd46bc04b655bc14",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "115",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "2b726276-ddba-494c-b6c5-e508ace8c190",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "115",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": 1,
+        "semanticType": "Unknown",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "115",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[1]",
+        "tableId": null,
+        "unit": null
+      }
+    ],
+    "succeeded": true,
+    "targetOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:p[1]#9f1f9dce",
+        "blockText": "114",
+        "blockTextHash": "9f1f9dce319c4700ef28ec8c53bd3cc8e6abe64c68385479ab89215806a5bdd6",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "114",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "041ea6fc-08a8-4781-8083-1227e54cb1fb",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "114",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": 1,
+        "semanticType": "Unknown",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "114",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[1]",
+        "tableId": null,
+        "unit": null
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "blockReasons": [
+      "DuplicateNumericConflict"
+    ],
+    "caseId": "n05",
+    "decisions": [
+      {
+        "action": "Blocked",
+        "batchId": "0a514a0c-e537-4daf-9983-4f5be992606d",
+        "blockReason": "DuplicateNumericConflict",
+        "caseId": "n05",
+        "evidence": [
+          {
+            "detail": "Prose",
+            "source": "Location"
+          },
+          {
+            "detail": "Quantity (Calendar=Unknown)",
+            "source": "Semantic"
+          }
+        ],
+        "expectedHash": null,
+        "id": "46dbe1ea-f42d-42fe-8dd3-ca76bf62a7c7",
+        "policyVersion": "1.0.0",
+        "reason": "Repeated section heading or duplicate numeric paragraph blocks auto-patching.",
+        "rendered": "130",
+        "sourceOccurrenceId": "4d3dd8f8-2fd5-4e4a-acc3-278b27fc58ec",
+        "targetDraftText": null,
+        "targetLocator": null,
+        "targetOccurrenceId": null,
+        "tmRoute": "None",
+        "transformationFormula": null
+      },
+      {
+        "action": "Blocked",
+        "batchId": "0a514a0c-e537-4daf-9983-4f5be992606d",
+        "blockReason": "DuplicateNumericConflict",
+        "caseId": "n05",
+        "evidence": [
+          {
+            "detail": "Prose",
+            "source": "Location"
+          },
+          {
+            "detail": "Quantity (Calendar=Unknown)",
+            "source": "Semantic"
+          }
+        ],
+        "expectedHash": null,
+        "id": "297bbf2c-c255-450c-9d0f-b1d287b24075",
+        "policyVersion": "1.0.0",
+        "reason": "Repeated section heading or duplicate numeric paragraph blocks auto-patching.",
+        "rendered": "135",
+        "sourceOccurrenceId": "c4dce22a-f243-42a2-9d39-6ba2c525b05b",
+        "targetDraftText": null,
+        "targetLocator": null,
+        "targetOccurrenceId": null,
+        "tmRoute": "None",
+        "transformationFormula": null
+      }
+    ],
+    "policyVersion": "1.0.0",
+    "sourceOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:p[2]#f63f1913",
+        "blockText": "目標值：130",
+        "blockTextHash": "f63f1913ba46be0a9b373c308c0036cbfdc6e77f57c9adbc6bbc291a73cf2578",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "130",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": "補充說明",
+        "id": "4d3dd8f8-2fd5-4e4a-acc3-278b27fc58ec",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "130",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": 1,
+        "semanticType": "Quantity",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 7,
+            "rawFragment": "目標值：130",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[2]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[2]",
+        "tableId": null,
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:p[4]#fc0a0f5d",
+        "blockText": "目標值：135",
+        "blockTextHash": "fc0a0f5d3b9524dfe995bf0f6dc5162a642d4020b57ce427d4c5883815fa6170",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "135",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": "補充說明",
+        "id": "c4dce22a-f243-42a2-9d39-6ba2c525b05b",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "135",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": 1,
+        "semanticType": "Quantity",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 7,
+            "rawFragment": "目標值：135",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[4]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[4]",
+        "tableId": null,
+        "unit": null
+      }
+    ],
+    "succeeded": true,
+    "targetOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:p[2]#343f21fa",
+        "blockText": "Target: 120",
+        "blockTextHash": "343f21facd84fde40be5b5de77df519e8010d720149611b86dba82cc333f8c61",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "120",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": "Notes",
+        "id": "522d4fe8-c21f-4d8f-9919-61eca4c91ac0",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "120",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": 1,
+        "semanticType": "Quantity",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 11,
+            "rawFragment": "Target: 120",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[2]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[2]",
+        "tableId": null,
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:p[4]#343f21fa",
+        "blockText": "Target: 120",
+        "blockTextHash": "343f21facd84fde40be5b5de77df519e8010d720149611b86dba82cc333f8c61",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "120",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": "Notes",
+        "id": "2fd080ed-2a6b-4f83-bc3e-0e2321718397",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "120",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": 1,
+        "semanticType": "Quantity",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 11,
+            "rawFragment": "Target: 120",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[4]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[4]",
+        "tableId": null,
+        "unit": null
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "blockReasons": [],
+    "caseId": "n06",
+    "decisions": [
+      {
+        "action": "Exact",
+        "batchId": "63c6b5fd-b964-4875-aaec-9a0c88ebe2c7",
+        "blockReason": "None",
+        "caseId": "n06",
+        "evidence": [
+          {
+            "detail": "Prose",
+            "source": "Location"
+          },
+          {
+            "detail": "Amount (Calendar=Unknown)",
+            "source": "Semantic"
+          }
+        ],
+        "expectedHash": "8d0535f8ba28a952ade57263a59b6bceb325a1f318a195cd7ad93a3910797c17",
+        "id": "c64da3d9-be4c-4474-be1d-36648cf6a29d",
+        "policyVersion": "1.0.0",
+        "reason": "Deterministic numeric conversion verified (decimal(新台幣56億元) * 100000000 = 5600000000).",
+        "rendered": "NT$5.6 billion",
+        "sourceOccurrenceId": "d7808656-efba-4529-b182-939c2ff889c7",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "20934ef6898a4887c2a4f43e1b234313d2ad5fefb3d1687027f822f25ea0d041",
+          "expectedTextHash": "8d0535f8ba28a952ade57263a59b6bceb325a1f318a195cd7ad93a3910797c17",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:p[1]"
+        },
+        "targetOccurrenceId": "fc691bea-a27d-4c98-827e-20549b32c545",
+        "tmRoute": "ApprovedFullParagraphOnly",
+        "transformationFormula": "decimal(新台幣56億元) * 100000000 = 5600000000"
+      },
+      {
+        "action": "Exact",
+        "batchId": "63c6b5fd-b964-4875-aaec-9a0c88ebe2c7",
+        "blockReason": "None",
+        "caseId": "n06",
+        "evidence": [
+          {
+            "detail": "Prose",
+            "source": "Location"
+          },
+          {
+            "detail": "Year (Calendar=Roc)",
+            "source": "Semantic"
+          }
+        ],
+        "expectedHash": "8d0535f8ba28a952ade57263a59b6bceb325a1f318a195cd7ad93a3910797c17",
+        "id": "b3d8d664-44df-4144-8fd4-729653236a33",
+        "policyVersion": "1.0.0",
+        "reason": "Deterministic numeric conversion verified (115 + 1911 = 2026).",
+        "rendered": "2026",
+        "sourceOccurrenceId": "09ddca33-47f9-4027-a334-d20e8fffd93c",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "20934ef6898a4887c2a4f43e1b234313d2ad5fefb3d1687027f822f25ea0d041",
+          "expectedTextHash": "8d0535f8ba28a952ade57263a59b6bceb325a1f318a195cd7ad93a3910797c17",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:p[1]"
+        },
+        "targetOccurrenceId": "fc691bea-a27d-4c98-827e-20549b32c545",
+        "tmRoute": "ApprovedFullParagraphOnly",
+        "transformationFormula": "115 + 1911 = 2026"
+      }
+    ],
+    "policyVersion": "1.0.0",
+    "sourceOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:p[1]#40edcd4a",
+        "blockText": "115年度合併營業收入為新台幣56億元，較去年成長。",
+        "blockTextHash": "40edcd4a5916d5975a96843322e9b90372c8491e503356347bd1610e6fed0ceb",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "5600000000",
+        "colIndex": null,
+        "currency": "NT$",
+        "headerIds": [],
+        "headingPath": null,
+        "id": "d7808656-efba-4529-b182-939c2ff889c7",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "新台幣56億元",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": 100000000,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 26,
+            "rawFragment": "115年度合併營業收入為新台幣56億元，較去年成長。",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[1]",
+        "tableId": null,
+        "unit": "億元"
+      },
+      {
+        "blockId": "/w:document/w:body/w:p[1]#40edcd4a",
+        "blockText": "115年度合併營業收入為新台幣56億元，較去年成長。",
+        "blockTextHash": "40edcd4a5916d5975a96843322e9b90372c8491e503356347bd1610e6fed0ceb",
+        "calendar": "Roc",
+        "canonicalDecimalString": "2026",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "09ddca33-47f9-4027-a334-d20e8fffd93c",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "115",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": null,
+        "semanticType": "Year",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 26,
+            "rawFragment": "115年度合併營業收入為新台幣56億元，較去年成長。",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[1]",
+        "tableId": null,
+        "unit": "年"
+      }
+    ],
+    "succeeded": true,
+    "targetOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:p[1]#8d0535f8",
+        "blockText": "In 2025, consolidated operating revenue was NT$5.0 billion, growing year-over-year.",
+        "blockTextHash": "8d0535f8ba28a952ade57263a59b6bceb325a1f318a195cd7ad93a3910797c17",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "2025",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "fc691bea-a27d-4c98-827e-20549b32c545",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "2025,",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": 1,
+        "semanticType": "Unknown",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 83,
+            "rawFragment": "In 2025, consolidated operating revenue was NT$5.0 billion, growing year-over-year.",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[1]",
+        "tableId": null,
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:p[1]#8d0535f8",
+        "blockText": "In 2025, consolidated operating revenue was NT$5.0 billion, growing year-over-year.",
+        "blockTextHash": "8d0535f8ba28a952ade57263a59b6bceb325a1f318a195cd7ad93a3910797c17",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "5.0",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "672ae8ca-658a-4b54-a574-f27a40ea4c4e",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 1,
+        "raw": "5.0",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": 1,
+        "semanticType": "Unknown",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 83,
+            "rawFragment": "In 2025, consolidated operating revenue was NT$5.0 billion, growing year-over-year.",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[1]",
+        "tableId": null,
+        "unit": null
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "blockReasons": [],
+    "caseId": "n07",
+    "decisions": [
+      {
+        "action": "Exact",
+        "batchId": "ef75fb2d-203f-47a8-ba77-6017df9a3706",
+        "blockReason": "None",
+        "caseId": "n07",
+        "evidence": [
+          {
+            "detail": "TableNumericCell",
+            "source": "Location"
+          },
+          {
+            "detail": "Amount (Calendar=Unknown)",
+            "source": "Semantic"
+          },
+          {
+            "detail": "淨利 > 2026",
+            "source": "TableHeaders"
+          }
+        ],
+        "expectedHash": "716bfc75787fca1d58d1eaab414f739ce403e4f07591d00baf476f60bac06a27",
+        "id": "d4f04b6c-165a-47c2-8e63-31114c21a48b",
+        "policyVersion": "1.0.0",
+        "reason": "Deterministic numeric conversion verified (exact(13,456) -> 13456).",
+        "rendered": "13,456",
+        "sourceOccurrenceId": "e23a82aa-fe3e-4aaf-830e-61571f923f5d",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "c04fb49a29715f8169530d24fc1ebb0e76a7a2017837149839dc25d3d44c98f7",
+          "expectedTextHash": "716bfc75787fca1d58d1eaab414f739ce403e4f07591d00baf476f60bac06a27",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]"
+        },
+        "targetOccurrenceId": "14c88edc-eaf2-4cc6-9d37-651e5b5114f9",
+        "tmRoute": "NoneNumericTableCell",
+        "transformationFormula": "exact(13,456) -> 13456"
+      }
+    ],
+    "policyVersion": "1.0.0",
+    "sourceOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]#d074671a",
+        "blockText": "13,456",
+        "blockTextHash": "d074671a9b8b01b7ba1409efdf058faa72dd7585cca1fbef4d52f75aad7c3354",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "13456",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "淨利",
+          "2026"
+        ],
+        "headingPath": null,
+        "id": "e23a82aa-fe3e-4aaf-830e-61571f923f5d",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "13,456",
+        "rowIndex": 1,
+        "rowLabel": "淨利",
+        "scale": 1,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 6,
+            "rawFragment": "13,456",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      }
+    ],
+    "succeeded": true,
+    "targetOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]#716bfc75",
+        "blockText": "12,345",
+        "blockTextHash": "716bfc75787fca1d58d1eaab414f739ce403e4f07591d00baf476f60bac06a27",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "12345",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "Net Income",
+          "2026"
+        ],
+        "headingPath": null,
+        "id": "14c88edc-eaf2-4cc6-9d37-651e5b5114f9",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "12,345",
+        "rowIndex": 1,
+        "rowLabel": "Net Income",
+        "scale": 1,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 6,
+            "rawFragment": "12,345",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "blockReasons": [],
+    "caseId": "n08",
+    "decisions": [
+      {
+        "action": "Unchanged",
+        "batchId": "02e67c85-4ddd-48b6-b456-1f7248bcfabc",
+        "blockReason": "None",
+        "caseId": "n08",
+        "evidence": [
+          {
+            "detail": "TableNumericCell",
+            "source": "Location"
+          },
+          {
+            "detail": "Amount (Calendar=Unknown)",
+            "source": "Semantic"
+          },
+          {
+            "detail": "營業利益 > 2024",
+            "source": "TableHeaders"
+          }
+        ],
+        "expectedHash": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+        "id": "388ff7d4-8422-457d-8fe5-8b503cfbc2a1",
+        "policyVersion": "1.0.0",
+        "reason": "Value unchanged between old_zh and new_zh; existing target value preserved.",
+        "rendered": "100",
+        "sourceOccurrenceId": "14375d3a-3dcb-41d3-a977-8ee683df47c4",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "19922e85fe40249153849748cc51fe3b0383e9b5df325f7a92b59bb9ad84c25a",
+          "expectedTextHash": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]"
+        },
+        "targetOccurrenceId": "2af649de-ce04-4368-8e61-7de0712906b0",
+        "tmRoute": "NoneNumericTableCell",
+        "transformationFormula": "exact(100) -> 100"
+      },
+      {
+        "action": "Unchanged",
+        "batchId": "02e67c85-4ddd-48b6-b456-1f7248bcfabc",
+        "blockReason": "None",
+        "caseId": "n08",
+        "evidence": [
+          {
+            "detail": "TableNumericCell",
+            "source": "Location"
+          },
+          {
+            "detail": "Amount (Calendar=Unknown)",
+            "source": "Semantic"
+          },
+          {
+            "detail": "營業利益 > 2025",
+            "source": "TableHeaders"
+          }
+        ],
+        "expectedHash": "9bdb2af6799204a299c603994b8e400e4b1fd625efdb74066cc869fee42c9df3",
+        "id": "65ce2427-3abe-4a23-9708-f089f2329e64",
+        "policyVersion": "1.0.0",
+        "reason": "Value unchanged between old_zh and new_zh; existing target value preserved.",
+        "rendered": "110",
+        "sourceOccurrenceId": "2928c6f5-2b89-4f9f-8ae9-dfcd4f61257c",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "b7ad9d8efa219276ad8c55d7eec9b3feeaca39f3639471838c33847f98ca9eca",
+          "expectedTextHash": "9bdb2af6799204a299c603994b8e400e4b1fd625efdb74066cc869fee42c9df3",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]"
+        },
+        "targetOccurrenceId": "53e9e145-4007-458e-bb37-19378d82dcee",
+        "tmRoute": "NoneNumericTableCell",
+        "transformationFormula": "exact(110) -> 110"
+      },
+      {
+        "action": "Exact",
+        "batchId": "02e67c85-4ddd-48b6-b456-1f7248bcfabc",
+        "blockReason": "None",
+        "caseId": "n08",
+        "evidence": [
+          {
+            "detail": "TableNumericCell",
+            "source": "Location"
+          },
+          {
+            "detail": "Amount (Calendar=Unknown)",
+            "source": "Semantic"
+          },
+          {
+            "detail": "營業利益 > 2026",
+            "source": "TableHeaders"
+          }
+        ],
+        "expectedHash": "2abaca4911e68fa9bfbf3482ee797fd5b9045b841fdff7253557c5fe15de6477",
+        "id": "e7befffa-2a6d-4fb5-9f8a-2453afdaee32",
+        "policyVersion": "1.0.0",
+        "reason": "Deterministic numeric conversion verified (exact(135) -> 135).",
+        "rendered": "135",
+        "sourceOccurrenceId": "0363e1ce-f3a5-4105-afef-f67d2b7dc19f",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "4e629a1c8fcad3eeb4e600313725a8511517d9ca4d1265ca7daa3b33a63e493d",
+          "expectedTextHash": "2abaca4911e68fa9bfbf3482ee797fd5b9045b841fdff7253557c5fe15de6477",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[4]/w:p[1]"
+        },
+        "targetOccurrenceId": "867774f3-9ac0-4354-a945-4d44c901b409",
+        "tmRoute": "NoneNumericTableCell",
+        "transformationFormula": "exact(135) -> 135"
+      }
+    ],
+    "policyVersion": "1.0.0",
+    "sourceOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]#ad573668",
+        "blockText": "100",
+        "blockTextHash": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "100",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "營業利益",
+          "2024"
+        ],
+        "headingPath": null,
+        "id": "14375d3a-3dcb-41d3-a977-8ee683df47c4",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "100",
+        "rowIndex": 1,
+        "rowLabel": "營業利益",
+        "scale": 1,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "100",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]#9bdb2af6",
+        "blockText": "110",
+        "blockTextHash": "9bdb2af6799204a299c603994b8e400e4b1fd625efdb74066cc869fee42c9df3",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "110",
+        "colIndex": 2,
+        "currency": null,
+        "headerIds": [
+          "營業利益",
+          "2025"
+        ],
+        "headingPath": null,
+        "id": "2928c6f5-2b89-4f9f-8ae9-dfcd4f61257c",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "110",
+        "rowIndex": 1,
+        "rowLabel": "營業利益",
+        "scale": 1,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "110",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[4]/w:p[1]#13671077",
+        "blockText": "135",
+        "blockTextHash": "13671077b66a29874a2578b5240319092ef2a1043228e433e9b006b5e53e7513",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "135",
+        "colIndex": 3,
+        "currency": null,
+        "headerIds": [
+          "營業利益",
+          "2026"
+        ],
+        "headingPath": null,
+        "id": "0363e1ce-f3a5-4105-afef-f67d2b7dc19f",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "135",
+        "rowIndex": 1,
+        "rowLabel": "營業利益",
+        "scale": 1,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "135",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[4]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[4]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      }
+    ],
+    "succeeded": true,
+    "targetOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]#ad573668",
+        "blockText": "100",
+        "blockTextHash": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "100",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "Operating Income",
+          "2024"
+        ],
+        "headingPath": null,
+        "id": "2af649de-ce04-4368-8e61-7de0712906b0",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "100",
+        "rowIndex": 1,
+        "rowLabel": "Operating Income",
+        "scale": 1,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "100",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]#9bdb2af6",
+        "blockText": "110",
+        "blockTextHash": "9bdb2af6799204a299c603994b8e400e4b1fd625efdb74066cc869fee42c9df3",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "110",
+        "colIndex": 2,
+        "currency": null,
+        "headerIds": [
+          "Operating Income",
+          "2025"
+        ],
+        "headingPath": null,
+        "id": "53e9e145-4007-458e-bb37-19378d82dcee",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "110",
+        "rowIndex": 1,
+        "rowLabel": "Operating Income",
+        "scale": 1,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "110",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[4]/w:p[1]#2abaca49",
+        "blockText": "120",
+        "blockTextHash": "2abaca4911e68fa9bfbf3482ee797fd5b9045b841fdff7253557c5fe15de6477",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "120",
+        "colIndex": 3,
+        "currency": null,
+        "headerIds": [
+          "Operating Income",
+          "2026"
+        ],
+        "headingPath": null,
+        "id": "867774f3-9ac0-4354-a945-4d44c901b409",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "120",
+        "rowIndex": 1,
+        "rowLabel": "Operating Income",
+        "scale": 1,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "120",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[4]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[4]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "blockReasons": [],
+    "caseId": "n09",
+    "decisions": [
+      {
+        "action": "Exact",
+        "batchId": "c73d7d0b-ce72-4e41-aa26-6a8eb74f563b",
+        "blockReason": "None",
+        "caseId": "n09",
+        "evidence": [
+          {
+            "detail": "Prose",
+            "source": "Location"
+          },
+          {
+            "detail": "Ratio (Calendar=Unknown)",
+            "source": "Semantic"
+          }
+        ],
+        "expectedHash": "8d1f7b4828839979b136a93a03ac661a82948899c42c6acd5cad3898e4e7aa30",
+        "id": "ae87232c-2234-4d3b-99db-b6723794837d",
+        "policyVersion": "1.0.0",
+        "reason": "Deterministic numeric conversion verified (exact(13.0%) -> 13.0).",
+        "rendered": "13.0%",
+        "sourceOccurrenceId": "82cc27dd-6135-429c-9fa2-1c5aaa51cdad",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "3ffa5e34a9cf44ed3aa4a0e4373b3e6dad553801131205e18078202804845380",
+          "expectedTextHash": "8d1f7b4828839979b136a93a03ac661a82948899c42c6acd5cad3898e4e7aa30",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:p[1]"
+        },
+        "targetOccurrenceId": "d5ab9209-cb42-4b59-bf8a-dd3c74c9d4ff",
+        "tmRoute": "ApprovedFullParagraphOnly",
+        "transformationFormula": "exact(13.0%) -> 13.0"
+      },
+      {
+        "action": "Exact",
+        "batchId": "c73d7d0b-ce72-4e41-aa26-6a8eb74f563b",
+        "blockReason": "None",
+        "caseId": "n09",
+        "evidence": [
+          {
+            "detail": "TableNumericCell",
+            "source": "Location"
+          },
+          {
+            "detail": "Amount (Calendar=Unknown)",
+            "source": "Semantic"
+          },
+          {
+            "detail": "營業損益 > 2026",
+            "source": "TableHeaders"
+          }
+        ],
+        "expectedHash": "0f44330e101025547571ded840bebc77e0cf0ef8846b853e264b082e98f7daae",
+        "id": "91d4d80d-8353-4c4b-91aa-bd0bf90214b9",
+        "policyVersion": "1.0.0",
+        "reason": "Deterministic numeric conversion verified (decimal((1,500)) * 1000 = -1500000).",
+        "rendered": "(1,500)",
+        "sourceOccurrenceId": "adb9a21a-11d8-4f58-bc19-6018b2bd734f",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "e3a211aa344e8b9e02638a9ad31132780c77034b2fa0903e4e569a0e36061436",
+          "expectedTextHash": "0f44330e101025547571ded840bebc77e0cf0ef8846b853e264b082e98f7daae",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]"
+        },
+        "targetOccurrenceId": "81030b19-143b-40cf-b477-a8f58c3ef823",
+        "tmRoute": "NoneNumericTableCell",
+        "transformationFormula": "decimal((1,500)) * 1000 = -1500000"
+      },
+      {
+        "action": "Exact",
+        "batchId": "c73d7d0b-ce72-4e41-aa26-6a8eb74f563b",
+        "blockReason": "None",
+        "caseId": "n09",
+        "evidence": [
+          {
+            "detail": "TableNumericCell",
+            "source": "Location"
+          },
+          {
+            "detail": "Amount (Calendar=Unknown)",
+            "source": "Semantic"
+          },
+          {
+            "detail": "營業成本 (千元) > 2026",
+            "source": "TableHeaders"
+          }
+        ],
+        "expectedHash": "374c2e9f527ec3577ca0c15cf00245a2e84778a73170a8a1880c90220325ab08",
+        "id": "cae34b0a-ab69-4581-9b72-57d67d9db0a9",
+        "policyVersion": "1.0.0",
+        "reason": "Deterministic numeric conversion verified (decimal(56,000) * 1000 = 56000000).",
+        "rendered": "56,000",
+        "sourceOccurrenceId": "c8e11068-29c2-4ef2-886f-5c9e7c487b06",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "a8983047e3f5054f0b3b15265a7bb2419a56dafb008f556b1eb8ec3d61fdb932",
+          "expectedTextHash": "374c2e9f527ec3577ca0c15cf00245a2e84778a73170a8a1880c90220325ab08",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]"
+        },
+        "targetOccurrenceId": "2e755866-3211-4dd7-9114-06af0f72ef7d",
+        "tmRoute": "NoneNumericTableCell",
+        "transformationFormula": "decimal(56,000) * 1000 = 56000000"
+      }
+    ],
+    "policyVersion": "1.0.0",
+    "sourceOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:p[1]#aab641b4",
+        "blockText": "毛利率：13.0%",
+        "blockTextHash": "aab641b4faf8758e642ffd21ca5d3caa3d45bb016315d2d23b2f97febf2af3f9",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "13.0",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "82cc27dd-6135-429c-9fa2-1c5aaa51cdad",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 1,
+        "raw": "13.0%",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": null,
+        "semanticType": "Ratio",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 9,
+            "rawFragment": "毛利率：13.0%",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[1]",
+        "tableId": null,
+        "unit": "%"
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]#061e1fd6",
+        "blockText": "(1,500)",
+        "blockTextHash": "061e1fd6fc3bd16da9ec7da680796a181f04b99f6300772dceec0a19daa86358",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "-1500000",
+        "colIndex": 1,
+        "currency": "NT$",
+        "headerIds": [
+          "營業損益",
+          "2026"
+        ],
+        "headingPath": null,
+        "id": "adb9a21a-11d8-4f58-bc19-6018b2bd734f",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "(1,500)",
+        "rowIndex": 1,
+        "rowLabel": "營業損益",
+        "scale": 1000,
+        "semanticType": "Amount",
+        "sign": "Negative",
+        "spanList": [
+          {
+            "endUtf16": 7,
+            "rawFragment": "(1,500)",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": "千元"
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]#a200c830",
+        "blockText": "56,000",
+        "blockTextHash": "a200c8307cc666ac948ed4b5bf347fa8884a88868345ec181731ef6ffc35de01",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "56000000",
+        "colIndex": 1,
+        "currency": "NT$",
+        "headerIds": [
+          "營業成本 (千元)",
+          "2026"
+        ],
+        "headingPath": null,
+        "id": "c8e11068-29c2-4ef2-886f-5c9e7c487b06",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "56,000",
+        "rowIndex": 2,
+        "rowLabel": "營業成本 (千元)",
+        "scale": 1000,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 6,
+            "rawFragment": "56,000",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": "千元"
+      }
+    ],
+    "succeeded": true,
+    "targetOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:p[1]#8d1f7b48",
+        "blockText": "Gross margin: 12.5%",
+        "blockTextHash": "8d1f7b4828839979b136a93a03ac661a82948899c42c6acd5cad3898e4e7aa30",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "12.5",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "d5ab9209-cb42-4b59-bf8a-dd3c74c9d4ff",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 1,
+        "raw": "12.5%",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": null,
+        "semanticType": "Ratio",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 19,
+            "rawFragment": "Gross margin: 12.5%",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[1]",
+        "tableId": null,
+        "unit": "%"
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]#0f44330e",
+        "blockText": "(1,200)",
+        "blockTextHash": "0f44330e101025547571ded840bebc77e0cf0ef8846b853e264b082e98f7daae",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "-1200000",
+        "colIndex": 1,
+        "currency": "NT$",
+        "headerIds": [
+          "Operating Loss",
+          "2026"
+        ],
+        "headingPath": null,
+        "id": "81030b19-143b-40cf-b477-a8f58c3ef823",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "(1,200)",
+        "rowIndex": 1,
+        "rowLabel": "Operating Loss",
+        "scale": 1000,
+        "semanticType": "Amount",
+        "sign": "Negative",
+        "spanList": [
+          {
+            "endUtf16": 7,
+            "rawFragment": "(1,200)",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": "千元"
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]#374c2e9f",
+        "blockText": "52,000",
+        "blockTextHash": "374c2e9f527ec3577ca0c15cf00245a2e84778a73170a8a1880c90220325ab08",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "52000000",
+        "colIndex": 1,
+        "currency": "NT$",
+        "headerIds": [
+          "Operating Cost (Thousands)",
+          "2026"
+        ],
+        "headingPath": null,
+        "id": "2e755866-3211-4dd7-9114-06af0f72ef7d",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "52,000",
+        "rowIndex": 2,
+        "rowLabel": "Operating Cost (Thousands)",
+        "scale": 1000,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 6,
+            "rawFragment": "52,000",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": "千元"
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "blockReasons": [],
+    "caseId": "n10",
+    "decisions": [
+      {
+        "action": "Exact",
+        "batchId": "29ab48ed-c07e-4de2-a6b0-7332a2ec409e",
+        "blockReason": "None",
+        "caseId": "n10",
+        "evidence": [
+          {
+            "detail": "HeadingOrLabel",
+            "source": "Location"
+          },
+          {
+            "detail": "Date (Calendar=Roc)",
+            "source": "Semantic"
+          }
+        ],
+        "expectedHash": "88338130ef548f95d8f496e19c3d69994b7f71fa579a1bd3d342d2cc75123af2",
+        "id": "a8aab658-b5e3-4ab8-9093-8dcf724dff8a",
+        "policyVersion": "1.0.0",
+        "reason": "Deterministic numeric conversion verified (ROC_DATE(民國115年3月15日) + 1911 = 2026-03-15).",
+        "rendered": "2026-03-15",
+        "sourceOccurrenceId": "0ff9654a-1727-4837-a9ad-6d2cc46e42e8",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "727acee85ff24df266c38922b9dc33301cb0c673024a70d740f6f66a0a8ab684",
+          "expectedTextHash": "88338130ef548f95d8f496e19c3d69994b7f71fa579a1bd3d342d2cc75123af2",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:p[1]"
+        },
+        "targetOccurrenceId": "82b3309f-536b-4a7b-a0b8-32b306ef11ec",
+        "tmRoute": "None",
+        "transformationFormula": "ROC_DATE(民國115年3月15日) + 1911 = 2026-03-15"
+      },
+      {
+        "action": "Review",
+        "batchId": "29ab48ed-c07e-4de2-a6b0-7332a2ec409e",
+        "blockReason": "AmbiguousNumericContext",
+        "caseId": "n10",
+        "evidence": [
+          {
+            "detail": "HeadingOrLabel",
+            "source": "Location"
+          },
+          {
+            "detail": "Date (Calendar=Unknown)",
+            "source": "Semantic"
+          }
+        ],
+        "expectedHash": "e931c49fe28773ed2d8d6ef2f32b245206bcc90389951a24f38b825c1cb78928",
+        "id": "67168058-8679-4c1d-913c-1dbc28da0a97",
+        "policyVersion": "1.0.0",
+        "reason": "Numeric context or calendar system is ambiguous; manual review required.",
+        "rendered": "115.01.01",
+        "sourceOccurrenceId": "c691fe48-4597-45cf-a580-2ac857f5ff8e",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "946abe52cc0d739dda4f98567d644fcf9fba1042916c6fe71bb93b67bc27b8c0",
+          "expectedTextHash": "e931c49fe28773ed2d8d6ef2f32b245206bcc90389951a24f38b825c1cb78928",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:p[2]"
+        },
+        "targetOccurrenceId": "fda51197-5183-4cf9-b44e-4412575831ba",
+        "tmRoute": "None",
+        "transformationFormula": null
+      },
+      {
+        "action": "Exact",
+        "batchId": "29ab48ed-c07e-4de2-a6b0-7332a2ec409e",
+        "blockReason": "None",
+        "caseId": "n10",
+        "evidence": [
+          {
+            "detail": "HeadingOrLabel",
+            "source": "Location"
+          },
+          {
+            "detail": "Period (Calendar=Gregorian)",
+            "source": "Semantic"
+          }
+        ],
+        "expectedHash": "0bece5518bd21b438d5f3bc5b23c84c83a8c7eee2e1a754a36c11a88669cff9a",
+        "id": "d9bcc5a6-11e7-455d-95f9-dc80e3f1194f",
+        "policyVersion": "1.0.0",
+        "reason": "Deterministic numeric conversion verified (exact(2025-2026) -> 2025-2026).",
+        "rendered": "2025-2026",
+        "sourceOccurrenceId": "770abc66-baf4-4557-b2ba-04986f1228aa",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "9dbb8bd9d147e0ddb7453aae24346d65cccc92610e0823ff08859ca8708666d8",
+          "expectedTextHash": "0bece5518bd21b438d5f3bc5b23c84c83a8c7eee2e1a754a36c11a88669cff9a",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:p[3]"
+        },
+        "targetOccurrenceId": "deedcfb6-e1ff-4696-8feb-f014c256d219",
+        "tmRoute": "None",
+        "transformationFormula": "exact(2025-2026) -> 2025-2026"
+      }
+    ],
+    "policyVersion": "1.0.0",
+    "sourceOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:p[1]#c8e1bc81",
+        "blockText": "基準日：民國115年3月15日",
+        "blockTextHash": "c8e1bc815e335c92c8fce1f4a28d4f839bcd148e78b17547ae5f1a471adfd8ee",
+        "calendar": "Roc",
+        "canonicalDecimalString": "2026-03-15",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "0ff9654a-1727-4837-a9ad-6d2cc46e42e8",
+        "locationType": "HeadingOrLabel",
+        "partUri": "/word/document.xml",
+        "precision": null,
+        "raw": "民國115年3月15日",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": null,
+        "semanticType": "Date",
+        "sign": "NotApplicable",
+        "spanList": [
+          {
+            "endUtf16": 15,
+            "rawFragment": "基準日：民國115年3月15日",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[1]",
+        "tableId": null,
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:p[2]#a1976146",
+        "blockText": "公告日期：115.01.01",
+        "blockTextHash": "a19761466c6c5eae8c5949a79ba13704ba34b5156eed2d0302ebd54679d39f69",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "115.01.01",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "c691fe48-4597-45cf-a580-2ac857f5ff8e",
+        "locationType": "HeadingOrLabel",
+        "partUri": "/word/document.xml",
+        "precision": null,
+        "raw": "115.01.01",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": null,
+        "semanticType": "Date",
+        "sign": "NotApplicable",
+        "spanList": [
+          {
+            "endUtf16": 14,
+            "rawFragment": "公告日期：115.01.01",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[2]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[2]",
+        "tableId": null,
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:p[3]#43195b9d",
+        "blockText": "涵蓋期間：2025-2026",
+        "blockTextHash": "43195b9ddc69a013987a6fb9b2b4129b1e5b2d739ea87adff589eddede5cb47b",
+        "calendar": "Gregorian",
+        "canonicalDecimalString": "2025-2026",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "770abc66-baf4-4557-b2ba-04986f1228aa",
+        "locationType": "HeadingOrLabel",
+        "partUri": "/word/document.xml",
+        "precision": null,
+        "raw": "2025-2026",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": null,
+        "semanticType": "Period",
+        "sign": "NotApplicable",
+        "spanList": [
+          {
+            "endUtf16": 14,
+            "rawFragment": "涵蓋期間：2025-2026",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[3]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[3]",
+        "tableId": null,
+        "unit": null
+      }
+    ],
+    "succeeded": true,
+    "targetOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:p[1]#88338130",
+        "blockText": "Record Date: 2025-03-15",
+        "blockTextHash": "88338130ef548f95d8f496e19c3d69994b7f71fa579a1bd3d342d2cc75123af2",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "2025",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "82b3309f-536b-4a7b-a0b8-32b306ef11ec",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "2025",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": 1,
+        "semanticType": "Quantity",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 23,
+            "rawFragment": "Record Date: 2025-03-15",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[1]",
+        "tableId": null,
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:p[1]#88338130",
+        "blockText": "Record Date: 2025-03-15",
+        "blockTextHash": "88338130ef548f95d8f496e19c3d69994b7f71fa579a1bd3d342d2cc75123af2",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "03",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "e26cbbb8-6c12-4ff7-b698-b0050a92ece3",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": null,
+        "raw": "03",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": null,
+        "semanticType": "Identifier",
+        "sign": "NotApplicable",
+        "spanList": [
+          {
+            "endUtf16": 23,
+            "rawFragment": "Record Date: 2025-03-15",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[1]",
+        "tableId": null,
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:p[1]#88338130",
+        "blockText": "Record Date: 2025-03-15",
+        "blockTextHash": "88338130ef548f95d8f496e19c3d69994b7f71fa579a1bd3d342d2cc75123af2",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "15",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "03ed4773-11b0-4234-ad9f-2235ff4c4fdc",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "15",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": 1,
+        "semanticType": "Quantity",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 23,
+            "rawFragment": "Record Date: 2025-03-15",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[1]",
+        "tableId": null,
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:p[2]#e931c49f",
+        "blockText": "Notice Date: 2025.01.01",
+        "blockTextHash": "e931c49fe28773ed2d8d6ef2f32b245206bcc90389951a24f38b825c1cb78928",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "2025.01",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "fda51197-5183-4cf9-b44e-4412575831ba",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 2,
+        "raw": "2025.01",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": 1,
+        "semanticType": "Quantity",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 23,
+            "rawFragment": "Notice Date: 2025.01.01",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[2]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[2]",
+        "tableId": null,
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:p[2]#e931c49f",
+        "blockText": "Notice Date: 2025.01.01",
+        "blockTextHash": "e931c49fe28773ed2d8d6ef2f32b245206bcc90389951a24f38b825c1cb78928",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "01",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "bd215e0a-2d2f-4c3a-a07c-daba4db13041",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": null,
+        "raw": "01",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": null,
+        "semanticType": "Identifier",
+        "sign": "NotApplicable",
+        "spanList": [
+          {
+            "endUtf16": 23,
+            "rawFragment": "Notice Date: 2025.01.01",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[2]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[2]",
+        "tableId": null,
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:p[3]#0bece551",
+        "blockText": "Period: 2024-2025",
+        "blockTextHash": "0bece5518bd21b438d5f3bc5b23c84c83a8c7eee2e1a754a36c11a88669cff9a",
+        "calendar": "Gregorian",
+        "canonicalDecimalString": "2024-2025",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "deedcfb6-e1ff-4696-8feb-f014c256d219",
+        "locationType": "HeadingOrLabel",
+        "partUri": "/word/document.xml",
+        "precision": null,
+        "raw": "2024-2025",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": null,
+        "semanticType": "Period",
+        "sign": "NotApplicable",
+        "spanList": [
+          {
+            "endUtf16": 17,
+            "rawFragment": "Period: 2024-2025",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[3]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[3]",
+        "tableId": null,
+        "unit": null
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "blockReasons": [],
+    "caseId": "n11",
+    "decisions": [
+      {
+        "action": "Exact",
+        "batchId": "e44d7178-267e-4d1e-903c-e2f48a95f9df",
+        "blockReason": "None",
+        "caseId": "n11",
+        "evidence": [
+          {
+            "detail": "TableNumericCell",
+            "source": "Location"
+          },
+          {
+            "detail": "Quantity (Calendar=Unknown)",
+            "source": "Semantic"
+          },
+          {
+            "detail": "呆帳費用 > 2026",
+            "source": "TableHeaders"
+          }
+        ],
+        "expectedHash": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+        "id": "ad00078f-0f30-4243-9dc6-67c92c41789f",
+        "policyVersion": "1.0.0",
+        "reason": "Deterministic numeric conversion verified (exact(0) -> 0).",
+        "rendered": "0",
+        "sourceOccurrenceId": "4190120e-b72e-469b-9b8e-9a0164bac408",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "67de58c96bcd48a4bffa4b3788d5fdd4734fa3ee545fd719b4a105f4f4d788c2",
+          "expectedTextHash": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]"
+        },
+        "targetOccurrenceId": "74fd058b-2748-428d-8f8c-1aad85268f88",
+        "tmRoute": "NoneNumericTableCell",
+        "transformationFormula": "exact(0) -> 0"
+      },
+      {
+        "action": "Unchanged",
+        "batchId": "e44d7178-267e-4d1e-903c-e2f48a95f9df",
+        "blockReason": "None",
+        "caseId": "n11",
+        "evidence": [
+          {
+            "detail": "TableNumericCell",
+            "source": "Location"
+          },
+          {
+            "detail": "MissingValue (Calendar=Unknown)",
+            "source": "Semantic"
+          },
+          {
+            "detail": "處分利益 > 2026",
+            "source": "TableHeaders"
+          }
+        ],
+        "expectedHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "id": "ba83ef91-7596-4833-87d3-776be02f081d",
+        "policyVersion": "1.0.0",
+        "reason": "Value unchanged between old_zh and new_zh; existing target value preserved.",
+        "rendered": "",
+        "sourceOccurrenceId": "b5be8e83-b3ee-4711-b13e-720b494b3757",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "8074a358250b495adead6fb28ea58d386689f5cf857dc0f3abc146ea1e845f52",
+          "expectedTextHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]"
+        },
+        "targetOccurrenceId": "252f08bc-7205-4ce2-b6c5-f22ee25ff743",
+        "tmRoute": "None",
+        "transformationFormula": "exact() -> "
+      },
+      {
+        "action": "Exact",
+        "batchId": "e44d7178-267e-4d1e-903c-e2f48a95f9df",
+        "blockReason": "None",
+        "caseId": "n11",
+        "evidence": [
+          {
+            "detail": "TableNumericCell",
+            "source": "Location"
+          },
+          {
+            "detail": "MissingValue (Calendar=Unknown)",
+            "source": "Semantic"
+          },
+          {
+            "detail": "外幣調整 > 2026",
+            "source": "TableHeaders"
+          }
+        ],
+        "expectedHash": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+        "id": "bda8e259-4576-4aaa-a223-c6095f3f63fa",
+        "policyVersion": "1.0.0",
+        "reason": "Deterministic numeric conversion verified (exact(—) -> —).",
+        "rendered": "—",
+        "sourceOccurrenceId": "0024799c-1d64-4caf-bbe0-9f076541e6c2",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "a0eb592f980a3cf4ae5eb6e2b276685fdb796e17c73fdeb359e05edc60800086",
+          "expectedTextHash": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[2]/w:p[1]"
+        },
+        "targetOccurrenceId": "501056e5-1f37-4a73-bce1-88d08ff9bd14",
+        "tmRoute": "None",
+        "transformationFormula": "exact(—) -> —"
+      },
+      {
+        "action": "Exact",
+        "batchId": "e44d7178-267e-4d1e-903c-e2f48a95f9df",
+        "blockReason": "None",
+        "caseId": "n11",
+        "evidence": [
+          {
+            "detail": "TableNumericCell",
+            "source": "Location"
+          },
+          {
+            "detail": "MissingValue (Calendar=Unknown)",
+            "source": "Semantic"
+          },
+          {
+            "detail": "備註指標 > 2026",
+            "source": "TableHeaders"
+          }
+        ],
+        "expectedHash": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+        "id": "0c43d0f1-7d12-4dd2-a2f5-9af4fab8dbf0",
+        "policyVersion": "1.0.0",
+        "reason": "Deterministic numeric conversion verified (exact(N/A) -> N/A).",
+        "rendered": "N/A",
+        "sourceOccurrenceId": "3078dd47-eca7-481b-9dcc-ca8b4688e96b",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "17eff356fa8fbd6f455d952da1411ed61b62cb65e89dfc0bbbefd3e0879856e4",
+          "expectedTextHash": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[5]/w:tc[2]/w:p[1]"
+        },
+        "targetOccurrenceId": "38a93daa-381b-4404-99f9-689cc26ed251",
+        "tmRoute": "None",
+        "transformationFormula": "exact(N/A) -> N/A"
+      }
+    ],
+    "policyVersion": "1.0.0",
+    "sourceOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]#5feceb66",
+        "blockText": "0",
+        "blockTextHash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "0",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "呆帳費用",
+          "2026"
+        ],
+        "headingPath": null,
+        "id": "4190120e-b72e-469b-9b8e-9a0164bac408",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "0",
+        "rowIndex": 1,
+        "rowLabel": "呆帳費用",
+        "scale": 1,
+        "semanticType": "Quantity",
+        "sign": "Zero",
+        "spanList": [
+          {
+            "endUtf16": 1,
+            "rawFragment": "0",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]#e3b0c442",
+        "blockText": "",
+        "blockTextHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "處分利益",
+          "2026"
+        ],
+        "headingPath": null,
+        "id": "b5be8e83-b3ee-4711-b13e-720b494b3757",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": null,
+        "raw": "",
+        "rowIndex": 2,
+        "rowLabel": "處分利益",
+        "scale": null,
+        "semanticType": "MissingValue",
+        "sign": "NotApplicable",
+        "spanList": [
+          {
+            "endUtf16": 0,
+            "rawFragment": "",
+            "startUtf16": 0,
+            "xmlPath": "/w:p"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[2]/w:p[1]#bda05058",
+        "blockText": "—",
+        "blockTextHash": "bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "—",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "外幣調整",
+          "2026"
+        ],
+        "headingPath": null,
+        "id": "0024799c-1d64-4caf-bbe0-9f076541e6c2",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": null,
+        "raw": "—",
+        "rowIndex": 3,
+        "rowLabel": "外幣調整",
+        "scale": null,
+        "semanticType": "MissingValue",
+        "sign": "NotApplicable",
+        "spanList": [
+          {
+            "endUtf16": 1,
+            "rawFragment": "—",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[5]/w:tc[2]/w:p[1]#e2f79e5b",
+        "blockText": "N/A",
+        "blockTextHash": "e2f79e5b60330bba4c289962231b6ba2957d0b14e7deb3110417003c79dea635",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "N/A",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "備註指標",
+          "2026"
+        ],
+        "headingPath": null,
+        "id": "3078dd47-eca7-481b-9dcc-ca8b4688e96b",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": null,
+        "raw": "N/A",
+        "rowIndex": 4,
+        "rowLabel": "備註指標",
+        "scale": null,
+        "semanticType": "MissingValue",
+        "sign": "NotApplicable",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "N/A",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[5]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[5]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      }
+    ],
+    "succeeded": true,
+    "targetOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]#ad573668",
+        "blockText": "100",
+        "blockTextHash": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "100",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "Bad Debt",
+          "2026"
+        ],
+        "headingPath": null,
+        "id": "74fd058b-2748-428d-8f8c-1aad85268f88",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "100",
+        "rowIndex": 1,
+        "rowLabel": "Bad Debt",
+        "scale": 1,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "100",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]#e3b0c442",
+        "blockText": "",
+        "blockTextHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "Disposal Gain",
+          "2026"
+        ],
+        "headingPath": null,
+        "id": "252f08bc-7205-4ce2-b6c5-f22ee25ff743",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": null,
+        "raw": "",
+        "rowIndex": 2,
+        "rowLabel": "Disposal Gain",
+        "scale": null,
+        "semanticType": "MissingValue",
+        "sign": "NotApplicable",
+        "spanList": [
+          {
+            "endUtf16": 0,
+            "rawFragment": "",
+            "startUtf16": 0,
+            "xmlPath": "/w:p"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[2]/w:p[1]#ad573668",
+        "blockText": "100",
+        "blockTextHash": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "100",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "FX Adjustment",
+          "2026"
+        ],
+        "headingPath": null,
+        "id": "501056e5-1f37-4a73-bce1-88d08ff9bd14",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "100",
+        "rowIndex": 3,
+        "rowLabel": "FX Adjustment",
+        "scale": 1,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "100",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[5]/w:tc[2]/w:p[1]#ad573668",
+        "blockText": "100",
+        "blockTextHash": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "100",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "Memo Metric",
+          "2026"
+        ],
+        "headingPath": null,
+        "id": "38a93daa-381b-4404-99f9-689cc26ed251",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "100",
+        "rowIndex": 4,
+        "rowLabel": "Memo Metric",
+        "scale": 1,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "100",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[5]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[5]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "blockReasons": [
+      "ColumnMismatchBlocked"
+    ],
+    "caseId": "n12",
+    "decisions": [
+      {
+        "action": "Exact",
+        "batchId": "5c755b25-00cf-42f9-ada9-0e02b8720396",
+        "blockReason": "None",
+        "caseId": "n12",
+        "evidence": [
+          {
+            "detail": "Prose",
+            "source": "Location"
+          },
+          {
+            "detail": "Year (Calendar=Roc)",
+            "source": "Semantic"
+          }
+        ],
+        "expectedHash": "15e3639ff71eff75b8adbe37cd53e31f4cd0bbb51ffcb1323b7d7729542f4237",
+        "id": "3f999d6a-9d18-4c43-b52f-4d37fee52522",
+        "policyVersion": "1.0.0",
+        "reason": "Deterministic numeric conversion verified (115 + 1911 = 2026).",
+        "rendered": "2026",
+        "sourceOccurrenceId": "1f5c94d4-b385-4429-81db-46f1375d0222",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "ad6d51f814c366aabd24e8205c78b0ed9785951730c956cb002c122329b4acc0",
+          "expectedTextHash": "15e3639ff71eff75b8adbe37cd53e31f4cd0bbb51ffcb1323b7d7729542f4237",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:p[1]"
+        },
+        "targetOccurrenceId": "0fca6b88-103d-45f9-93df-c291f289da09",
+        "tmRoute": "ApprovedFullParagraphOnly",
+        "transformationFormula": "115 + 1911 = 2026"
+      },
+      {
+        "action": "Unchanged",
+        "batchId": "5c755b25-00cf-42f9-ada9-0e02b8720396",
+        "blockReason": "None",
+        "caseId": "n12",
+        "evidence": [
+          {
+            "detail": "TableNumericCell",
+            "source": "Location"
+          },
+          {
+            "detail": "Amount (Calendar=Unknown)",
+            "source": "Semantic"
+          },
+          {
+            "detail": "資本支出 > 2025",
+            "source": "TableHeaders"
+          }
+        ],
+        "expectedHash": "0604cd3138feed202ef293e062da2f4720f77a05d25ee036a7a01c9cfcdd1f0a",
+        "id": "d08b30b8-c486-4fa2-be7b-d4b2b16a04db",
+        "policyVersion": "1.0.0",
+        "reason": "Value unchanged between old_zh and new_zh; existing target value preserved.",
+        "rendered": "500",
+        "sourceOccurrenceId": "22ce1fd2-21f3-4f7b-992f-953ca49e6248",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "d20443a1bbc579647b97bc8a358495800a09f2d5ae2d46efc7ebd39b043d6f0b",
+          "expectedTextHash": "0604cd3138feed202ef293e062da2f4720f77a05d25ee036a7a01c9cfcdd1f0a",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]"
+        },
+        "targetOccurrenceId": "eb6db8e0-938f-4405-8594-8534f5071458",
+        "tmRoute": "NoneNumericTableCell",
+        "transformationFormula": "exact(500) -> 500"
+      },
+      {
+        "action": "Blocked",
+        "batchId": "5c755b25-00cf-42f9-ada9-0e02b8720396",
+        "blockReason": "ColumnMismatchBlocked",
+        "caseId": "n12",
+        "evidence": [
+          {
+            "detail": "TableNumericCell",
+            "source": "Location"
+          },
+          {
+            "detail": "Amount (Calendar=Unknown)",
+            "source": "Semantic"
+          },
+          {
+            "detail": "資本支出 > 2027",
+            "source": "TableHeaders"
+          }
+        ],
+        "expectedHash": null,
+        "id": "3d42fb09-0266-49b7-a4b1-5df0f9606f96",
+        "policyVersion": "1.0.0",
+        "reason": "Target resolution blocked: ColumnMismatchBlocked.",
+        "rendered": "750",
+        "sourceOccurrenceId": "22b29bce-b16c-42b6-b9be-30b31e07ef97",
+        "targetDraftText": null,
+        "targetLocator": null,
+        "targetOccurrenceId": null,
+        "tmRoute": "None",
+        "transformationFormula": null
+      }
+    ],
+    "policyVersion": "1.0.0",
+    "sourceOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:p[1]#a1899876",
+        "blockText": "民國115年度概況",
+        "blockTextHash": "a189987635495b97a220b73850f372a78408dffb41036f4f77d10870411fe9a3",
+        "calendar": "Roc",
+        "canonicalDecimalString": "2026",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "1f5c94d4-b385-4429-81db-46f1375d0222",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "115",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": null,
+        "semanticType": "Year",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 9,
+            "rawFragment": "民國115年度概況",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[1]",
+        "tableId": null,
+        "unit": "年"
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]#0604cd31",
+        "blockText": "500",
+        "blockTextHash": "0604cd3138feed202ef293e062da2f4720f77a05d25ee036a7a01c9cfcdd1f0a",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "500",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "資本支出",
+          "2025"
+        ],
+        "headingPath": null,
+        "id": "22ce1fd2-21f3-4f7b-992f-953ca49e6248",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "500",
+        "rowIndex": 1,
+        "rowLabel": "資本支出",
+        "scale": 1,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "500",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]#64d095f2",
+        "blockText": "750",
+        "blockTextHash": "64d095f2fecfdeb907dae5403b10966c4ae755b7598aa078cb932e345bd0b5d0",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "750",
+        "colIndex": 2,
+        "currency": null,
+        "headerIds": [
+          "資本支出",
+          "2027"
+        ],
+        "headingPath": null,
+        "id": "22b29bce-b16c-42b6-b9be-30b31e07ef97",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "750",
+        "rowIndex": 1,
+        "rowLabel": "資本支出",
+        "scale": 1,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "750",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      }
+    ],
+    "succeeded": true,
+    "targetOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:p[1]#15e3639f",
+        "blockText": "2025 Overview",
+        "blockTextHash": "15e3639ff71eff75b8adbe37cd53e31f4cd0bbb51ffcb1323b7d7729542f4237",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "2025",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "0fca6b88-103d-45f9-93df-c291f289da09",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "2025",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": 1,
+        "semanticType": "Unknown",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 13,
+            "rawFragment": "2025 Overview",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[1]",
+        "tableId": null,
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]#0604cd31",
+        "blockText": "500",
+        "blockTextHash": "0604cd3138feed202ef293e062da2f4720f77a05d25ee036a7a01c9cfcdd1f0a",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "500",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "CapEx",
+          "2025"
+        ],
+        "headingPath": null,
+        "id": "eb6db8e0-938f-4405-8594-8534f5071458",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "500",
+        "rowIndex": 1,
+        "rowLabel": "CapEx",
+        "scale": 1,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "500",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]#284b7e6d",
+        "blockText": "600",
+        "blockTextHash": "284b7e6d788f363f910f7beb1910473e23ce9d6c871f1ce0f31f22a982d48ad4",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "600",
+        "colIndex": 2,
+        "currency": null,
+        "headerIds": [
+          "CapEx",
+          "2026"
+        ],
+        "headingPath": null,
+        "id": "f1f887a9-974e-42f3-b0fa-13d438ab5d6e",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "600",
+        "rowIndex": 1,
+        "rowLabel": "CapEx",
+        "scale": 1,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "600",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      }
+    ],
+    "warnings": []
+  }
+]

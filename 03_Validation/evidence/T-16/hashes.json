@@ -1,0 +1,21 @@
+{
+  "allPrePostHashesIdentical": true,
+  "fixtureDirectory": "tests/fixtures/synthetic/s07",
+  "outputs": {
+    "image-audit.json": "b7efbb0b9687a73b2339de51f9293ecfa22ebe4663988ad3a90b1cfbdab235c4",
+    "output-image-relationships.json": "d97e309113634767f25dd73bffc74f94bd69f7b28aacd422cec72993a15a3c22",
+    "s07-desktop-replaced.docx": "a3edd34f0db3522f6983474f851e0bbcd1f908ded53b350218b6eee1ce1c2c72",
+    "t16-image-review.png": "c3daa293eb69a41d2092c8ef461d235a8dede2571e0e7548b36837294d636493",
+    "word-check.json": "727761bd41ee1280c85df404cb84ee927e37fdd6dbdd5e0d49775872f52b16ce"
+  },
+  "postRunSha256": {
+    "old_en.docx": "045f9300719f54903525dc8a42fe9fa53fceb70478a8af1f353094e5efb1ce7f",
+    "original-red.png": "d28164035ce93ee7a7834207e024840f16b052d6288656ed22f551b244e7f42b",
+    "replacement-blue.png": "46fae46b3fc10acbfae7ce4855b266557afdcdb3899450f71b6b3073e6f71920"
+  },
+  "preRunSha256": {
+    "old_en.docx": "045f9300719f54903525dc8a42fe9fa53fceb70478a8af1f353094e5efb1ce7f",
+    "original-red.png": "d28164035ce93ee7a7834207e024840f16b052d6288656ed22f551b244e7f42b",
+    "replacement-blue.png": "46fae46b3fc10acbfae7ce4855b266557afdcdb3899450f71b6b3073e6f71920"
+  }
+}

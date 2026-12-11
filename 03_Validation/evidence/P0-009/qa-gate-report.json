@@ -1,0 +1,320 @@
+{
+  "n01ToN12GateQa": {
+    "blockedCount": 0,
+    "disposedEvents": 25,
+    "failedCount": 0,
+    "passedCount": 25,
+    "status": "PASS",
+    "succeeded": true,
+    "totalExpectedEvents": 25
+  },
+  "p009NieAnalyzeExitCode": 0,
+  "p009NieDecisions": [
+    {
+      "action": "Exact",
+      "batchId": "c74dfd59-00ee-472e-966b-2755071caca0",
+      "blockReason": "None",
+      "caseId": "p0-009",
+      "evidence": [
+        {
+          "detail": "HeadingOrLabel",
+          "source": "Location"
+        },
+        {
+          "detail": "Year (Calendar=Roc)",
+          "source": "Semantic"
+        }
+      ],
+      "expectedHash": "1cb76f4a48c0981d16e53599a93e429e32de157d8b7a29d5ebda24a50b30d23e",
+      "id": "2c36c07c-9c79-4d3e-ab17-cac9369fb835",
+      "policyVersion": "1.0.0",
+      "reason": "Deterministic numeric conversion verified (115 + 1911 = 2026).",
+      "rendered": "2026",
+      "sourceOccurrenceId": "18280594-0bb1-4245-8ded-7382c968961b",
+      "targetDraftText": null,
+      "targetLocator": {
+        "expectedContextHash": "0623c6622bc060cb2682af5df8e9a4eb957163b32c7a5727787aba9db5caf0db",
+        "expectedTextHash": "1cb76f4a48c0981d16e53599a93e429e32de157d8b7a29d5ebda24a50b30d23e",
+        "partUri": "/word/document.xml",
+        "structuralPath": "/w:document/w:body/w:p[1]"
+      },
+      "targetOccurrenceId": "b7d85c20-c4ef-4a48-bcee-f2e1eca1a860",
+      "tmRoute": "None",
+      "transformationFormula": "115 + 1911 = 2026"
+    },
+    {
+      "action": "Exact",
+      "batchId": "c74dfd59-00ee-472e-966b-2755071caca0",
+      "blockReason": "None",
+      "caseId": "p0-009",
+      "evidence": [
+        {
+          "detail": "Prose",
+          "source": "Location"
+        },
+        {
+          "detail": "Amount (Calendar=Unknown)",
+          "source": "Semantic"
+        }
+      ],
+      "expectedHash": "a6f9a6996f31339dc5adffa4245af52778ae1d8a844da0a3381cd2557309825c",
+      "id": "a427b971-07da-415b-8ce9-c0363767a973",
+      "policyVersion": "1.0.0",
+      "reason": "Deterministic numeric conversion verified (decimal(新台幣56億元) * 100000000 = 5600000000).",
+      "rendered": "NT$5.6 billion",
+      "sourceOccurrenceId": "b59bb377-124d-4160-bbb1-5a57b40aed00",
+      "targetDraftText": null,
+      "targetLocator": {
+        "expectedContextHash": "ae1ecab330afd0e33526eabdd3fdd6630edf1fabe55ffe8592f6d680219c685a",
+        "expectedTextHash": "a6f9a6996f31339dc5adffa4245af52778ae1d8a844da0a3381cd2557309825c",
+        "partUri": "/word/document.xml",
+        "structuralPath": "/w:document/w:body/w:p[2]"
+      },
+      "targetOccurrenceId": "0062e202-06d0-496c-9d98-0c14fea0d1e0",
+      "tmRoute": "ApprovedFullParagraphOnly",
+      "transformationFormula": "decimal(新台幣56億元) * 100000000 = 5600000000"
+    },
+    {
+      "action": "Exact",
+      "batchId": "c74dfd59-00ee-472e-966b-2755071caca0",
+      "blockReason": "None",
+      "caseId": "p0-009",
+      "evidence": [
+        {
+          "detail": "Prose",
+          "source": "Location"
+        },
+        {
+          "detail": "Year (Calendar=Roc)",
+          "source": "Semantic"
+        }
+      ],
+      "expectedHash": "a6f9a6996f31339dc5adffa4245af52778ae1d8a844da0a3381cd2557309825c",
+      "id": "b9d5b616-fded-4da7-a8c1-5f637586e428",
+      "policyVersion": "1.0.0",
+      "reason": "Deterministic numeric conversion verified (115 + 1911 = 2026).",
+      "rendered": "2026",
+      "sourceOccurrenceId": "fed8e6d0-9746-4cba-b983-6fdc600b89d9",
+      "targetDraftText": null,
+      "targetLocator": {
+        "expectedContextHash": "ae1ecab330afd0e33526eabdd3fdd6630edf1fabe55ffe8592f6d680219c685a",
+        "expectedTextHash": "a6f9a6996f31339dc5adffa4245af52778ae1d8a844da0a3381cd2557309825c",
+        "partUri": "/word/document.xml",
+        "structuralPath": "/w:document/w:body/w:p[2]"
+      },
+      "targetOccurrenceId": "0062e202-06d0-496c-9d98-0c14fea0d1e0",
+      "tmRoute": "ApprovedFullParagraphOnly",
+      "transformationFormula": "115 + 1911 = 2026"
+    },
+    {
+      "action": "Exact",
+      "batchId": "c74dfd59-00ee-472e-966b-2755071caca0",
+      "blockReason": "None",
+      "caseId": "p0-009",
+      "evidence": [
+        {
+          "detail": "Prose",
+          "source": "Location"
+        },
+        {
+          "detail": "Ratio (Calendar=Unknown)",
+          "source": "Semantic"
+        }
+      ],
+      "expectedHash": "a6f9a6996f31339dc5adffa4245af52778ae1d8a844da0a3381cd2557309825c",
+      "id": "c33022a9-3fd6-4aa5-a3c1-0a4fe3372998",
+      "policyVersion": "1.0.0",
+      "reason": "Deterministic numeric conversion verified (exact(13.0%) -> 13.0).",
+      "rendered": "13.0%",
+      "sourceOccurrenceId": "bacca883-ba8a-4bee-890f-983684def92d",
+      "targetDraftText": null,
+      "targetLocator": {
+        "expectedContextHash": "ae1ecab330afd0e33526eabdd3fdd6630edf1fabe55ffe8592f6d680219c685a",
+        "expectedTextHash": "a6f9a6996f31339dc5adffa4245af52778ae1d8a844da0a3381cd2557309825c",
+        "partUri": "/word/document.xml",
+        "structuralPath": "/w:document/w:body/w:p[2]"
+      },
+      "targetOccurrenceId": "0062e202-06d0-496c-9d98-0c14fea0d1e0",
+      "tmRoute": "ApprovedFullParagraphOnly",
+      "transformationFormula": "exact(13.0%) -> 13.0"
+    },
+    {
+      "action": "Unchanged",
+      "batchId": "c74dfd59-00ee-472e-966b-2755071caca0",
+      "blockReason": "None",
+      "caseId": "p0-009",
+      "evidence": [
+        {
+          "detail": "TableNumericCell",
+          "source": "Location"
+        },
+        {
+          "detail": "Amount (Calendar=Unknown)",
+          "source": "Semantic"
+        },
+        {
+          "detail": "營業損益 > 2025",
+          "source": "TableHeaders"
+        }
+      ],
+      "expectedHash": "425c7c881c53d919f9d6b2e526e12579739d5756d4d8a5e2e33e382e54d9598a",
+      "id": "a01c9496-6b5b-428b-b51c-d900a4ce21fc",
+      "policyVersion": "1.0.0",
+      "reason": "Value unchanged between old_zh and new_zh; existing target value preserved.",
+      "rendered": "(1,100)",
+      "sourceOccurrenceId": "e211d460-d316-4465-aefa-9c4698ce11c8",
+      "targetDraftText": null,
+      "targetLocator": {
+        "expectedContextHash": "34ec3beeed519d74e8863e3aaf3ae826ac8bc89d115833169136d7f5048408f5",
+        "expectedTextHash": "425c7c881c53d919f9d6b2e526e12579739d5756d4d8a5e2e33e382e54d9598a",
+        "partUri": "/word/document.xml",
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]"
+      },
+      "targetOccurrenceId": "05c4e478-7560-4706-b30a-75933f07d4f4",
+      "tmRoute": "NoneNumericTableCell",
+      "transformationFormula": "decimal((1,100)) * 1000 = -1100000"
+    },
+    {
+      "action": "Exact",
+      "batchId": "c74dfd59-00ee-472e-966b-2755071caca0",
+      "blockReason": "None",
+      "caseId": "p0-009",
+      "evidence": [
+        {
+          "detail": "TableNumericCell",
+          "source": "Location"
+        },
+        {
+          "detail": "Amount (Calendar=Unknown)",
+          "source": "Semantic"
+        },
+        {
+          "detail": "營業損益 > 2026",
+          "source": "TableHeaders"
+        }
+      ],
+      "expectedHash": "0f44330e101025547571ded840bebc77e0cf0ef8846b853e264b082e98f7daae",
+      "id": "1cf48b10-55d3-4989-b188-c2693f364b6f",
+      "policyVersion": "1.0.0",
+      "reason": "Deterministic numeric conversion verified (decimal((1,500)) * 1000 = -1500000).",
+      "rendered": "(1,500)",
+      "sourceOccurrenceId": "de25f9c4-0edb-4442-b18a-17f9ec01b7fb",
+      "targetDraftText": null,
+      "targetLocator": {
+        "expectedContextHash": "ae79285479fcb140dd30eb5f47ed90baf3efaced775ec819dd530e350e86a8b6",
+        "expectedTextHash": "0f44330e101025547571ded840bebc77e0cf0ef8846b853e264b082e98f7daae",
+        "partUri": "/word/document.xml",
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]"
+      },
+      "targetOccurrenceId": "b2aa4ca6-56fa-4a31-909c-ad50cb5154e2",
+      "tmRoute": "NoneNumericTableCell",
+      "transformationFormula": "decimal((1,500)) * 1000 = -1500000"
+    },
+    {
+      "action": "Unchanged",
+      "batchId": "c74dfd59-00ee-472e-966b-2755071caca0",
+      "blockReason": "None",
+      "caseId": "p0-009",
+      "evidence": [
+        {
+          "detail": "TableNumericCell",
+          "source": "Location"
+        },
+        {
+          "detail": "Amount (Calendar=Unknown)",
+          "source": "Semantic"
+        },
+        {
+          "detail": "淨利 > 2025",
+          "source": "TableHeaders"
+        }
+      ],
+      "expectedHash": "594944b84fd0aa5e62abe0b227a531f1198343ee1d080f578d0ea38c6e0325ff",
+      "id": "5ea760d8-97a2-4f7f-9fee-468c0272b505",
+      "policyVersion": "1.0.0",
+      "reason": "Value unchanged between old_zh and new_zh; existing target value preserved.",
+      "rendered": "11,000",
+      "sourceOccurrenceId": "dd88431b-e8ee-4d69-8d78-1091a309e723",
+      "targetDraftText": null,
+      "targetLocator": {
+        "expectedContextHash": "4aaad1f07683756b51fed8d08f1422771abbde35bd00bc357527ddbc02c3ace4",
+        "expectedTextHash": "594944b84fd0aa5e62abe0b227a531f1198343ee1d080f578d0ea38c6e0325ff",
+        "partUri": "/word/document.xml",
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]"
+      },
+      "targetOccurrenceId": "cb9d6c47-e5f9-4db2-8abb-d779b7d2a6d1",
+      "tmRoute": "NoneNumericTableCell",
+      "transformationFormula": "decimal(11,000) * 1000 = 11000000"
+    },
+    {
+      "action": "Exact",
+      "batchId": "c74dfd59-00ee-472e-966b-2755071caca0",
+      "blockReason": "None",
+      "caseId": "p0-009",
+      "evidence": [
+        {
+          "detail": "TableNumericCell",
+          "source": "Location"
+        },
+        {
+          "detail": "Amount (Calendar=Unknown)",
+          "source": "Semantic"
+        },
+        {
+          "detail": "淨利 > 2026",
+          "source": "TableHeaders"
+        }
+      ],
+      "expectedHash": "716bfc75787fca1d58d1eaab414f739ce403e4f07591d00baf476f60bac06a27",
+      "id": "a0e054a7-f34e-49bc-b004-9d4448e6b89d",
+      "policyVersion": "1.0.0",
+      "reason": "Deterministic numeric conversion verified (decimal(13,456) * 1000 = 13456000).",
+      "rendered": "13,456",
+      "sourceOccurrenceId": "7573cee7-6d55-4d7f-baab-2966d1a52ae6",
+      "targetDraftText": null,
+      "targetLocator": {
+        "expectedContextHash": "e75f74b0229a50ddea6c17e64986c85217697d30340f911710af8768746b565c",
+        "expectedTextHash": "716bfc75787fca1d58d1eaab414f739ce403e4f07591d00baf476f60bac06a27",
+        "partUri": "/word/document.xml",
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[3]/w:p[1]"
+      },
+      "targetOccurrenceId": "0351b78f-00db-4a8d-adba-a02d4e1600bc",
+      "tmRoute": "NoneNumericTableCell",
+      "transformationFormula": "decimal(13,456) * 1000 = 13456000"
+    }
+  ],
+  "wordAcceptedInspectExitCode": 0,
+  "wordAcceptedMainBodyTexts": [
+    "Year: 2026",
+    "In 2026, consolidated operating revenue was NT$5.6 billion, growing year-over-year, with a gross margin of 13.0%.",
+    "Unit: NT$ Thousands",
+    "Metric",
+    "2025",
+    "2026",
+    "Operating Loss",
+    "(1,100)",
+    "(1,500)",
+    "Net Income",
+    "11,000",
+    "13,456",
+    ""
+  ],
+  "wordAcceptedNewSdkErrors": 6,
+  "wordRejectedInspectExitCode": 0,
+  "wordRejectedMainBodyTexts": [
+    "Year: 2025",
+    "In 2025, consolidated operating revenue was NT$5.0 billion, growing year-over-year, with a gross margin of 12.5%.",
+    "Unit: NT$ Thousands",
+    "Metric",
+    "2025",
+    "2026",
+    "Operating Loss",
+    "(1,100)",
+    "(1,200)",
+    "Net Income",
+    "11,000",
+    "12,345",
+    ""
+  ],
+  "wordRejectedNewSdkErrors": 6
+}

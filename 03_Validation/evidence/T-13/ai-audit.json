@@ -1,0 +1,37 @@
+{
+  "auditTrail": [
+    "[09:27:05] SUGGESTION term='公司治理評鑑' writeDoc=False",
+    "[09:27:05] CONSENT GRANTED by chief-translator (SelectedTermSnippetOnly)",
+    "[09:27:05] OfflinePolicyBlocked term='公司治理評鑑' writeDoc=False"
+  ],
+  "canAiWriteDocuments": false,
+  "consent": {
+    "allowedPayloadScope": "SelectedTermSnippetOnly",
+    "consentedAtUtc": "2026-12-09T09:27:05.2648643+00:00",
+    "consentedBy": "chief-translator",
+    "isActive": true,
+    "projectId": "23726e0d-7ae5-4974-bee5-9fde7177e0de"
+  },
+  "currentSuggestion": {
+    "createdAtUtc": "2026-12-09T09:27:05.2659418+00:00",
+    "decision": "Pending",
+    "editedText": null,
+    "policyNote": "Suggestion-only draft; AI cannot write DOCX files.",
+    "projectId": "23726e0d-7ae5-4974-bee5-9fde7177e0de",
+    "snippetSent": "依金管會公司治理評鑑指標揭露治理成效。",
+    "sourceTerm": "公司治理評鑑",
+    "suggestedText": "Corporate Governance Evaluation (unverified AI draft; check G0400022)",
+    "suggestionId": "c27ad69d-1936-4c72-bcab-04fa05ffe728",
+    "writtenToDocument": false
+  },
+  "guardAttempts": [
+    {
+      "allowed": true,
+      "blockReason": "None",
+      "endpoint": "local-offline-ai://suggestion",
+      "timestampUtc": "2026-12-09T09:27:05.2658165+00:00"
+    }
+  ],
+  "offlineDefaultVerified": true,
+  "transportSendCount": 1
+}

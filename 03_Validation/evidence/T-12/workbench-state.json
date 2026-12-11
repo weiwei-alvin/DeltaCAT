@@ -1,0 +1,149 @@
+{
+  "auditTrail": [],
+  "diffs": [
+    {
+      "blockReason": "None",
+      "canAutoEmitPatch": false,
+      "confidence": 1,
+      "diffId": "6eff5b4b-729b-46cd-8f02-912f93bc3ba8",
+      "isManuallyConfirmed": false,
+      "kind": "Excluded",
+      "status": "Excluded",
+      "statusBadge": "Excluded",
+      "verifiedLocatorCount": 0
+    },
+    {
+      "blockReason": "None",
+      "canAutoEmitPatch": false,
+      "confidence": 1,
+      "diffId": "8fe12304-9baa-4fe5-964f-d4cbf1cdecc5",
+      "isManuallyConfirmed": false,
+      "kind": "Excluded",
+      "status": "Excluded",
+      "statusBadge": "Excluded",
+      "verifiedLocatorCount": 0
+    },
+    {
+      "blockReason": "DuplicateParagraphBlocked",
+      "canAutoEmitPatch": false,
+      "confidence": 0,
+      "diffId": "9cc199da-667e-4123-8c4c-7548bf456982",
+      "isManuallyConfirmed": false,
+      "kind": "Blocked",
+      "status": "Blocked",
+      "statusBadge": "Duplicate (Blocked)",
+      "verifiedLocatorCount": 0
+    },
+    {
+      "blockReason": "DuplicateParagraphBlocked",
+      "canAutoEmitPatch": false,
+      "confidence": 0,
+      "diffId": "0e219469-89bc-4e10-aed7-ac34a25b945c",
+      "isManuallyConfirmed": false,
+      "kind": "Blocked",
+      "status": "Blocked",
+      "statusBadge": "Duplicate (Blocked)",
+      "verifiedLocatorCount": 0
+    },
+    {
+      "blockReason": "None",
+      "canAutoEmitPatch": false,
+      "confidence": 1,
+      "diffId": "40ffeb39-a251-4a10-b9ec-fe51831f7e7b",
+      "isManuallyConfirmed": false,
+      "kind": "Unchanged",
+      "status": "AutoReady",
+      "statusBadge": "Unchanged",
+      "verifiedLocatorCount": 0
+    },
+    {
+      "blockReason": "None",
+      "canAutoEmitPatch": false,
+      "confidence": 1,
+      "diffId": "033f8e54-4f77-49c7-9272-f2193e8f07c4",
+      "isManuallyConfirmed": false,
+      "kind": "Unchanged",
+      "status": "AutoReady",
+      "statusBadge": "Unchanged",
+      "verifiedLocatorCount": 0
+    },
+    {
+      "blockReason": "RequiresManualConfirmation",
+      "canAutoEmitPatch": false,
+      "confidence": 0.75,
+      "diffId": "cd986577-ccb6-42da-83a3-421bbc192330",
+      "isManuallyConfirmed": false,
+      "kind": "Moved",
+      "status": "NeedsReview",
+      "statusBadge": "NeedsReview",
+      "verifiedLocatorCount": 0
+    },
+    {
+      "blockReason": "RequiresManualConfirmation",
+      "canAutoEmitPatch": false,
+      "confidence": 0.938,
+      "diffId": "e25fc234-6661-4f23-bfd3-0e1f0281ab40",
+      "isManuallyConfirmed": false,
+      "kind": "Split",
+      "status": "NeedsReview",
+      "statusBadge": "NeedsReview",
+      "verifiedLocatorCount": 0
+    },
+    {
+      "blockReason": "RequiresManualConfirmation",
+      "canAutoEmitPatch": false,
+      "confidence": 0.714,
+      "diffId": "6c789bc1-f316-433a-8315-e3f67155b6b2",
+      "isManuallyConfirmed": false,
+      "kind": "Merged",
+      "status": "NeedsReview",
+      "statusBadge": "NeedsReview",
+      "verifiedLocatorCount": 0
+    },
+    {
+      "blockReason": "None",
+      "canAutoEmitPatch": true,
+      "confidence": 0.888,
+      "diffId": "22f5a2d6-f47d-477c-974c-0a08d62f76f3",
+      "isManuallyConfirmed": false,
+      "kind": "Modified",
+      "status": "AutoReady",
+      "statusBadge": "AutoReady",
+      "verifiedLocatorCount": 0
+    },
+    {
+      "blockReason": "RequiresManualConfirmation",
+      "canAutoEmitPatch": false,
+      "confidence": 0.7,
+      "diffId": "900027d8-7770-46d2-a146-f5c91a697db4",
+      "isManuallyConfirmed": false,
+      "kind": "Deleted",
+      "status": "NeedsReview",
+      "statusBadge": "NeedsReview",
+      "verifiedLocatorCount": 0
+    },
+    {
+      "blockReason": "RequiresManualConfirmation",
+      "canAutoEmitPatch": false,
+      "confidence": 0.7,
+      "diffId": "9102bb94-ad00-45b1-89d0-c5dfe16d30b3",
+      "isManuallyConfirmed": false,
+      "kind": "Added",
+      "status": "NeedsReview",
+      "statusBadge": "NeedsReview",
+      "verifiedLocatorCount": 0
+    }
+  ],
+  "hasSilentAutoApply": false,
+  "paneCounts": {
+    "newEn": 12,
+    "newZh": 12,
+    "oldEn": 12,
+    "oldZh": 12
+  },
+  "searchText": "",
+  "selectedDiffId": "22f5a2d6-f47d-477c-974c-0a08d62f76f3",
+  "selectedKind": "Modified",
+  "selectedStatusBadge": "AutoReady",
+  "summaryStrip": "Total: 12 diffs  •  NeedsReview: 5  •  Confirmed: 0  •  Excluded: 2  •  Blocked: 2"
+}

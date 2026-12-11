@@ -1,0 +1,46 @@
+[
+  {
+    "blockReasons": [
+      "FloatingImageUnsupported"
+    ],
+    "errors": [
+      "Drawing '/w:document/w:body//w:drawing[4]' is a floating wp:anchor image and is blocked."
+    ],
+    "exitCode": 3,
+    "scenario": "floating-anchor",
+    "status": "BLOCKED"
+  },
+  {
+    "blockReasons": [
+      "TrackedImageUnsupported"
+    ],
+    "errors": [
+      "Drawing '/w:document/w:body//w:drawing[5]' is wrapped in a tracked revision; tracked image replacement is not supported."
+    ],
+    "exitCode": 3,
+    "scenario": "tracked-revision-image",
+    "status": "BLOCKED"
+  },
+  {
+    "blockReasons": [
+      "ImageHashMismatch"
+    ],
+    "errors": [
+      "Media SHA-256 mismatch at '/w:document/w:body//w:drawing[1]': expected=0000deadbeef, actual=d28164035ce93ee7a7834207e024840f16b052d6288656ed22f551b244e7f42b."
+    ],
+    "exitCode": 3,
+    "scenario": "stale-media-hash",
+    "status": "BLOCKED"
+  },
+  {
+    "blockReasons": [
+      "InvalidImageFormat"
+    ],
+    "errors": [
+      "Replacement file 'C:\\Users\\m8508\\AppData\\Local\\Temp\\deltacat-p0-007-cli-91f4fc10f54747e595f376fd5f86bd47\\bad.png' does not contain a valid PNG/JPEG/GIF/BMP/TIFF image signature."
+    ],
+    "exitCode": 3,
+    "scenario": "invalid-image-bytes",
+    "status": "BLOCKED"
+  }
+]

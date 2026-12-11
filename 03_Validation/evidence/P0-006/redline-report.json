@@ -1,0 +1,94 @@
+{
+  "anyTargetXmlModified": true,
+  "baselineSdkErrors": [
+    "/w:document[1]/w:body[1]/w:tbl[3]: The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:tblGrid'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:bookmarkEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:bookmarkStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:commentRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:commentRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlDelRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlDelRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlInsRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlInsRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveFromRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveFromRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveToRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveToRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveFromRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveFromRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveToRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveToRangeStart>.",
+    "/w:document[1]/w:body[1]/w:tbl[2]: The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:tblGrid'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:bookmarkEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:bookmarkStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:commentRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:commentRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlDelRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlDelRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlInsRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlInsRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveFromRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveFromRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveToRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveToRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveFromRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveFromRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveToRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveToRangeStart>.",
+    "/w:document[1]/w:body[1]/w:tbl[2]/w:tr[1]/w:tc[1]/w:tbl[1]: The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:tblGrid'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:bookmarkEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:bookmarkStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:commentRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:commentRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlDelRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlDelRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlInsRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlInsRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveFromRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveFromRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveToRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveToRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveFromRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveFromRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveToRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveToRangeStart>."
+  ],
+  "blockReasons": [],
+  "deletedBlockCount": 0,
+  "deletedParagraphTexts": [],
+  "emittedDeletionCount": 0,
+  "emittedInsertionCount": 0,
+  "errors": [],
+  "insertedBlockCount": 0,
+  "itemOutcomes": [
+    {
+      "blockReason": "None",
+      "message": "Applied surgical redline replacement.",
+      "patchId": "04ed24bc-5502-4a93-b6f0-c5ddae60292c",
+      "status": "Applied",
+      "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[2]/w:p[1]",
+      "targetXmlModified": true
+    },
+    {
+      "blockReason": "None",
+      "message": "Applied surgical redline replacement.",
+      "patchId": "6fddc62a-0b71-4684-8562-2c2503489e30",
+      "status": "Applied",
+      "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[1]/w:p[1]",
+      "targetXmlModified": true
+    },
+    {
+      "blockReason": "None",
+      "message": "Applied surgical redline replacement.",
+      "patchId": "2be58a85-015c-42e1-88ab-105d02d6365d",
+      "status": "Applied",
+      "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[2]/w:p[1]",
+      "targetXmlModified": true
+    }
+  ],
+  "newSdkErrors": [],
+  "outputDocxPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\P0-006\\s06-redline.docx",
+  "outputSha256": "33a3e8fdc2aae43d4495f771224c4158545400ff202d3b4a88e4d780134ab1a3",
+  "partHashes": [
+    {
+      "changed": true,
+      "outputSha256": "5fd1e5c670ad65e95bb216808966b13ee45143877fd4f1e1e0044d7b71bbb2af",
+      "partUri": "/word/document.xml",
+      "sourceSha256": "e58a21d228ab5a61af6ac962c9fe05e98b40cc2122731b274a9537545f9e36a0"
+    },
+    {
+      "changed": false,
+      "outputSha256": "b4c8bf935d25ea95ea66e18da3d9fc5f6a460c52f562cdce676833c71985cf24",
+      "partUri": "/word/numbering.xml",
+      "sourceSha256": "b4c8bf935d25ea95ea66e18da3d9fc5f6a460c52f562cdce676833c71985cf24"
+    },
+    {
+      "changed": false,
+      "outputSha256": "d057b3aaa2860498471914872aa3fe5c553c2acde3f058869a17fe78880a27bc",
+      "partUri": "/word/styles.xml",
+      "sourceSha256": "d057b3aaa2860498471914872aa3fe5c553c2acde3f058869a17fe78880a27bc"
+    },
+    {
+      "changed": false,
+      "outputSha256": "a371fe9bad00dffc5a3c6d697739e6b282e04735a752592190cdd3bcbcf0156b",
+      "partUri": "/word/_rels/document.xml.rels",
+      "sourceSha256": "a371fe9bad00dffc5a3c6d697739e6b282e04735a752592190cdd3bcbcf0156b"
+    },
+    {
+      "changed": false,
+      "outputSha256": "5c9412b4ce6e91ffbecd5aa650989f8d363e22e0506a63a79112f84325aa5271",
+      "partUri": "/[Content_Types].xml",
+      "sourceSha256": "5c9412b4ce6e91ffbecd5aa650989f8d363e22e0506a63a79112f84325aa5271"
+    },
+    {
+      "changed": false,
+      "outputSha256": "dfe8ca92b00d3513ff30194bc94c45c589f059886a3fb8055a6c069d39abd478",
+      "partUri": "/_rels/.rels",
+      "sourceSha256": "dfe8ca92b00d3513ff30194bc94c45c589f059886a3fb8055a6c069d39abd478"
+    }
+  ],
+  "postPatchSdkErrors": [
+    "/w:document[1]/w:body[1]/w:tbl[3]: The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:tblGrid'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:bookmarkEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:bookmarkStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:commentRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:commentRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlDelRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlDelRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlInsRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlInsRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveFromRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveFromRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveToRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveToRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveFromRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveFromRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveToRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveToRangeStart>.",
+    "/w:document[1]/w:body[1]/w:tbl[2]: The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:tblGrid'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:bookmarkEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:bookmarkStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:commentRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:commentRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlDelRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlDelRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlInsRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlInsRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveFromRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveFromRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveToRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveToRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveFromRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveFromRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveToRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveToRangeStart>.",
+    "/w:document[1]/w:body[1]/w:tbl[2]/w:tr[1]/w:tc[1]/w:tbl[1]: The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:tblGrid'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:bookmarkEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:bookmarkStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:commentRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:commentRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlDelRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlDelRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlInsRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlInsRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveFromRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveFromRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveToRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveToRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveFromRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveFromRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveToRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveToRangeStart>."
+  ],
+  "replacedCellCount": 3,
+  "sourceDocxPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s06\\old_en.docx",
+  "sourcePostSha256": "b207effedbcce43a8ab9a069ac264660ff4b9048407eed978e3b4ffce3edb758",
+  "sourcePreSha256": "b207effedbcce43a8ab9a069ac264660ff4b9048407eed978e3b4ffce3edb758",
+  "status": "PASS",
+  "succeeded": true,
+  "trackRevisionsSettingEnabled": false
+}

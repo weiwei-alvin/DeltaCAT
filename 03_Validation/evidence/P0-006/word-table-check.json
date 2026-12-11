@@ -1,0 +1,57 @@
+﻿{
+    "openedWithoutRepair":  true,
+    "wordVersion":  "16.0",
+    "trackRevisionsEnabled":  true,
+    "revisionsBeforeAccept":  6,
+    "revisionsAfterAccept":  0,
+    "revisionsBeforeReject":  6,
+    "revisionsAfterReject":  0,
+    "redlineMatchesGolden":  true,
+    "acceptMatchesGolden":  true,
+    "rejectMatchesOld":  true,
+    "tableCount":  3,
+    "oldTable1":  {
+                      "tableCount":  3,
+                      "rowCount":  4,
+                      "colCount":  3,
+                      "cells":  [
+
+                                ]
+                  },
+    "goldenTable1":  {
+                         "tableCount":  3,
+                         "rowCount":  4,
+                         "colCount":  3,
+                         "cells":  [
+
+                                   ]
+                     },
+    "redlineTable1":  {
+                          "tableCount":  3,
+                          "rowCount":  4,
+                          "colCount":  3,
+                          "cells":  [
+
+                                    ]
+                      },
+    "acceptedTable1":  {
+                           "tableCount":  3,
+                           "rowCount":  4,
+                           "colCount":  3,
+                           "cells":  [
+
+                                     ]
+                       },
+    "rejectedTable1":  {
+                           "tableCount":  3,
+                           "rowCount":  4,
+                           "colCount":  3,
+                           "cells":  [
+
+                                     ]
+                       },
+    "preExistingWinwordPidCount":  2,
+    "newLingeringWinwordPids":  [
+
+                                ]
+}

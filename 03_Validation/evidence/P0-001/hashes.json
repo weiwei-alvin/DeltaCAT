@@ -1,0 +1,34 @@
+[
+  {
+    "byteSize": 1240,
+    "originalPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s10\\old_zh.docx",
+    "registeredAtUtc": "2026-12-08T16:51:54.1802112+00:00",
+    "role": "old_zh",
+    "sha256": "1e2668d9703fcd09c11059085f18c7c40f3625b651d95ad09e8759736c74be58",
+    "vaultPath": "C:\\Users\\m8508\\AppData\\Local\\Temp\\deltacat-p0-001-smoke-4f28d05d56b04684a61bbb56bba46304\\valid\\vault\\sources\\old_zh_1e2668d9.docx"
+  },
+  {
+    "byteSize": 1234,
+    "originalPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s10\\old_en.docx",
+    "registeredAtUtc": "2026-12-08T16:51:54.1802112+00:00",
+    "role": "old_en",
+    "sha256": "9b3d6fb52c67b8625fdea6243ce7b0b306a239a8ddaef79b09e4d859daedf854",
+    "vaultPath": "C:\\Users\\m8508\\AppData\\Local\\Temp\\deltacat-p0-001-smoke-4f28d05d56b04684a61bbb56bba46304\\valid\\vault\\sources\\old_en_9b3d6fb5.docx"
+  },
+  {
+    "byteSize": 1240,
+    "originalPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s10\\new_zh.docx",
+    "registeredAtUtc": "2026-12-08T16:51:54.1802112+00:00",
+    "role": "new_zh",
+    "sha256": "8421a3254c56f4d937094a6433da0e331b92d19017b725e0b71cad32952695ee",
+    "vaultPath": "C:\\Users\\m8508\\AppData\\Local\\Temp\\deltacat-p0-001-smoke-4f28d05d56b04684a61bbb56bba46304\\valid\\vault\\sources\\new_zh_8421a325.docx"
+  },
+  {
+    "byteSize": 1292,
+    "originalPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s10\\comparison.docx",
+    "registeredAtUtc": "2026-12-08T16:51:54.1802112+00:00",
+    "role": "comparison",
+    "sha256": "4d625bca0b5ae0ca55b4528e2f24fb927182b33ae737edc672ea41f70373ff9d",
+    "vaultPath": "C:\\Users\\m8508\\AppData\\Local\\Temp\\deltacat-p0-001-smoke-4f28d05d56b04684a61bbb56bba46304\\valid\\vault\\sources\\comparison_4d625bca.docx"
+  }
+]

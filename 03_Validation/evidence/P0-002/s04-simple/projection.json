@@ -1,0 +1,48 @@
+{
+  "blocks": [
+    {
+      "blockId": "/w:document/w:body/w:p[1]",
+      "blockedRevisions": [],
+      "hasSimpleDeletions": false,
+      "hasSimpleInsertions": false,
+      "kind": "Paragraph",
+      "latestText": "Baseline paragraph unchanged.",
+      "originalText": "Baseline paragraph unchanged.",
+      "structuralPath": "/w:document/w:body/w:p[1]"
+    },
+    {
+      "blockId": "/w:document/w:body/w:p[2]",
+      "blockedRevisions": [],
+      "hasSimpleDeletions": true,
+      "hasSimpleInsertions": true,
+      "kind": "Paragraph",
+      "latestText": "Revenue 120 million.",
+      "originalText": "Revenue 100 million.",
+      "structuralPath": "/w:document/w:body/w:p[2]"
+    },
+    {
+      "blockId": "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[1]/w:p[1]",
+      "blockedRevisions": [],
+      "hasSimpleDeletions": false,
+      "hasSimpleInsertions": false,
+      "kind": "TableCell",
+      "latestText": "Metric",
+      "originalText": "Metric",
+      "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[1]/w:p[1]"
+    },
+    {
+      "blockId": "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[2]/w:p[1]",
+      "blockedRevisions": [],
+      "hasSimpleDeletions": true,
+      "hasSimpleInsertions": true,
+      "kind": "TableCell",
+      "latestText": "2025",
+      "originalText": "2024",
+      "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[2]/w:p[1]"
+    }
+  ],
+  "filePath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s04\\comparison-simple.docx",
+  "fileSha256": "0c7935967dd3a3362b080675806edacf1e04c89a6aef3916262202d0133ede35",
+  "hasBlockingRevisions": false,
+  "unsupportedRevisions": []
+}

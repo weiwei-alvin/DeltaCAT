@@ -1,0 +1,123 @@
+{
+  "drawings": [
+    {
+      "docPrId": 1,
+      "docPrName": "Logo1",
+      "drawingPath": "/w:document/w:body//w:drawing[1]",
+      "embedRelationshipId": "rId1",
+      "extentCx": 914400,
+      "extentCy": 914400,
+      "isExternalLink": false,
+      "isInsideTrackedRevision": false,
+      "linkRelationshipId": null,
+      "mediaContentType": "image/png",
+      "mediaReferenceCount": 2,
+      "mediaSha256": "d28164035ce93ee7a7834207e024840f16b052d6288656ed22f551b244e7f42b",
+      "partUri": "/word/document.xml",
+      "placement": "Inline",
+      "sourceCrop": {
+        "bottom": 0,
+        "left": 10000,
+        "right": 10000,
+        "top": 0
+      },
+      "targetMediaPartUri": "/word/media/image1.png"
+    },
+    {
+      "docPrId": 2,
+      "docPrName": "Logo2",
+      "drawingPath": "/w:document/w:body//w:drawing[2]",
+      "embedRelationshipId": "rId1",
+      "extentCx": 914400,
+      "extentCy": 914400,
+      "isExternalLink": false,
+      "isInsideTrackedRevision": false,
+      "linkRelationshipId": null,
+      "mediaContentType": "image/png",
+      "mediaReferenceCount": 2,
+      "mediaSha256": "d28164035ce93ee7a7834207e024840f16b052d6288656ed22f551b244e7f42b",
+      "partUri": "/word/document.xml",
+      "placement": "Inline",
+      "sourceCrop": null,
+      "targetMediaPartUri": "/word/media/image1.png"
+    },
+    {
+      "docPrId": 3,
+      "docPrName": "Chart1",
+      "drawingPath": "/w:document/w:body//w:drawing[3]",
+      "embedRelationshipId": "rId2",
+      "extentCx": 1828800,
+      "extentCy": 914400,
+      "isExternalLink": false,
+      "isInsideTrackedRevision": false,
+      "linkRelationshipId": null,
+      "mediaContentType": "image/png",
+      "mediaReferenceCount": 3,
+      "mediaSha256": "0151646fca36395dda40e102d79d049a0f21333b46e3a88ccc0c595f1e3eb543",
+      "partUri": "/word/document.xml",
+      "placement": "Inline",
+      "sourceCrop": null,
+      "targetMediaPartUri": "/word/media/image2.png"
+    },
+    {
+      "docPrId": 4,
+      "docPrName": "FloatingBanner",
+      "drawingPath": "/w:document/w:body//w:drawing[4]",
+      "embedRelationshipId": "rId2",
+      "extentCx": 914400,
+      "extentCy": 914400,
+      "isExternalLink": false,
+      "isInsideTrackedRevision": false,
+      "linkRelationshipId": null,
+      "mediaContentType": "image/png",
+      "mediaReferenceCount": 3,
+      "mediaSha256": "0151646fca36395dda40e102d79d049a0f21333b46e3a88ccc0c595f1e3eb543",
+      "partUri": "/word/document.xml",
+      "placement": "FloatingAnchor",
+      "sourceCrop": null,
+      "targetMediaPartUri": "/word/media/image2.png"
+    },
+    {
+      "docPrId": 5,
+      "docPrName": "TrackedImage",
+      "drawingPath": "/w:document/w:body//w:drawing[5]",
+      "embedRelationshipId": "rId2",
+      "extentCx": 914400,
+      "extentCy": 914400,
+      "isExternalLink": false,
+      "isInsideTrackedRevision": true,
+      "linkRelationshipId": null,
+      "mediaContentType": "image/png",
+      "mediaReferenceCount": 3,
+      "mediaSha256": "0151646fca36395dda40e102d79d049a0f21333b46e3a88ccc0c595f1e3eb543",
+      "partUri": "/word/document.xml",
+      "placement": "Inline",
+      "sourceCrop": null,
+      "targetMediaPartUri": "/word/media/image2.png"
+    }
+  ],
+  "filePath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s07\\old_en.docx",
+  "fileSha256": "045f9300719f54903525dc8a42fe9fa53fceb70478a8af1f353094e5efb1ce7f",
+  "mediaParts": [
+    {
+      "byteSize": 75,
+      "contentType": "image/png",
+      "partUri": "/word/media/image1.png",
+      "referenceCount": 2,
+      "relationshipIds": [
+        "rId1"
+      ],
+      "sha256": "d28164035ce93ee7a7834207e024840f16b052d6288656ed22f551b244e7f42b"
+    },
+    {
+      "byteSize": 75,
+      "contentType": "image/png",
+      "partUri": "/word/media/image2.png",
+      "referenceCount": 3,
+      "relationshipIds": [
+        "rId2"
+      ],
+      "sha256": "0151646fca36395dda40e102d79d049a0f21333b46e3a88ccc0c595f1e3eb543"
+    }
+  ]
+}

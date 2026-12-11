@@ -1,0 +1,12 @@
+{
+  "approveRocToGregorianPositiveYear": true,
+  "approvedBy": "nie-policy-board",
+  "id": "pol-n01-n12-v1",
+  "preserveLeadingZeroIdentifiers": true,
+  "preserveThousandsScale": true,
+  "preserveTrailingDecimalZeros": true,
+  "projectId": "deltacat-p0-010",
+  "renderYiAsBillionWithCurrency": true,
+  "scope": "synthetic-n01-n12",
+  "version": "1.0.0"
+}

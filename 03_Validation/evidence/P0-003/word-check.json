@@ -1,0 +1,82 @@
+﻿{
+    "openedWithoutRepair":  true,
+    "wordVersion":  "16.0",
+    "wordBuild":  "16.0.20625",
+    "docxPath":  "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\P0-003\\s03-redline.docx",
+    "paragraphCount":  6,
+    "hyperlinkCount":  1,
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Baseline blue notice revenue was NT$120 billion in 2024. See Note 1"
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Prefix   updated phrase    suffix"
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Page 1 end"
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Before inside after"
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Surrogate test: 😀 end"
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Fixed inserted"
+                       }
+                   ],
+    "formatChecks":  [
+                         {
+                             "phrase":  "Baseline ",
+                             "found":  true,
+                             "colorBgr":  -16777216,
+                             "colorHexRgb":  "000000",
+                             "bold":  -1
+                         },
+                         {
+                             "phrase":  "blue notice ",
+                             "found":  true,
+                             "colorBgr":  16711680,
+                             "colorHexRgb":  "0000FF",
+                             "bold":  0
+                         },
+                         {
+                             "phrase":  "revenue was ",
+                             "found":  true,
+                             "colorBgr":  -16777216,
+                             "colorHexRgb":  "000000",
+                             "bold":  0
+                         },
+                         {
+                             "phrase":  "NT$120 billion",
+                             "found":  true,
+                             "colorBgr":  255,
+                             "colorHexRgb":  "FF0000",
+                             "bold":  0
+                         },
+                         {
+                             "phrase":  "2024",
+                             "found":  true,
+                             "colorBgr":  255,
+                             "colorHexRgb":  "FF0000",
+                             "bold":  0
+                         },
+                         {
+                             "phrase":  "updated phrase ",
+                             "found":  true,
+                             "colorBgr":  255,
+                             "colorHexRgb":  "FF0000",
+                             "bold":  0
+                         }
+                     ],
+    "preExistingWinwordPidCount":  2,
+    "newLingeringWinwordPids":  [
+
+                                ]
+}

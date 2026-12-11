@@ -1,0 +1,39 @@
+{
+  "afterWinwordPids": [
+    28180,
+    29504
+  ],
+  "allOpenedWithoutRepair": true,
+  "beforeWinwordPids": [
+    28180,
+    29504
+  ],
+  "documents": [
+    {
+      "header2025": "2025",
+      "header2026": "2026",
+      "historicalPreserved": true,
+      "id": "n02-desktop-redline",
+      "isRedFf0000": true,
+      "openedWithoutRepair": true,
+      "tableRow3Col2Historical": "50,000",
+      "tableRow3Col3ColorBgr": 255,
+      "tableRow3Col3Updated": "56,000",
+      "updatedCorrect": true
+    },
+    {
+      "acceptedMatchesExpected": true,
+      "acceptedRow3Col2": "50,000",
+      "acceptedRow3Col3": "56,000",
+      "id": "n02-desktop-tracked",
+      "openedWithoutRepair": true,
+      "rejectedRestoredOriginal": true,
+      "rejectedRow3Col2": "50,000",
+      "rejectedRow3Col3": "52,000",
+      "revisionCount": 2,
+      "trackRevisionsEnabled": true
+    }
+  ],
+  "newLingeringWinwordPids": [],
+  "wordVersion": "16.0"
+}

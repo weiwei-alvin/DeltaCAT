@@ -1,0 +1,27 @@
+{
+  "allPrePostHashesIdentical": true,
+  "fixtureDirectory": "tests/fixtures/synthetic/n01-n12 and s06",
+  "outputs": {
+    "n02-desktop-accepted.docx": "d3e217c3ab2ebb120ab18b8d27358a156a22ac341d82dcb685c4538297110651",
+    "n02-desktop-redline.docx": "04a74603a641e81d5034e9425e4ad8ee45a9c555b65f163e53191faa39aee655",
+    "n02-desktop-rejected.docx": "001f7650ad99fbb4b44b19e0f534de3ec166b94f672190bb99a92314e396aa3a",
+    "n02-desktop-tracked.docx": "8d73952f09400c85e8a7932e96c13b6a633120be438d2f370950d9bcbf4b1b00",
+    "numeric-audit.json": "a75ca9fc9e6c0bc51f5b1106d369a61d91f67ddad812185cab007b887364a758",
+    "t15-numeric-table-review.png": "d935585c418947a709de87a0c499f322acd0531b22592fa75aec92c0294ba90f",
+    "word-check.json": "3ddfb0a0bef27d821efb8015d2f66fc86c0a792aa5bd3948b55c893e5917e164"
+  },
+  "postRunSha256": {
+    "n01-n12/n02/new_zh.docx": "50ee368db745b0e7083c3fa5977b023b7f2cbfebedcd24c3ffa196c6665e0eb2",
+    "n01-n12/n02/old_en.docx": "04cd1974a8f954c6d8b069eaefa79a07d97650d8014aa540ff6a4123d2ab95f8",
+    "n01-n12/n02/old_zh.docx": "f637766e55f380443bb95c4ea2f38f2eced7b793012217403f4e8a8b3ff99d7b",
+    "s06/golden_en.docx": "2ed9b81586c313c2ebe20c97dac04fd33ad4172fd492339b1f878bd3d650bbe1",
+    "s06/old_en.docx": "b207effedbcce43a8ab9a069ac264660ff4b9048407eed978e3b4ffce3edb758"
+  },
+  "preRunSha256": {
+    "n01-n12/n02/new_zh.docx": "50ee368db745b0e7083c3fa5977b023b7f2cbfebedcd24c3ffa196c6665e0eb2",
+    "n01-n12/n02/old_en.docx": "04cd1974a8f954c6d8b069eaefa79a07d97650d8014aa540ff6a4123d2ab95f8",
+    "n01-n12/n02/old_zh.docx": "f637766e55f380443bb95c4ea2f38f2eced7b793012217403f4e8a8b3ff99d7b",
+    "s06/golden_en.docx": "2ed9b81586c313c2ebe20c97dac04fd33ad4172fd492339b1f878bd3d650bbe1",
+    "s06/old_en.docx": "b207effedbcce43a8ab9a069ac264660ff4b9048407eed978e3b4ffce3edb758"
+  }
+}

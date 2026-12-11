@@ -1,0 +1,380 @@
+{
+  "events": [
+    {
+      "calendar": "Roc",
+      "caseId": "n01",
+      "eventId": "N01-YEAR",
+      "expectedAction": "Exact",
+      "expectedCanonical": "2026",
+      "expectedRendered": "2026",
+      "expectedTargetPath": "/w:document/w:body/w:p[1]",
+      "expectedTmRoute": "None",
+      "headerContext": [],
+      "locationType": "HeadingOrLabel",
+      "semanticType": "Year"
+    },
+    {
+      "calendar": "Unknown",
+      "caseId": "n02",
+      "eventId": "N02-REV",
+      "expectedAction": "Exact",
+      "expectedCanonical": "56000000",
+      "expectedRendered": "56,000",
+      "expectedTargetPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[3]/w:p[1]",
+      "expectedTmRoute": "NoneNumericTableCell",
+      "headerContext": [
+        "財務年度",
+        "2026"
+      ],
+      "locationType": "TableNumericCell",
+      "semanticType": "Amount"
+    },
+    {
+      "calendar": "Unknown",
+      "caseId": "n02",
+      "eventId": "N02-HIST-2025",
+      "expectedAction": "Unchanged",
+      "expectedCanonical": "50000000",
+      "expectedRendered": "50,000",
+      "expectedTargetPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]",
+      "expectedTmRoute": "NoneNumericTableCell",
+      "headerContext": [
+        "財務年度",
+        "2025"
+      ],
+      "locationType": "TableNumericCell",
+      "semanticType": "Amount"
+    },
+    {
+      "calendar": "Roc",
+      "caseId": "n03",
+      "eventId": "N03-YEAR",
+      "expectedAction": "Exact",
+      "expectedCanonical": "2026",
+      "expectedRendered": "2026",
+      "expectedTargetPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+      "expectedTmRoute": "NoneNumericTableCell",
+      "headerContext": [
+        "民國年度",
+        "值"
+      ],
+      "locationType": "TableNumericCell",
+      "semanticType": "Year"
+    },
+    {
+      "calendar": "Unknown",
+      "caseId": "n03",
+      "eventId": "N03-EMP",
+      "expectedAction": "Exact",
+      "expectedCanonical": "115",
+      "expectedRendered": "115",
+      "expectedTargetPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]",
+      "expectedTmRoute": "NoneNumericTableCell",
+      "headerContext": [
+        "員工人數",
+        "值"
+      ],
+      "locationType": "TableNumericCell",
+      "semanticType": "Quantity"
+    },
+    {
+      "calendar": "Unknown",
+      "caseId": "n03",
+      "eventId": "N03-CODE",
+      "expectedAction": "Unchanged",
+      "expectedCanonical": "0115",
+      "expectedRendered": "0115",
+      "expectedTargetPath": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[2]/w:p[1]",
+      "expectedTmRoute": "None",
+      "headerContext": [
+        "股票代碼",
+        "值"
+      ],
+      "locationType": "TableTextCell",
+      "semanticType": "Identifier"
+    },
+    {
+      "calendar": "Unknown",
+      "caseId": "n04",
+      "eventId": "N04-AMBIG",
+      "expectedAction": "Review",
+      "expectedCanonical": "115",
+      "expectedRendered": "115",
+      "expectedTargetPath": "/w:document/w:body/w:p[1]",
+      "expectedTmRoute": "None",
+      "headerContext": [],
+      "locationType": "Prose",
+      "semanticType": "Unknown"
+    },
+    {
+      "calendar": "Unknown",
+      "caseId": "n05",
+      "eventId": "N05-DUP",
+      "expectedAction": "Blocked",
+      "expectedCanonical": "130",
+      "expectedRendered": "130",
+      "expectedTargetPath": "",
+      "expectedTmRoute": "None",
+      "headerContext": [
+        "補充說明"
+      ],
+      "locationType": "Prose",
+      "semanticType": "Quantity"
+    },
+    {
+      "calendar": "Roc",
+      "caseId": "n06",
+      "eventId": "N06-YEAR",
+      "expectedAction": "Exact",
+      "expectedCanonical": "2026",
+      "expectedRendered": "2026",
+      "expectedTargetPath": "/w:document/w:body/w:p[1]",
+      "expectedTmRoute": "ApprovedFullParagraphOnly",
+      "headerContext": [],
+      "locationType": "Prose",
+      "semanticType": "Year"
+    },
+    {
+      "calendar": "Unknown",
+      "caseId": "n06",
+      "eventId": "N06-AMT",
+      "expectedAction": "Exact",
+      "expectedCanonical": "5600000000",
+      "expectedRendered": "NT$5.6 billion",
+      "expectedTargetPath": "/w:document/w:body/w:p[1]",
+      "expectedTmRoute": "ApprovedFullParagraphOnly",
+      "headerContext": [],
+      "locationType": "Prose",
+      "semanticType": "Amount"
+    },
+    {
+      "calendar": "Unknown",
+      "caseId": "n07",
+      "eventId": "N07-NET",
+      "expectedAction": "Exact",
+      "expectedCanonical": "13456",
+      "expectedRendered": "13,456",
+      "expectedTargetPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+      "expectedTmRoute": "NoneNumericTableCell",
+      "headerContext": [
+        "淨利",
+        "2026"
+      ],
+      "locationType": "TableNumericCell",
+      "semanticType": "Amount"
+    },
+    {
+      "calendar": "Unknown",
+      "caseId": "n08",
+      "eventId": "N08-2024",
+      "expectedAction": "Unchanged",
+      "expectedCanonical": "100",
+      "expectedRendered": "100",
+      "expectedTargetPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+      "expectedTmRoute": "NoneNumericTableCell",
+      "headerContext": [
+        "營業利益",
+        "2024"
+      ],
+      "locationType": "TableNumericCell",
+      "semanticType": "Amount"
+    },
+    {
+      "calendar": "Unknown",
+      "caseId": "n08",
+      "eventId": "N08-2025",
+      "expectedAction": "Unchanged",
+      "expectedCanonical": "110",
+      "expectedRendered": "110",
+      "expectedTargetPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]",
+      "expectedTmRoute": "NoneNumericTableCell",
+      "headerContext": [
+        "營業利益",
+        "2025"
+      ],
+      "locationType": "TableNumericCell",
+      "semanticType": "Amount"
+    },
+    {
+      "calendar": "Unknown",
+      "caseId": "n08",
+      "eventId": "N08-2026",
+      "expectedAction": "Exact",
+      "expectedCanonical": "135",
+      "expectedRendered": "135",
+      "expectedTargetPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[4]/w:p[1]",
+      "expectedTmRoute": "NoneNumericTableCell",
+      "headerContext": [
+        "營業利益",
+        "2026"
+      ],
+      "locationType": "TableNumericCell",
+      "semanticType": "Amount"
+    },
+    {
+      "calendar": "Unknown",
+      "caseId": "n09",
+      "eventId": "N09-PCT",
+      "expectedAction": "Exact",
+      "expectedCanonical": "13.0",
+      "expectedRendered": "13.0%",
+      "expectedTargetPath": "/w:document/w:body/w:p[1]",
+      "expectedTmRoute": "ApprovedFullParagraphOnly",
+      "headerContext": [],
+      "locationType": "Prose",
+      "semanticType": "Ratio"
+    },
+    {
+      "calendar": "Unknown",
+      "caseId": "n09",
+      "eventId": "N09-NEG",
+      "expectedAction": "Exact",
+      "expectedCanonical": "-1500000",
+      "expectedRendered": "(1,500)",
+      "expectedTargetPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+      "expectedTmRoute": "NoneNumericTableCell",
+      "headerContext": [
+        "營業損益",
+        "2026"
+      ],
+      "locationType": "TableNumericCell",
+      "semanticType": "Amount"
+    },
+    {
+      "calendar": "Unknown",
+      "caseId": "n09",
+      "eventId": "N09-THOU",
+      "expectedAction": "Exact",
+      "expectedCanonical": "56000000",
+      "expectedRendered": "56,000",
+      "expectedTargetPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]",
+      "expectedTmRoute": "NoneNumericTableCell",
+      "headerContext": [
+        "營業成本 (千元)",
+        "2026"
+      ],
+      "locationType": "TableNumericCell",
+      "semanticType": "Amount"
+    },
+    {
+      "calendar": "Roc",
+      "caseId": "n10",
+      "eventId": "N10-ROC-DATE",
+      "expectedAction": "Exact",
+      "expectedCanonical": "2026-03-15",
+      "expectedRendered": "2026-03-15",
+      "expectedTargetPath": "/w:document/w:body/w:p[1]",
+      "expectedTmRoute": "None",
+      "headerContext": [],
+      "locationType": "HeadingOrLabel",
+      "semanticType": "Date"
+    },
+    {
+      "calendar": "Unknown",
+      "caseId": "n10",
+      "eventId": "N10-AMBIG-DATE",
+      "expectedAction": "Review",
+      "expectedCanonical": "115.01.01",
+      "expectedRendered": "115.01.01",
+      "expectedTargetPath": "/w:document/w:body/w:p[2]",
+      "expectedTmRoute": "None",
+      "headerContext": [],
+      "locationType": "HeadingOrLabel",
+      "semanticType": "Date"
+    },
+    {
+      "calendar": "Gregorian",
+      "caseId": "n10",
+      "eventId": "N10-PERIOD",
+      "expectedAction": "Exact",
+      "expectedCanonical": "2025-2026",
+      "expectedRendered": "2025-2026",
+      "expectedTargetPath": "/w:document/w:body/w:p[3]",
+      "expectedTmRoute": "None",
+      "headerContext": [],
+      "locationType": "HeadingOrLabel",
+      "semanticType": "Period"
+    },
+    {
+      "calendar": "Unknown",
+      "caseId": "n11",
+      "eventId": "N11-ZERO",
+      "expectedAction": "Exact",
+      "expectedCanonical": "0",
+      "expectedRendered": "0",
+      "expectedTargetPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+      "expectedTmRoute": "NoneNumericTableCell",
+      "headerContext": [
+        "呆帳費用",
+        "2026"
+      ],
+      "locationType": "TableNumericCell",
+      "semanticType": "Quantity"
+    },
+    {
+      "calendar": "Unknown",
+      "caseId": "n11",
+      "eventId": "N11-BLANK",
+      "expectedAction": "Unchanged",
+      "expectedCanonical": "",
+      "expectedRendered": "",
+      "expectedTargetPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]",
+      "expectedTmRoute": "None",
+      "headerContext": [
+        "處分利益",
+        "2026"
+      ],
+      "locationType": "TableNumericCell",
+      "semanticType": "MissingValue"
+    },
+    {
+      "calendar": "Unknown",
+      "caseId": "n11",
+      "eventId": "N11-EMDASH",
+      "expectedAction": "Exact",
+      "expectedCanonical": "—",
+      "expectedRendered": "—",
+      "expectedTargetPath": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[2]/w:p[1]",
+      "expectedTmRoute": "None",
+      "headerContext": [
+        "外幣調整",
+        "2026"
+      ],
+      "locationType": "TableNumericCell",
+      "semanticType": "MissingValue"
+    },
+    {
+      "calendar": "Unknown",
+      "caseId": "n11",
+      "eventId": "N11-NA",
+      "expectedAction": "Exact",
+      "expectedCanonical": "N/A",
+      "expectedRendered": "N/A",
+      "expectedTargetPath": "/w:document/w:body/w:tbl[1]/w:tr[5]/w:tc[2]/w:p[1]",
+      "expectedTmRoute": "None",
+      "headerContext": [
+        "備註指標",
+        "2026"
+      ],
+      "locationType": "TableNumericCell",
+      "semanticType": "MissingValue"
+    },
+    {
+      "calendar": "Unknown",
+      "caseId": "n12",
+      "eventId": "N12-COL-MISMATCH",
+      "expectedAction": "Blocked",
+      "expectedCanonical": "750",
+      "expectedRendered": "750",
+      "expectedTargetPath": "",
+      "expectedTmRoute": "None",
+      "headerContext": [
+        "資本支出",
+        "2027"
+      ],
+      "locationType": "TableNumericCell",
+      "semanticType": "Amount"
+    }
+  ],
+  "policyId": "pol-n01-n12-v1"
+}

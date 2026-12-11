@@ -1,0 +1,67 @@
+﻿{
+  "bundleId": "5ee1f599-c858-4699-b242-8a469af794ef",
+  "projectId": "9252c878-eb3b-4d63-a33f-4c96ba19c66d",
+  "batchName": "T17-Delivery-p0-009",
+  "mode": "TrackRevisions",
+  "bundleDirectory": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\T-17\\sample-bundle",
+  "createdAtUtc": "2026-12-10T16:23:05.505867+00:00",
+  "createdBy": "DeltaCAT-Desktop",
+  "isDraftOnly": false,
+  "sourceDocxPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\p0-009\\old_en.docx",
+  "sourcePreSha256": "53a03080c14d022998bb89426b57793a0d04cfb1276cf662ccf59ea413cde236",
+  "sourcePostSha256": "53a03080c14d022998bb89426b57793a0d04cfb1276cf662ccf59ea413cde236",
+  "outputDocxPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\T-17\\sample-bundle\\output-delivery.docx",
+  "outputDocxSha256": "3820b25ded5fc4642a9392d441f5d75c135c65bb41cdf9a6acaec0b52ab32593",
+  "qaReportPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\T-17\\sample-bundle\\qa-report.json",
+  "changeReportJsonPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\T-17\\sample-bundle\\change-report.json",
+  "changeReportMarkdownPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\T-17\\sample-bundle\\change-report.md",
+  "pendingTermsCsvPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\T-17\\sample-bundle\\Pending-Terms.csv",
+  "manifestPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\T-17\\sample-bundle\\delivery-manifest.json",
+  "blockingOpenCount": 0,
+  "warningCount": 2,
+  "resolvedCount": 12,
+  "artifacts": [
+    {
+      "kind": "OutputDocx",
+      "relativePath": "output-delivery.docx",
+      "fullPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\T-17\\sample-bundle\\output-delivery.docx",
+      "sha256": "3820b25ded5fc4642a9392d441f5d75c135c65bb41cdf9a6acaec0b52ab32593",
+      "byteSize": 2668,
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    },
+    {
+      "kind": "ChangeReportJson",
+      "relativePath": "change-report.json",
+      "fullPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\T-17\\sample-bundle\\change-report.json",
+      "sha256": "3415280104215cab65cd998ae52c9374c38e66dfdf30c0c290b276dc1723f6e2",
+      "byteSize": 6920,
+      "contentType": "application/json"
+    },
+    {
+      "kind": "ChangeReportMarkdown",
+      "relativePath": "change-report.md",
+      "fullPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\T-17\\sample-bundle\\change-report.md",
+      "sha256": "3a98c58204a749402fa9e841cc763b9938586e1d991e3fb2cc6c88b0d0c2d61b",
+      "byteSize": 7066,
+      "contentType": "text/markdown"
+    },
+    {
+      "kind": "PendingTermsCsv",
+      "relativePath": "Pending-Terms.csv",
+      "fullPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\T-17\\sample-bundle\\Pending-Terms.csv",
+      "sha256": "119cb1612ff4a1d02e0d32834e85999aff94f08f8c2057637bbbcfedad6bcd28",
+      "byteSize": 525,
+      "contentType": "text/csv"
+    },
+    {
+      "kind": "QaReportJson",
+      "relativePath": "qa-report.json",
+      "fullPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\T-17\\sample-bundle\\qa-report.json",
+      "sha256": "0e3312b43747792e6f8729e73053cecce347ac99fdeb125f3be748e0ed94f2fc",
+      "byteSize": 13762,
+      "contentType": "application/json"
+    }
+  ],
+  "wordVerificationTrace": null,
+  "errors": []
+}

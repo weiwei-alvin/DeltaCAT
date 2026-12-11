@@ -1,0 +1,73 @@
+{
+  "batchInitialized": true,
+  "batchName": "2026-Annual-Report-S09-Valid",
+  "blockingBannerMessage": "",
+  "databasePath": "C:\\Users\\m8508\\AppData\\Local\\Temp\\deltacat_t11_ok_3bdd8063\\deltacat.db",
+  "excludeSections": "壹、致股東會報告書",
+  "hostEnvironmentSummary": "Offline Local-First • Windows 10.0.26300.0 • .NET 10.0.404 • Word 16.0.20625.20174",
+  "isBlocked": false,
+  "manifestPath": "C:\\Users\\m8508\\AppData\\Local\\Temp\\deltacat_t11_ok_3bdd8063\\manifest.json",
+  "outputMode": "TrackRevisions",
+  "overallStatus": "IMPORTED",
+  "roles": [
+    {
+      "byteSize": 1252,
+      "errorDetail": "",
+      "fileName": "old_zh.docx",
+      "hasBlockingRevisions": false,
+      "hasRevisions": false,
+      "isOptional": true,
+      "isPresent": true,
+      "revisionSummary": "Clean (0 revisions)",
+      "roleName": "old_zh",
+      "sha256": "a3cfbeae6a85e2237c3af15ebc127b56cb02bf3ffb7ed70ae7a062fe74b80c91",
+      "statusBadge": "Ready",
+      "unsupportedBoundaries": "None"
+    },
+    {
+      "byteSize": 1252,
+      "errorDetail": "",
+      "fileName": "new_zh.docx",
+      "hasBlockingRevisions": false,
+      "hasRevisions": false,
+      "isOptional": false,
+      "isPresent": true,
+      "revisionSummary": "Clean (0 revisions)",
+      "roleName": "new_zh",
+      "sha256": "e13fbbe81ebafc33a3818364446ff855b790bb1f2735ba3e88318c99c08a866d",
+      "statusBadge": "Ready",
+      "unsupportedBoundaries": "None"
+    },
+    {
+      "byteSize": 1226,
+      "errorDetail": "",
+      "fileName": "old_en.docx",
+      "hasBlockingRevisions": false,
+      "hasRevisions": false,
+      "isOptional": false,
+      "isPresent": true,
+      "revisionSummary": "Clean (0 revisions)",
+      "roleName": "old_en",
+      "sha256": "c8b218b94aeee80c9de9a2b9d3e4b259454aae2a8918dfdb52428357db9afe9e",
+      "statusBadge": "Ready",
+      "unsupportedBoundaries": "None"
+    },
+    {
+      "byteSize": 1352,
+      "errorDetail": "",
+      "fileName": "comparison-matching.docx",
+      "hasBlockingRevisions": false,
+      "hasRevisions": true,
+      "isOptional": false,
+      "isPresent": true,
+      "revisionSummary": "Tracked revisions present",
+      "roleName": "comparison",
+      "sha256": "23bb3e655b97671f4da87b2c0c2120ce9336a082ac6fdfe5fb0f740291ec8b54",
+      "statusBadge": "Ready",
+      "unsupportedBoundaries": "None"
+    }
+  ],
+  "warnings": [],
+  "workspacePath": "C:\\Users\\m8508\\AppData\\Local\\Temp\\deltacat_t11_ok_3bdd8063",
+  "yearMapping": "113=2024, 114=2025, 115=2026"
+}

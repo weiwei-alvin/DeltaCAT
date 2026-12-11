@@ -1,0 +1,16 @@
+{
+  "allPrePostHashesIdentical": true,
+  "fixtureDirectory": "tests/fixtures/synthetic/s08-align",
+  "postRunSha256": {
+    "comparison-contradictory.docx": "a1899d633ad9664470f9751afb06edde179897facc3b7ebdf2140bd1776be7d3",
+    "new_zh.docx": "260071e9301320a25908cf4f60851d280e6f3dadbf3e3da100e202658b6bcfb3",
+    "old_en.docx": "857cb7ae0a1c5cfbe1ffd0dd91882941d09749f4980d1dfae2e8e29cba6fbb89",
+    "old_zh.docx": "ba30c9514537a469c40430b97460c9e1ff6eee429b3a5dab049a0cfe2c237c56"
+  },
+  "preRunSha256": {
+    "comparison-contradictory.docx": "a1899d633ad9664470f9751afb06edde179897facc3b7ebdf2140bd1776be7d3",
+    "new_zh.docx": "260071e9301320a25908cf4f60851d280e6f3dadbf3e3da100e202658b6bcfb3",
+    "old_en.docx": "857cb7ae0a1c5cfbe1ffd0dd91882941d09749f4980d1dfae2e8e29cba6fbb89",
+    "old_zh.docx": "ba30c9514537a469c40430b97460c9e1ff6eee429b3a5dab049a0cfe2c237c56"
+  }
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "blockReasons": [
+      "NestedTableUnsupported"
+    ],
+    "errors": [
+      "Table '/w:document/w:body/w:tbl[2]' contains nested tables and is blocked."
+    ],
+    "exitCode": 3,
+    "scenario": "nested-table",
+    "status": "BLOCKED"
+  },
+  {
+    "blockReasons": [
+      "IrregularTableGrid"
+    ],
+    "errors": [
+      "Table '/w:document/w:body/w:tbl[3]' has irregular grid (Row 0 uses gridBefore=1/gridAfter=0.) and is blocked."
+    ],
+    "exitCode": 3,
+    "scenario": "irregular-grid",
+    "status": "BLOCKED"
+  },
+  {
+    "blockReasons": [
+      "TableStructureUpdateBlocked"
+    ],
+    "errors": [
+      "Table structural modification 'MergeCells' on '/w:document/w:body/w:tbl[1]' is blocked for manual review (AC07)."
+    ],
+    "exitCode": 3,
+    "scenario": "structure-edit",
+    "status": "BLOCKED"
+  }
+]

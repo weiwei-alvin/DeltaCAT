@@ -1,0 +1,103 @@
+{
+  "aiStatusBadge": "CONSENTED • SUGGESTION ONLY",
+  "canAiWriteDocuments": false,
+  "isAiConsented": true,
+  "terms": [
+    {
+      "candidateTranslations": [
+        "Operating Revenue"
+      ],
+      "evidenceLocation": "/w:document/w:body/w:p[5]",
+      "id": "10c97f03-e5e7-48fc-a967-34909eb2e822",
+      "isOfficialTranslation": false,
+      "notes": null,
+      "preferredTargetTerm": "Operating Revenue",
+      "projectId": "23726e0d-7ae5-4974-bee5-9fde7177e0de",
+      "provenance": "OldReport",
+      "referenceDate": null,
+      "referenceSource": null,
+      "referenceVersion": null,
+      "sourceContext": "2024 operating revenue was NT$5.0 billion.",
+      "sourceTerm": "營業收入",
+      "status": "ExistingConfirmed",
+      "updatedAtUtc": "2026-12-09T09:27:05.2596033+00:00"
+    },
+    {
+      "candidateTranslations": [
+        "Corporate Governance Evaluation",
+        "Corporate Governance Assessment"
+      ],
+      "evidenceLocation": "/w:document/w:body/w:p[12]",
+      "id": "976a76a5-e792-4718-8e84-723513e872a9",
+      "isOfficialTranslation": false,
+      "notes": null,
+      "preferredTargetTerm": "Corporate Governance Evaluation",
+      "projectId": "23726e0d-7ae5-4974-bee5-9fde7177e0de",
+      "provenance": "RegulatoryRef",
+      "referenceDate": "2025-12-01",
+      "referenceSource": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400022",
+      "referenceVersion": "2025-12-01 Amendment",
+      "sourceContext": "依金管會公司治理評鑑指標揭露治理成效。",
+      "sourceTerm": "公司治理評鑑",
+      "status": "ConflictNeedsTranslator",
+      "updatedAtUtc": "2026-12-09T09:27:05.2597703+00:00"
+    },
+    {
+      "candidateTranslations": [
+        "Sustainability Goals"
+      ],
+      "evidenceLocation": "/w:document/w:body/w:p[10]",
+      "id": "2e2ffaca-41d6-40ad-822f-90e96081d90b",
+      "isOfficialTranslation": false,
+      "notes": null,
+      "preferredTargetTerm": "Sustainability Goals",
+      "projectId": "23726e0d-7ae5-4974-bee5-9fde7177e0de",
+      "provenance": "ClientGlossary",
+      "referenceDate": null,
+      "referenceSource": null,
+      "referenceVersion": null,
+      "sourceContext": "永續發展目標整合為減碳與節水雙軌推動。",
+      "sourceTerm": "永續發展目標",
+      "status": "PendingReview",
+      "updatedAtUtc": "2026-12-09T09:27:05.2597716+00:00"
+    },
+    {
+      "candidateTranslations": [
+        "Supply Chain Resilience"
+      ],
+      "evidenceLocation": "/w:document/w:body/w:p[12]",
+      "id": "a7e0bf93-8bdc-4f17-b3ad-dd7ce91c5f6b",
+      "isOfficialTranslation": false,
+      "notes": null,
+      "preferredTargetTerm": "Supply Chain Resilience",
+      "projectId": "23726e0d-7ae5-4974-bee5-9fde7177e0de",
+      "provenance": "ClientGlossary",
+      "referenceDate": null,
+      "referenceSource": null,
+      "referenceVersion": null,
+      "sourceContext": "新增風險揭露段落：說明供應鏈韌性。",
+      "sourceTerm": "供應鏈韌性",
+      "status": "PendingReview",
+      "updatedAtUtc": "2026-12-09T09:27:05.259772+00:00"
+    },
+    {
+      "candidateTranslations": [
+        "=Adjusted EBITDA"
+      ],
+      "evidenceLocation": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[1]",
+      "id": "4db40381-61c9-4296-ac81-da1591534a05",
+      "isOfficialTranslation": false,
+      "notes": null,
+      "preferredTargetTerm": "=Adjusted EBITDA",
+      "projectId": "23726e0d-7ae5-4974-bee5-9fde7177e0de",
+      "provenance": "ClientGlossary",
+      "referenceDate": null,
+      "referenceSource": null,
+      "referenceVersion": null,
+      "sourceContext": "-Summary table formula neutralization verification",
+      "sourceTerm": "+調整後EBITDA",
+      "status": "PendingReview",
+      "updatedAtUtc": "2026-12-09T09:27:05.2597723+00:00"
+    }
+  ]
+}

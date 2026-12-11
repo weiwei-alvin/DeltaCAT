@@ -1,0 +1,13 @@
+{
+  "inputPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s04\\comparison-simple.docx",
+  "parts": [
+    {
+      "partUri": "/word/document.xml",
+      "uncompressedSha256": "585493000128ffb401516d87a12c760aae061a396b1d35654dfbae0c3589dc43",
+      "uncompressedSize": 1083
+    }
+  ],
+  "postSha256": "0c7935967dd3a3362b080675806edacf1e04c89a6aef3916262202d0133ede35",
+  "preSha256": "0c7935967dd3a3362b080675806edacf1e04c89a6aef3916262202d0133ede35",
+  "sha256Invariant": true
+}

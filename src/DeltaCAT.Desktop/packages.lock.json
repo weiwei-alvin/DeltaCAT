@@ -1,0 +1,83 @@
+{
+  "dependencies": {
+    "net10.0-windows7.0": {
+      "DocumentFormat.OpenXml": {
+        "contentHash": "zxdOf5VVCe/uNklbRhj8dVBzQGj3DoqkUuqOp9cAZVuN8mNYDjof1lvSQA2OQNr8Ptc9d7pbA7Azq/ReaI3FpA==",
+        "dependencies": {
+          "DocumentFormat.OpenXml.Framework": "3.5.1"
+        },
+        "resolved": "3.5.1",
+        "type": "Transitive"
+      },
+      "DocumentFormat.OpenXml.Framework": {
+        "contentHash": "U5txtc3ORno73xQx9Lf2gWzfaSZnZwKHfLkTAslhlew9lxe5XbUiCt0dY1fHeAf8yRqszUAe5i/+xLC9R/Xfsw==",
+        "resolved": "3.5.1",
+        "type": "Transitive"
+      },
+      "Microsoft.Data.Sqlite": {
+        "contentHash": "+OWpkErpuJ1TSZs65lh5AONpvCwUsugEc8UhNaLnoQD60jOLqqpP1CsnR8OheqxQzgwzaWEuMk+X3kq2FXliaQ==",
+        "dependencies": {
+          "Microsoft.Data.Sqlite.Core": "9.0.21",
+          "SQLitePCLRaw.bundle_e_sqlite3": "2.1.13",
+          "SQLitePCLRaw.core": "2.1.13"
+        },
+        "resolved": "9.0.21",
+        "type": "Transitive"
+      },
+      "Microsoft.Data.Sqlite.Core": {
+        "contentHash": "8gLGoX8uqtEdoULSRjk0Ws3EpWuxwTz5ru8ulabzpq0tq7KnNhp8rLqIdeAzERA6Js1PZVpk9rcaP4ZhLMbORA==",
+        "dependencies": {
+          "SQLitePCLRaw.core": "2.1.13"
+        },
+        "resolved": "9.0.21",
+        "type": "Transitive"
+      },
+      "SQLitePCLRaw.bundle_e_sqlite3": {
+        "contentHash": "NlDixlC7uHmo+ojXRgkNvN0tQtVGpLDZ3x2OpgNj+G07VHh5cXSszFDrAiC4BpUiPwkcaeuQkMV9WQ123xVtmQ==",
+        "dependencies": {
+          "SQLitePCLRaw.lib.e_sqlite3": "2.1.13",
+          "SQLitePCLRaw.provider.e_sqlite3": "2.1.13"
+        },
+        "resolved": "2.1.13",
+        "type": "Transitive"
+      },
+      "SQLitePCLRaw.core": {
+        "contentHash": "2joofoinuHBFs0nMX3nKuXgxpXryRkCOdM2Ua6HBqQLLy6IW+5f28ZI+HAvMyF8vG7XfNz/lwfBfE6V4juru8Q==",
+        "resolved": "2.1.13",
+        "type": "Transitive"
+      },
+      "SQLitePCLRaw.lib.e_sqlite3": {
+        "contentHash": "D2UAuiGxFYBqeRXjjjGgvJ5UQifzn6wefmSqeKU7XcNGKLbJRP6X7kcPZ6opOBJGdCIlgbSxTvDpBbLvsN594A==",
+        "resolved": "2.1.13",
+        "type": "Transitive"
+      },
+      "SQLitePCLRaw.provider.e_sqlite3": {
+        "contentHash": "ZU60dSqoSNRe49KcQDUmOVgdRtjITOssVXFtiISs+zJXDI4D2Sndwpn2NOtzDQNPu0ZAvpoLPQ+GLKv6iEZn8Q==",
+        "dependencies": {
+          "SQLitePCLRaw.core": "2.1.13"
+        },
+        "resolved": "2.1.13",
+        "type": "Transitive"
+      },
+      "deltacat.application": {
+        "dependencies": {
+          "DeltaCAT.Domain": "[1.0.0, )"
+        },
+        "type": "Project"
+      },
+      "deltacat.domain": {
+        "type": "Project"
+      },
+      "deltacat.infrastructure": {
+        "dependencies": {
+          "DeltaCAT.Application": "[1.0.0, )",
+          "DeltaCAT.Domain": "[1.0.0, )",
+          "DocumentFormat.OpenXml": "[3.5.1, )",
+          "Microsoft.Data.Sqlite": "[9.0.21, )"
+        },
+        "type": "Project"
+      }
+    }
+  },
+  "version": 1
+}

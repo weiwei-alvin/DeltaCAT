@@ -1,0 +1,1108 @@
+{
+  "duplicateAmbiguousBlockedN05": {
+    "blockReasons": [
+      "DuplicateNumericConflict"
+    ],
+    "caseId": "n05",
+    "decisions": [
+      {
+        "action": "Blocked",
+        "batchId": "0a514a0c-e537-4daf-9983-4f5be992606d",
+        "blockReason": "DuplicateNumericConflict",
+        "caseId": "n05",
+        "evidence": [
+          {
+            "detail": "Prose",
+            "source": "Location"
+          },
+          {
+            "detail": "Quantity (Calendar=Unknown)",
+            "source": "Semantic"
+          }
+        ],
+        "expectedHash": null,
+        "id": "46dbe1ea-f42d-42fe-8dd3-ca76bf62a7c7",
+        "policyVersion": "1.0.0",
+        "reason": "Repeated section heading or duplicate numeric paragraph blocks auto-patching.",
+        "rendered": "130",
+        "sourceOccurrenceId": "4d3dd8f8-2fd5-4e4a-acc3-278b27fc58ec",
+        "targetDraftText": null,
+        "targetLocator": null,
+        "targetOccurrenceId": null,
+        "tmRoute": "None",
+        "transformationFormula": null
+      },
+      {
+        "action": "Blocked",
+        "batchId": "0a514a0c-e537-4daf-9983-4f5be992606d",
+        "blockReason": "DuplicateNumericConflict",
+        "caseId": "n05",
+        "evidence": [
+          {
+            "detail": "Prose",
+            "source": "Location"
+          },
+          {
+            "detail": "Quantity (Calendar=Unknown)",
+            "source": "Semantic"
+          }
+        ],
+        "expectedHash": null,
+        "id": "297bbf2c-c255-450c-9d0f-b1d287b24075",
+        "policyVersion": "1.0.0",
+        "reason": "Repeated section heading or duplicate numeric paragraph blocks auto-patching.",
+        "rendered": "135",
+        "sourceOccurrenceId": "c4dce22a-f243-42a2-9d39-6ba2c525b05b",
+        "targetDraftText": null,
+        "targetLocator": null,
+        "targetOccurrenceId": null,
+        "tmRoute": "None",
+        "transformationFormula": null
+      }
+    ],
+    "policyVersion": "1.0.0",
+    "sourceOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:p[2]#f63f1913",
+        "blockText": "目標值：130",
+        "blockTextHash": "f63f1913ba46be0a9b373c308c0036cbfdc6e77f57c9adbc6bbc291a73cf2578",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "130",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": "補充說明",
+        "id": "4d3dd8f8-2fd5-4e4a-acc3-278b27fc58ec",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "130",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": 1,
+        "semanticType": "Quantity",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 7,
+            "rawFragment": "目標值：130",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[2]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[2]",
+        "tableId": null,
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:p[4]#fc0a0f5d",
+        "blockText": "目標值：135",
+        "blockTextHash": "fc0a0f5d3b9524dfe995bf0f6dc5162a642d4020b57ce427d4c5883815fa6170",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "135",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": "補充說明",
+        "id": "c4dce22a-f243-42a2-9d39-6ba2c525b05b",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "135",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": 1,
+        "semanticType": "Quantity",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 7,
+            "rawFragment": "目標值：135",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[4]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[4]",
+        "tableId": null,
+        "unit": null
+      }
+    ],
+    "succeeded": true,
+    "targetOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:p[2]#343f21fa",
+        "blockText": "Target: 120",
+        "blockTextHash": "343f21facd84fde40be5b5de77df519e8010d720149611b86dba82cc333f8c61",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "120",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": "Notes",
+        "id": "522d4fe8-c21f-4d8f-9919-61eca4c91ac0",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "120",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": 1,
+        "semanticType": "Quantity",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 11,
+            "rawFragment": "Target: 120",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[2]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[2]",
+        "tableId": null,
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:p[4]#343f21fa",
+        "blockText": "Target: 120",
+        "blockTextHash": "343f21facd84fde40be5b5de77df519e8010d720149611b86dba82cc333f8c61",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "120",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": "Notes",
+        "id": "2fd080ed-2a6b-4f83-bc3e-0e2321718397",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "120",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": 1,
+        "semanticType": "Quantity",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 11,
+            "rawFragment": "Target: 120",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[4]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[4]",
+        "tableId": null,
+        "unit": null
+      }
+    ],
+    "warnings": []
+  },
+  "incompleteQaMissingExpectedEvents": {
+    "exitCode": 3,
+    "qaReport": {
+      "blockedCount": 0,
+      "disposedEvents": 0,
+      "errors": [
+        "[N01-YEAR] Expected numeric event not found in case 'n01' (canonical='2026', rendered='2026', path='/w:document/w:body/w:p[1]').",
+        "[N02-REV] Case 'n02' missing from analysis results (missing expected numeric disposition).",
+        "[N02-HIST-2025] Case 'n02' missing from analysis results (missing expected numeric disposition).",
+        "[N03-YEAR] Case 'n03' missing from analysis results (missing expected numeric disposition).",
+        "[N03-EMP] Case 'n03' missing from analysis results (missing expected numeric disposition).",
+        "[N03-CODE] Case 'n03' missing from analysis results (missing expected numeric disposition).",
+        "[N04-AMBIG] Case 'n04' missing from analysis results (missing expected numeric disposition).",
+        "[N05-DUP] Case 'n05' missing from analysis results (missing expected numeric disposition).",
+        "[N06-YEAR] Case 'n06' missing from analysis results (missing expected numeric disposition).",
+        "[N06-AMT] Case 'n06' missing from analysis results (missing expected numeric disposition).",
+        "[N07-NET] Case 'n07' missing from analysis results (missing expected numeric disposition).",
+        "[N08-2024] Case 'n08' missing from analysis results (missing expected numeric disposition).",
+        "[N08-2025] Case 'n08' missing from analysis results (missing expected numeric disposition).",
+        "[N08-2026] Case 'n08' missing from analysis results (missing expected numeric disposition).",
+        "[N09-PCT] Case 'n09' missing from analysis results (missing expected numeric disposition).",
+        "[N09-NEG] Case 'n09' missing from analysis results (missing expected numeric disposition).",
+        "[N09-THOU] Case 'n09' missing from analysis results (missing expected numeric disposition).",
+        "[N10-ROC-DATE] Case 'n10' missing from analysis results (missing expected numeric disposition).",
+        "[N10-AMBIG-DATE] Case 'n10' missing from analysis results (missing expected numeric disposition).",
+        "[N10-PERIOD] Case 'n10' missing from analysis results (missing expected numeric disposition).",
+        "[N11-ZERO] Case 'n11' missing from analysis results (missing expected numeric disposition).",
+        "[N11-BLANK] Case 'n11' missing from analysis results (missing expected numeric disposition).",
+        "[N11-EMDASH] Case 'n11' missing from analysis results (missing expected numeric disposition).",
+        "[N11-NA] Case 'n11' missing from analysis results (missing expected numeric disposition).",
+        "[N12-COL-MISMATCH] Case 'n12' missing from analysis results (missing expected numeric disposition)."
+      ],
+      "failedCount": 25,
+      "items": [
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n01",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "2026",
+          "expectedRendered": "2026",
+          "id": "f1da2391-48a7-4688-8315-d3338ca4d9e0",
+          "reason": "Missing event 'N01-YEAR'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n02",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "56000000",
+          "expectedRendered": "56,000",
+          "id": "16219ce4-2869-4f05-915e-d89b7162995f",
+          "reason": "Missing case 'n02'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n02",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "50000000",
+          "expectedRendered": "50,000",
+          "id": "0a69f9cc-9d0c-453e-9b55-91b185bcf639",
+          "reason": "Missing case 'n02'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n03",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "2026",
+          "expectedRendered": "2026",
+          "id": "42d539ea-46c1-4af7-a6da-8ff26b652c2e",
+          "reason": "Missing case 'n03'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n03",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "115",
+          "expectedRendered": "115",
+          "id": "cdbfa97d-440a-4f2b-a164-ea9ff4265e6c",
+          "reason": "Missing case 'n03'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n03",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "0115",
+          "expectedRendered": "0115",
+          "id": "8e39dd57-6fdb-4d64-965e-5ee3e386c6ea",
+          "reason": "Missing case 'n03'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n04",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "115",
+          "expectedRendered": "115",
+          "id": "d4965dc7-0c45-4093-adc4-9b57020737ca",
+          "reason": "Missing case 'n04'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n05",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "130",
+          "expectedRendered": "130",
+          "id": "83895c6d-1373-40e7-97a8-a0d9557880b9",
+          "reason": "Missing case 'n05'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n06",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "2026",
+          "expectedRendered": "2026",
+          "id": "beaa7e38-77ce-472c-b4b2-7f24ed77dfbb",
+          "reason": "Missing case 'n06'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n06",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "5600000000",
+          "expectedRendered": "NT$5.6 billion",
+          "id": "e737e473-708b-44af-b246-5134ea6d7de2",
+          "reason": "Missing case 'n06'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n07",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "13456",
+          "expectedRendered": "13,456",
+          "id": "e89682ea-90a1-439b-a74b-ae4fa28cf3b4",
+          "reason": "Missing case 'n07'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n08",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "100",
+          "expectedRendered": "100",
+          "id": "e0996b68-b69f-41e3-948c-b136183d0191",
+          "reason": "Missing case 'n08'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n08",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "110",
+          "expectedRendered": "110",
+          "id": "d211ca2e-cd84-4d6e-a3eb-25e09f515724",
+          "reason": "Missing case 'n08'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n08",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "135",
+          "expectedRendered": "135",
+          "id": "b0aa5bb7-26d2-47f7-b487-aa58c3f94880",
+          "reason": "Missing case 'n08'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n09",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "13.0",
+          "expectedRendered": "13.0%",
+          "id": "229187bb-48cd-4a78-b0f6-8c49724502d1",
+          "reason": "Missing case 'n09'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n09",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "-1500000",
+          "expectedRendered": "(1,500)",
+          "id": "6dc1a9b4-ee79-448b-97e9-19e5770597fe",
+          "reason": "Missing case 'n09'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n09",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "56000000",
+          "expectedRendered": "56,000",
+          "id": "35f804fc-2944-4bae-8bb0-2f7c502ac6f3",
+          "reason": "Missing case 'n09'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n10",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "2026-03-15",
+          "expectedRendered": "2026-03-15",
+          "id": "6fabc167-89e5-4888-9e7d-0febffa08155",
+          "reason": "Missing case 'n10'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n10",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "115.01.01",
+          "expectedRendered": "115.01.01",
+          "id": "fddbc3c0-3578-4b5c-8c87-9bc424736b95",
+          "reason": "Missing case 'n10'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n10",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "2025-2026",
+          "expectedRendered": "2025-2026",
+          "id": "7b338c31-86bf-4dec-9532-95a1e6548d0e",
+          "reason": "Missing case 'n10'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n11",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "0",
+          "expectedRendered": "0",
+          "id": "e9e7e240-7b6a-446a-85ee-900ad5dac4d2",
+          "reason": "Missing case 'n11'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n11",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "",
+          "expectedRendered": "",
+          "id": "2c788bfe-c5c1-4e58-81fe-97c41f6a308d",
+          "reason": "Missing case 'n11'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n11",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "—",
+          "expectedRendered": "—",
+          "id": "72148c2a-913c-43ce-bef7-f7eac51685bb",
+          "reason": "Missing case 'n11'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n11",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "N/A",
+          "expectedRendered": "N/A",
+          "id": "b18c9fa6-80c5-4705-bd61-ef9d4057bd15",
+          "reason": "Missing case 'n11'.",
+          "status": "Fail"
+        },
+        {
+          "actualCanonical": null,
+          "actualOccurrenceId": null,
+          "actualRendered": null,
+          "caseId": "n12",
+          "decisionId": "00000000-0000-0000-0000-000000000000",
+          "expectedCanonical": "750",
+          "expectedRendered": "750",
+          "id": "deac3da2-f267-4c99-a1b5-987b9529cd06",
+          "reason": "Missing case 'n12'.",
+          "status": "Fail"
+        }
+      ],
+      "passedCount": 0,
+      "status": "FAIL",
+      "succeeded": false,
+      "totalExpectedEvents": 25
+    }
+  },
+  "misplacedColumnBlockedN12": {
+    "blockReasons": [
+      "ColumnMismatchBlocked"
+    ],
+    "caseId": "n12",
+    "decisions": [
+      {
+        "action": "Exact",
+        "batchId": "5c755b25-00cf-42f9-ada9-0e02b8720396",
+        "blockReason": "None",
+        "caseId": "n12",
+        "evidence": [
+          {
+            "detail": "Prose",
+            "source": "Location"
+          },
+          {
+            "detail": "Year (Calendar=Roc)",
+            "source": "Semantic"
+          }
+        ],
+        "expectedHash": "15e3639ff71eff75b8adbe37cd53e31f4cd0bbb51ffcb1323b7d7729542f4237",
+        "id": "3f999d6a-9d18-4c43-b52f-4d37fee52522",
+        "policyVersion": "1.0.0",
+        "reason": "Deterministic numeric conversion verified (115 + 1911 = 2026).",
+        "rendered": "2026",
+        "sourceOccurrenceId": "1f5c94d4-b385-4429-81db-46f1375d0222",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "ad6d51f814c366aabd24e8205c78b0ed9785951730c956cb002c122329b4acc0",
+          "expectedTextHash": "15e3639ff71eff75b8adbe37cd53e31f4cd0bbb51ffcb1323b7d7729542f4237",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:p[1]"
+        },
+        "targetOccurrenceId": "0fca6b88-103d-45f9-93df-c291f289da09",
+        "tmRoute": "ApprovedFullParagraphOnly",
+        "transformationFormula": "115 + 1911 = 2026"
+      },
+      {
+        "action": "Unchanged",
+        "batchId": "5c755b25-00cf-42f9-ada9-0e02b8720396",
+        "blockReason": "None",
+        "caseId": "n12",
+        "evidence": [
+          {
+            "detail": "TableNumericCell",
+            "source": "Location"
+          },
+          {
+            "detail": "Amount (Calendar=Unknown)",
+            "source": "Semantic"
+          },
+          {
+            "detail": "資本支出 > 2025",
+            "source": "TableHeaders"
+          }
+        ],
+        "expectedHash": "0604cd3138feed202ef293e062da2f4720f77a05d25ee036a7a01c9cfcdd1f0a",
+        "id": "d08b30b8-c486-4fa2-be7b-d4b2b16a04db",
+        "policyVersion": "1.0.0",
+        "reason": "Value unchanged between old_zh and new_zh; existing target value preserved.",
+        "rendered": "500",
+        "sourceOccurrenceId": "22ce1fd2-21f3-4f7b-992f-953ca49e6248",
+        "targetDraftText": null,
+        "targetLocator": {
+          "expectedContextHash": "d20443a1bbc579647b97bc8a358495800a09f2d5ae2d46efc7ebd39b043d6f0b",
+          "expectedTextHash": "0604cd3138feed202ef293e062da2f4720f77a05d25ee036a7a01c9cfcdd1f0a",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]"
+        },
+        "targetOccurrenceId": "eb6db8e0-938f-4405-8594-8534f5071458",
+        "tmRoute": "NoneNumericTableCell",
+        "transformationFormula": "exact(500) -> 500"
+      },
+      {
+        "action": "Blocked",
+        "batchId": "5c755b25-00cf-42f9-ada9-0e02b8720396",
+        "blockReason": "ColumnMismatchBlocked",
+        "caseId": "n12",
+        "evidence": [
+          {
+            "detail": "TableNumericCell",
+            "source": "Location"
+          },
+          {
+            "detail": "Amount (Calendar=Unknown)",
+            "source": "Semantic"
+          },
+          {
+            "detail": "資本支出 > 2027",
+            "source": "TableHeaders"
+          }
+        ],
+        "expectedHash": null,
+        "id": "3d42fb09-0266-49b7-a4b1-5df0f9606f96",
+        "policyVersion": "1.0.0",
+        "reason": "Target resolution blocked: ColumnMismatchBlocked.",
+        "rendered": "750",
+        "sourceOccurrenceId": "22b29bce-b16c-42b6-b9be-30b31e07ef97",
+        "targetDraftText": null,
+        "targetLocator": null,
+        "targetOccurrenceId": null,
+        "tmRoute": "None",
+        "transformationFormula": null
+      }
+    ],
+    "policyVersion": "1.0.0",
+    "sourceOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:p[1]#a1899876",
+        "blockText": "民國115年度概況",
+        "blockTextHash": "a189987635495b97a220b73850f372a78408dffb41036f4f77d10870411fe9a3",
+        "calendar": "Roc",
+        "canonicalDecimalString": "2026",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "1f5c94d4-b385-4429-81db-46f1375d0222",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "115",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": null,
+        "semanticType": "Year",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 9,
+            "rawFragment": "民國115年度概況",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[1]",
+        "tableId": null,
+        "unit": "年"
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]#0604cd31",
+        "blockText": "500",
+        "blockTextHash": "0604cd3138feed202ef293e062da2f4720f77a05d25ee036a7a01c9cfcdd1f0a",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "500",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "資本支出",
+          "2025"
+        ],
+        "headingPath": null,
+        "id": "22ce1fd2-21f3-4f7b-992f-953ca49e6248",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "500",
+        "rowIndex": 1,
+        "rowLabel": "資本支出",
+        "scale": 1,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "500",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]#64d095f2",
+        "blockText": "750",
+        "blockTextHash": "64d095f2fecfdeb907dae5403b10966c4ae755b7598aa078cb932e345bd0b5d0",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "750",
+        "colIndex": 2,
+        "currency": null,
+        "headerIds": [
+          "資本支出",
+          "2027"
+        ],
+        "headingPath": null,
+        "id": "22b29bce-b16c-42b6-b9be-30b31e07ef97",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "750",
+        "rowIndex": 1,
+        "rowLabel": "資本支出",
+        "scale": 1,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "750",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      }
+    ],
+    "succeeded": true,
+    "targetOccurrences": [
+      {
+        "blockId": "/w:document/w:body/w:p[1]#15e3639f",
+        "blockText": "2025 Overview",
+        "blockTextHash": "15e3639ff71eff75b8adbe37cd53e31f4cd0bbb51ffcb1323b7d7729542f4237",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "2025",
+        "colIndex": null,
+        "currency": null,
+        "headerIds": [],
+        "headingPath": null,
+        "id": "0fca6b88-103d-45f9-93df-c291f289da09",
+        "locationType": "Prose",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "2025",
+        "rowIndex": null,
+        "rowLabel": null,
+        "scale": 1,
+        "semanticType": "Unknown",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 13,
+            "rawFragment": "2025 Overview",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:p[1]",
+        "tableId": null,
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]#0604cd31",
+        "blockText": "500",
+        "blockTextHash": "0604cd3138feed202ef293e062da2f4720f77a05d25ee036a7a01c9cfcdd1f0a",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "500",
+        "colIndex": 1,
+        "currency": null,
+        "headerIds": [
+          "CapEx",
+          "2025"
+        ],
+        "headingPath": null,
+        "id": "eb6db8e0-938f-4405-8594-8534f5071458",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "500",
+        "rowIndex": 1,
+        "rowLabel": "CapEx",
+        "scale": 1,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "500",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      },
+      {
+        "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]#284b7e6d",
+        "blockText": "600",
+        "blockTextHash": "284b7e6d788f363f910f7beb1910473e23ce9d6c871f1ce0f31f22a982d48ad4",
+        "calendar": "Unknown",
+        "canonicalDecimalString": "600",
+        "colIndex": 2,
+        "currency": null,
+        "headerIds": [
+          "CapEx",
+          "2026"
+        ],
+        "headingPath": null,
+        "id": "f1f887a9-974e-42f3-b0fa-13d438ab5d6e",
+        "locationType": "TableNumericCell",
+        "partUri": "/word/document.xml",
+        "precision": 0,
+        "raw": "600",
+        "rowIndex": 1,
+        "rowLabel": "CapEx",
+        "scale": 1,
+        "semanticType": "Amount",
+        "sign": "Positive",
+        "spanList": [
+          {
+            "endUtf16": 3,
+            "rawFragment": "600",
+            "startUtf16": 0,
+            "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]/w:r[1]"
+          }
+        ],
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]",
+        "tableId": "/w:document/w:body/w:tbl[1]",
+        "unit": null
+      }
+    ],
+    "warnings": []
+  },
+  "tableNumericCellTmIsolationOnN07": {
+    "exitCode": 0,
+    "result": {
+      "blockReasons": [],
+      "caseId": "n07",
+      "decisions": [
+        {
+          "action": "Exact",
+          "batchId": "c3f031d6-2973-476f-ba8d-45c8fe1e892b",
+          "blockReason": "None",
+          "caseId": "n07",
+          "evidence": [
+            {
+              "detail": "TableNumericCell",
+              "source": "Location"
+            },
+            {
+              "detail": "Amount (Calendar=Unknown)",
+              "source": "Semantic"
+            },
+            {
+              "detail": "淨利 > 2026",
+              "source": "TableHeaders"
+            }
+          ],
+          "expectedHash": "716bfc75787fca1d58d1eaab414f739ce403e4f07591d00baf476f60bac06a27",
+          "id": "4456a179-7f6c-401f-8e06-0e1976ba6cce",
+          "policyVersion": "1.0.0",
+          "reason": "Deterministic numeric conversion verified (exact(13,456) -> 13456).",
+          "rendered": "13,456",
+          "sourceOccurrenceId": "d0294377-bf71-4704-a314-0fd58a9105f5",
+          "targetDraftText": null,
+          "targetLocator": {
+            "expectedContextHash": "c04fb49a29715f8169530d24fc1ebb0e76a7a2017837149839dc25d3d44c98f7",
+            "expectedTextHash": "716bfc75787fca1d58d1eaab414f739ce403e4f07591d00baf476f60bac06a27",
+            "partUri": "/word/document.xml",
+            "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]"
+          },
+          "targetOccurrenceId": "f0295195-135d-4fc6-9279-103e18e7e25c",
+          "tmRoute": "NoneNumericTableCell",
+          "transformationFormula": "exact(13,456) -> 13456"
+        }
+      ],
+      "policyVersion": "1.0.0",
+      "sourceOccurrences": [
+        {
+          "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]#d074671a",
+          "blockText": "13,456",
+          "blockTextHash": "d074671a9b8b01b7ba1409efdf058faa72dd7585cca1fbef4d52f75aad7c3354",
+          "calendar": "Unknown",
+          "canonicalDecimalString": "13456",
+          "colIndex": 1,
+          "currency": null,
+          "headerIds": [
+            "淨利",
+            "2026"
+          ],
+          "headingPath": null,
+          "id": "d0294377-bf71-4704-a314-0fd58a9105f5",
+          "locationType": "TableNumericCell",
+          "partUri": "/word/document.xml",
+          "precision": 0,
+          "raw": "13,456",
+          "rowIndex": 1,
+          "rowLabel": "淨利",
+          "scale": 1,
+          "semanticType": "Amount",
+          "sign": "Positive",
+          "spanList": [
+            {
+              "endUtf16": 6,
+              "rawFragment": "13,456",
+              "startUtf16": 0,
+              "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]/w:r[1]"
+            }
+          ],
+          "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+          "tableId": "/w:document/w:body/w:tbl[1]",
+          "unit": null
+        }
+      ],
+      "succeeded": true,
+      "targetOccurrences": [
+        {
+          "blockId": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]#716bfc75",
+          "blockText": "12,345",
+          "blockTextHash": "716bfc75787fca1d58d1eaab414f739ce403e4f07591d00baf476f60bac06a27",
+          "calendar": "Unknown",
+          "canonicalDecimalString": "12345",
+          "colIndex": 1,
+          "currency": null,
+          "headerIds": [
+            "Net Income",
+            "2026"
+          ],
+          "headingPath": null,
+          "id": "f0295195-135d-4fc6-9279-103e18e7e25c",
+          "locationType": "TableNumericCell",
+          "partUri": "/word/document.xml",
+          "precision": 0,
+          "raw": "12,345",
+          "rowIndex": 1,
+          "rowLabel": "Net Income",
+          "scale": 1,
+          "semanticType": "Amount",
+          "sign": "Positive",
+          "spanList": [
+            {
+              "endUtf16": 6,
+              "rawFragment": "12,345",
+              "startUtf16": 0,
+              "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]/w:r[1]"
+            }
+          ],
+          "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+          "tableId": "/w:document/w:body/w:tbl[1]",
+          "unit": null
+        }
+      ],
+      "warnings": []
+    },
+    "tmLog": "# Fake TM Sink Log (Entries=0)"
+  },
+  "unapprovedRocPolicyOnN01": {
+    "exitCode": 0,
+    "result": {
+      "blockReasons": [
+        "UnapprovedPolicyRule"
+      ],
+      "caseId": "n01",
+      "decisions": [
+        {
+          "action": "Blocked",
+          "batchId": "70e799af-1917-47c6-85eb-cf45a304216c",
+          "blockReason": "UnapprovedPolicyRule",
+          "caseId": "n01",
+          "evidence": [
+            {
+              "detail": "HeadingOrLabel",
+              "source": "Location"
+            },
+            {
+              "detail": "Year (Calendar=Roc)",
+              "source": "Semantic"
+            }
+          ],
+          "expectedHash": "1cb76f4a48c0981d16e53599a93e429e32de157d8b7a29d5ebda24a50b30d23e",
+          "id": "c4514a9b-11f9-4984-b7bf-1e30a9416083",
+          "policyVersion": "1.0.0",
+          "reason": "ROC-to-Gregorian conversion requires explicit approved numeric policy.",
+          "rendered": "115",
+          "sourceOccurrenceId": "1282e62c-64b6-4d34-be36-e27ad886e7ef",
+          "targetDraftText": null,
+          "targetLocator": {
+            "expectedContextHash": "20934ef6898a4887c2a4f43e1b234313d2ad5fefb3d1687027f822f25ea0d041",
+            "expectedTextHash": "1cb76f4a48c0981d16e53599a93e429e32de157d8b7a29d5ebda24a50b30d23e",
+            "partUri": "/word/document.xml",
+            "structuralPath": "/w:document/w:body/w:p[1]"
+          },
+          "targetOccurrenceId": "b879ea98-d1e4-4865-a3b2-59b0cb03a95a",
+          "tmRoute": "None",
+          "transformationFormula": null
+        }
+      ],
+      "policyVersion": "1.0.0",
+      "sourceOccurrences": [
+        {
+          "blockId": "/w:document/w:body/w:p[1]#1fdc74d4",
+          "blockText": "年份：115年",
+          "blockTextHash": "1fdc74d42c1f9d3cc353a7cf369a32320770e3098b9feacd7b2b815a63b309bd",
+          "calendar": "Roc",
+          "canonicalDecimalString": "115",
+          "colIndex": null,
+          "currency": null,
+          "headerIds": [],
+          "headingPath": null,
+          "id": "1282e62c-64b6-4d34-be36-e27ad886e7ef",
+          "locationType": "HeadingOrLabel",
+          "partUri": "/word/document.xml",
+          "precision": 0,
+          "raw": "115",
+          "rowIndex": null,
+          "rowLabel": null,
+          "scale": null,
+          "semanticType": "Year",
+          "sign": "Positive",
+          "spanList": [
+            {
+              "endUtf16": 3,
+              "rawFragment": "年份：",
+              "startUtf16": 0,
+              "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+            },
+            {
+              "endUtf16": 6,
+              "rawFragment": "115",
+              "startUtf16": 3,
+              "xmlPath": "/w:document/w:body/w:p[1]/w:r[2]"
+            },
+            {
+              "endUtf16": 7,
+              "rawFragment": "年",
+              "startUtf16": 6,
+              "xmlPath": "/w:document/w:body/w:p[1]/w:r[3]"
+            }
+          ],
+          "structuralPath": "/w:document/w:body/w:p[1]",
+          "tableId": null,
+          "unit": "年"
+        }
+      ],
+      "succeeded": true,
+      "targetOccurrences": [
+        {
+          "blockId": "/w:document/w:body/w:p[1]#1cb76f4a",
+          "blockText": "Year: 2025",
+          "blockTextHash": "1cb76f4a48c0981d16e53599a93e429e32de157d8b7a29d5ebda24a50b30d23e",
+          "calendar": "Unknown",
+          "canonicalDecimalString": "2025",
+          "colIndex": null,
+          "currency": null,
+          "headerIds": [],
+          "headingPath": null,
+          "id": "b879ea98-d1e4-4865-a3b2-59b0cb03a95a",
+          "locationType": "Prose",
+          "partUri": "/word/document.xml",
+          "precision": 0,
+          "raw": "2025",
+          "rowIndex": null,
+          "rowLabel": null,
+          "scale": 1,
+          "semanticType": "Quantity",
+          "sign": "Positive",
+          "spanList": [
+            {
+              "endUtf16": 10,
+              "rawFragment": "2025",
+              "startUtf16": 6,
+              "xmlPath": "/w:document/w:body/w:p[1]/w:r[2]"
+            }
+          ],
+          "structuralPath": "/w:document/w:body/w:p[1]",
+          "tableId": null,
+          "unit": null
+        }
+      ],
+      "warnings": []
+    },
+    "tmLog": "# Fake TM Sink Log (Entries=0)"
+  }
+}

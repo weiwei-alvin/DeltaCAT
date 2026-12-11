@@ -1,0 +1,169 @@
+{
+  "byteSize": 1463,
+  "filePath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s04\\comparison-simple.docx",
+  "fileSha256": "0c7935967dd3a3362b080675806edacf1e04c89a6aef3916262202d0133ede35",
+  "mainBodyBlocks": [
+    {
+      "contextHash": "866930eae3e671e1642fd3b1ddf73fe341309fc8984f03c2247c93c5547f3563",
+      "gridSpan": null,
+      "id": "/w:document/w:body/w:p[1]#17970841",
+      "kind": "Paragraph",
+      "ordinal": 1,
+      "partUri": "/word/document.xml",
+      "runSpans": [
+        {
+          "colorHex": null,
+          "endUtf16": 29,
+          "formatHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "isBold": false,
+          "isItalic": false,
+          "protectedBoundary": null,
+          "startUtf16": 0,
+          "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+        }
+      ],
+      "structuralPath": "/w:document/w:body/w:p[1]",
+      "styleId": "Normal",
+      "tableColumnIndex": null,
+      "tableRowIndex": null,
+      "text": "Baseline paragraph unchanged.",
+      "textHash": "179708419f4fde9047ebf16b5c24784cda8cf2fb29a05538f4149632313a1bc8",
+      "verticalMerge": null
+    },
+    {
+      "contextHash": "81d3b02819d6794d5b9b5d256c2d24c61fee20348c92f6583eaf8576757447dd",
+      "gridSpan": null,
+      "id": "/w:document/w:body/w:p[2]#f340677c",
+      "kind": "Paragraph",
+      "ordinal": 2,
+      "partUri": "/word/document.xml",
+      "runSpans": [
+        {
+          "colorHex": "0000FF",
+          "endUtf16": 8,
+          "formatHash": "adf21b20c6b51d042575e5ccd790ca932162275755002a64d3f96fb43c0f60fd",
+          "isBold": false,
+          "isItalic": false,
+          "protectedBoundary": null,
+          "startUtf16": 0,
+          "xmlPath": "/w:document/w:body/w:p[2]/w:r[1]"
+        },
+        {
+          "colorHex": null,
+          "endUtf16": 11,
+          "formatHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "isBold": false,
+          "isItalic": false,
+          "protectedBoundary": "del",
+          "startUtf16": 8,
+          "xmlPath": "/w:document/w:body/w:p[2]/w:del/w:r[2]"
+        },
+        {
+          "colorHex": "FF0000",
+          "endUtf16": 14,
+          "formatHash": "784fafdb7c5f27eeaf3af77a463f6a06561ee893c775cb33c6f16167affad9fa",
+          "isBold": true,
+          "isItalic": false,
+          "protectedBoundary": "ins",
+          "startUtf16": 11,
+          "xmlPath": "/w:document/w:body/w:p[2]/w:ins/w:r[3]"
+        },
+        {
+          "colorHex": null,
+          "endUtf16": 23,
+          "formatHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "isBold": false,
+          "isItalic": false,
+          "protectedBoundary": null,
+          "startUtf16": 14,
+          "xmlPath": "/w:document/w:body/w:p[2]/w:r[4]"
+        }
+      ],
+      "structuralPath": "/w:document/w:body/w:p[2]",
+      "styleId": null,
+      "tableColumnIndex": null,
+      "tableRowIndex": null,
+      "text": "Revenue 100120 million.",
+      "textHash": "f340677c6a6c203e8ef6ba6dcff95cb32a389187c6a37e2e11c46dbdcac6a5e4",
+      "verticalMerge": null
+    },
+    {
+      "contextHash": "4885895843933e87b1dc78d2d7209ff8c13219d58e2769cdff4db8f4dc2510d4",
+      "gridSpan": null,
+      "id": "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[1]/w:p[1]#2d275a74",
+      "kind": "TableCell",
+      "ordinal": 3,
+      "partUri": "/word/document.xml",
+      "runSpans": [
+        {
+          "colorHex": null,
+          "endUtf16": 6,
+          "formatHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "isBold": false,
+          "isItalic": false,
+          "protectedBoundary": null,
+          "startUtf16": 0,
+          "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[1]/w:p[1]/w:r[1]"
+        }
+      ],
+      "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[1]/w:p[1]",
+      "styleId": null,
+      "tableColumnIndex": 0,
+      "tableRowIndex": 0,
+      "text": "Metric",
+      "textHash": "2d275a74912cca2e02e6d41f9cae3a75ceef3ed0ef734eff3710e10eb7112228",
+      "verticalMerge": null
+    },
+    {
+      "contextHash": "084ee658abf47fe885a669e282aac7e605e8720f056270d6b6ff304e4ec77b4f",
+      "gridSpan": null,
+      "id": "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[2]/w:p[1]#4ea1188d",
+      "kind": "TableCell",
+      "ordinal": 4,
+      "partUri": "/word/document.xml",
+      "runSpans": [
+        {
+          "colorHex": null,
+          "endUtf16": 4,
+          "formatHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "isBold": false,
+          "isItalic": false,
+          "protectedBoundary": "del",
+          "startUtf16": 0,
+          "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[2]/w:p[1]/w:del/w:r[1]"
+        },
+        {
+          "colorHex": null,
+          "endUtf16": 8,
+          "formatHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "isBold": false,
+          "isItalic": false,
+          "protectedBoundary": "ins",
+          "startUtf16": 4,
+          "xmlPath": "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[2]/w:p[1]/w:ins/w:r[2]"
+        }
+      ],
+      "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[2]/w:p[1]",
+      "styleId": null,
+      "tableColumnIndex": 1,
+      "tableRowIndex": 0,
+      "text": "20242025",
+      "textHash": "4ea1188d665b503b1073ecdd32b5071968496fd5186c4b79f2876a2a81792d71",
+      "verticalMerge": null
+    }
+  ],
+  "parts": [
+    {
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml",
+      "isSupportedMainStory": true,
+      "partUri": "/word/document.xml",
+      "relationships": [],
+      "uncompressedSha256": "585493000128ffb401516d87a12c760aae061a396b1d35654dfbae0c3589dc43",
+      "uncompressedSize": 1083
+    }
+  ],
+  "sdkValidationErrors": [
+    "/w:document[1]/w:body[1]/w:tbl[1]: The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:tblGrid'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:bookmarkEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:bookmarkStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:commentRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:commentRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlDelRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlDelRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlInsRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlInsRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveFromRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveFromRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveToRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:customXmlMoveToRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveFromRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveFromRangeStart>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveToRangeEnd>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:moveToRangeStart>."
+  ],
+  "unsupportedBoundaries": []
+}

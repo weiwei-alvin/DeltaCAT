@@ -1,0 +1,43 @@
+﻿{
+    "openedWithoutRepair":  true,
+    "wordVersion":  "16.0",
+    "wordBuild":  "16.0.20625",
+    "trackedDocxPath":  "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\P0-004\\s04-tracked.docx",
+    "acceptedDocxPath":  "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\P0-004\\s04-accepted.docx",
+    "rejectedDocxPath":  "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\P0-004\\s04-rejected.docx",
+    "trackRevisionsEnabled":  true,
+    "revisionsCountBeforeAccept":  8,
+    "revisionsCountAfterAccept":  0,
+    "revisionsCountBeforeReject":  8,
+    "revisionsCountAfterReject":  0,
+    "acceptMatchesGolden":  true,
+    "rejectMatchesOld":  true,
+    "acceptedParagraphs":  [
+                               "Baseline blue notice revenue was NT$120 billion in 2025. See Note 1",
+                               "Alpha gamma delta.",
+                               "Prefix   new value   suffix",
+                               "Unchanged trailing paragraph."
+                           ],
+    "goldenParagraphs":  [
+                             "Baseline blue notice revenue was NT$120 billion in 2025. See Note 1",
+                             "Alpha gamma delta.",
+                             "Prefix   new value   suffix",
+                             "Unchanged trailing paragraph."
+                         ],
+    "rejectedParagraphs":  [
+                               "Baseline blue notice revenue was NT$100 billion in 2024. See Note 1",
+                               "Alpha beta gamma.",
+                               "Prefix   old value   suffix",
+                               "Unchanged trailing paragraph."
+                           ],
+    "oldParagraphs":  [
+                          "Baseline blue notice revenue was NT$100 billion in 2024. See Note 1",
+                          "Alpha beta gamma.",
+                          "Prefix   old value   suffix",
+                          "Unchanged trailing paragraph."
+                      ],
+    "preExistingWinwordPidCount":  2,
+    "newLingeringWinwordPids":  [
+
+                                ]
+}

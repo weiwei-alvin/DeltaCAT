@@ -1,0 +1,255 @@
+﻿{
+    "redlineMatchesGolden":  true,
+    "acceptMatchesGolden":  true,
+    "rejectMatchesOld":  true,
+    "oldParagraphs":  [
+                          {
+                              "index":  1,
+                              "listString":  "",
+                              "text":  "Section 1 Heading"
+                          },
+                          {
+                              "index":  2,
+                              "listString":  "1.",
+                              "text":  "First numbered item."
+                          },
+                          {
+                              "index":  3,
+                              "listString":  "2.",
+                              "text":  "Second numbered item to delete."
+                          },
+                          {
+                              "index":  4,
+                              "listString":  "3.",
+                              "text":  "Third numbered item preserved."
+                          },
+                          {
+                              "index":  5,
+                              "listString":  "",
+                              "text":  "Body paragraph with section break.\f"
+                          },
+                          {
+                              "index":  6,
+                              "listString":  "",
+                              "text":  "Duplicate paragraph."
+                          },
+                          {
+                              "index":  7,
+                              "listString":  "",
+                              "text":  "Duplicate paragraph."
+                          },
+                          {
+                              "index":  8,
+                              "listString":  "",
+                              "text":  "Protected bookmarked paragraph."
+                          },
+                          {
+                              "index":  9,
+                              "listString":  "",
+                              "text":  "Final preserved paragraph."
+                          }
+                      ],
+    "goldenParagraphs":  [
+                             {
+                                 "index":  1,
+                                 "listString":  "",
+                                 "text":  "Section 1 Heading"
+                             },
+                             {
+                                 "index":  2,
+                                 "listString":  "1.",
+                                 "text":  "First numbered item."
+                             },
+                             {
+                                 "index":  3,
+                                 "listString":  "2.",
+                                 "text":  "Inserted numbered item."
+                             },
+                             {
+                                 "index":  4,
+                                 "listString":  "3.",
+                                 "text":  "Third numbered item preserved."
+                             },
+                             {
+                                 "index":  5,
+                                 "listString":  "",
+                                 "text":  "Body paragraph with section break.\f"
+                             },
+                             {
+                                 "index":  6,
+                                 "listString":  "",
+                                 "text":  "Duplicate paragraph."
+                             },
+                             {
+                                 "index":  7,
+                                 "listString":  "",
+                                 "text":  "Duplicate paragraph."
+                             },
+                             {
+                                 "index":  8,
+                                 "listString":  "",
+                                 "text":  "Protected bookmarked paragraph."
+                             },
+                             {
+                                 "index":  9,
+                                 "listString":  "",
+                                 "text":  "Final preserved paragraph."
+                             },
+                             {
+                                 "index":  10,
+                                 "listString":  "",
+                                 "text":  "Inserted trailing note."
+                             }
+                         ],
+    "redlineParagraphs":  [
+                              {
+                                  "index":  1,
+                                  "listString":  "",
+                                  "text":  "Section 1 Heading"
+                              },
+                              {
+                                  "index":  2,
+                                  "listString":  "1.",
+                                  "text":  "First numbered item."
+                              },
+                              {
+                                  "index":  3,
+                                  "listString":  "2.",
+                                  "text":  "Inserted numbered item."
+                              },
+                              {
+                                  "index":  4,
+                                  "listString":  "3.",
+                                  "text":  "Third numbered item preserved."
+                              },
+                              {
+                                  "index":  5,
+                                  "listString":  "",
+                                  "text":  "Body paragraph with section break.\f"
+                              },
+                              {
+                                  "index":  6,
+                                  "listString":  "",
+                                  "text":  "Duplicate paragraph."
+                              },
+                              {
+                                  "index":  7,
+                                  "listString":  "",
+                                  "text":  "Duplicate paragraph."
+                              },
+                              {
+                                  "index":  8,
+                                  "listString":  "",
+                                  "text":  "Protected bookmarked paragraph."
+                              },
+                              {
+                                  "index":  9,
+                                  "listString":  "",
+                                  "text":  "Final preserved paragraph."
+                              },
+                              {
+                                  "index":  10,
+                                  "listString":  "",
+                                  "text":  "Inserted trailing note."
+                              }
+                          ],
+    "acceptedParagraphs":  [
+                               {
+                                   "index":  1,
+                                   "listString":  "",
+                                   "text":  "Section 1 Heading"
+                               },
+                               {
+                                   "index":  2,
+                                   "listString":  "1.",
+                                   "text":  "First numbered item."
+                               },
+                               {
+                                   "index":  3,
+                                   "listString":  "2.",
+                                   "text":  "Inserted numbered item."
+                               },
+                               {
+                                   "index":  4,
+                                   "listString":  "3.",
+                                   "text":  "Third numbered item preserved."
+                               },
+                               {
+                                   "index":  5,
+                                   "listString":  "",
+                                   "text":  "Body paragraph with section break.\f"
+                               },
+                               {
+                                   "index":  6,
+                                   "listString":  "",
+                                   "text":  "Duplicate paragraph."
+                               },
+                               {
+                                   "index":  7,
+                                   "listString":  "",
+                                   "text":  "Duplicate paragraph."
+                               },
+                               {
+                                   "index":  8,
+                                   "listString":  "",
+                                   "text":  "Protected bookmarked paragraph."
+                               },
+                               {
+                                   "index":  9,
+                                   "listString":  "",
+                                   "text":  "Final preserved paragraph."
+                               },
+                               {
+                                   "index":  10,
+                                   "listString":  "",
+                                   "text":  "Inserted trailing note."
+                               }
+                           ],
+    "rejectedParagraphs":  [
+                               {
+                                   "index":  1,
+                                   "listString":  "",
+                                   "text":  "Section 1 Heading"
+                               },
+                               {
+                                   "index":  2,
+                                   "listString":  "1.",
+                                   "text":  "First numbered item."
+                               },
+                               {
+                                   "index":  3,
+                                   "listString":  "2.",
+                                   "text":  "Second numbered item to delete."
+                               },
+                               {
+                                   "index":  4,
+                                   "listString":  "3.",
+                                   "text":  "Third numbered item preserved."
+                               },
+                               {
+                                   "index":  5,
+                                   "listString":  "",
+                                   "text":  "Body paragraph with section break.\f"
+                               },
+                               {
+                                   "index":  6,
+                                   "listString":  "",
+                                   "text":  "Duplicate paragraph."
+                               },
+                               {
+                                   "index":  7,
+                                   "listString":  "",
+                                   "text":  "Duplicate paragraph."
+                               },
+                               {
+                                   "index":  8,
+                                   "listString":  "",
+                                   "text":  "Protected bookmarked paragraph."
+                               },
+                               {
+                                   "index":  9,
+                                   "listString":  "",
+                                   "text":  "Final preserved paragraph."
+                               }
+                           ]
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "blockReasons": [
+      "SectionBreakProtected"
+    ],
+    "errors": [
+      "Cannot delete paragraph containing section break (w:sectPr) at '/w:document/w:body/w:p[5]'."
+    ],
+    "exitCode": 3,
+    "scenario": "section-break-delete",
+    "status": "BLOCKED"
+  },
+  {
+    "blockReasons": [
+      "AmbiguousLocator"
+    ],
+    "errors": [
+      "Ambiguous/duplicate paragraph at '/w:document/w:body/w:p[6]' without disambiguating context hash."
+    ],
+    "exitCode": 3,
+    "scenario": "duplicate-ambiguous",
+    "status": "BLOCKED"
+  },
+  {
+    "blockReasons": [
+      "ProtectedBoundaryCrossed"
+    ],
+    "errors": [
+      "Cannot delete paragraph containing protected elements at '/w:document/w:body/w:p[8]'."
+    ],
+    "exitCode": 3,
+    "scenario": "protected-bookmark-delete",
+    "status": "BLOCKED"
+  }
+]

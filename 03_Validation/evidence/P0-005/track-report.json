@@ -1,0 +1,93 @@
+{
+  "anyTargetXmlModified": true,
+  "baselineSdkErrors": [],
+  "blockReasons": [],
+  "deletedBlockCount": 1,
+  "deletedParagraphTexts": [
+    "Second numbered item to delete."
+  ],
+  "emittedDeletionCount": 1,
+  "emittedInsertionCount": 2,
+  "errors": [],
+  "insertedBlockCount": 2,
+  "itemOutcomes": [
+    {
+      "blockReason": "None",
+      "message": "Inserted tracked paragraph (After).",
+      "patchId": "1a86a8fe-b086-4249-a628-132d67543a54",
+      "status": "Applied",
+      "structuralPath": "/w:document/w:body/w:p[2]",
+      "targetXmlModified": true
+    },
+    {
+      "blockReason": "None",
+      "message": "Inserted tracked paragraph (After).",
+      "patchId": "51149e6c-50c8-44b6-9e57-158efae9cd64",
+      "status": "Applied",
+      "structuralPath": "/w:document/w:body/w:p[9]",
+      "targetXmlModified": true
+    },
+    {
+      "blockReason": "None",
+      "message": "Marked paragraph deleted with w:pPr/w:rPr/w:del and w:del/w:r/w:delText.",
+      "patchId": "1316b087-d398-4e78-addb-403cf96522cd",
+      "status": "Applied",
+      "structuralPath": "/w:document/w:body/w:p[3]",
+      "targetXmlModified": true
+    }
+  ],
+  "newSdkErrors": [],
+  "outputDocxPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\P0-005\\s05-tracked.docx",
+  "outputSha256": "b348cf04e717e13870be06e248bc80561c7fd0feefa8d7d16f87e6945d7e110a",
+  "partHashes": [
+    {
+      "changed": true,
+      "outputSha256": "4462bb171bd251507c956a3fa36cb2bb6e5d4d5eb5ac266b1fa624fb34a36ff4",
+      "partUri": "/word/document.xml",
+      "sourceSha256": "21cb7e35ee610aef396664924330f86cd8dd9239faa917d8bc9c99c8be26b46e"
+    },
+    {
+      "changed": false,
+      "outputSha256": "b4c8bf935d25ea95ea66e18da3d9fc5f6a460c52f562cdce676833c71985cf24",
+      "partUri": "/word/numbering.xml",
+      "sourceSha256": "b4c8bf935d25ea95ea66e18da3d9fc5f6a460c52f562cdce676833c71985cf24"
+    },
+    {
+      "changed": true,
+      "outputSha256": "ab67dfe55e82c1e0da0b7d3677fcd14308c795622a7bc6e234afb7d3b105f3c9",
+      "partUri": "/word/settings.xml",
+      "sourceSha256": ""
+    },
+    {
+      "changed": false,
+      "outputSha256": "d057b3aaa2860498471914872aa3fe5c553c2acde3f058869a17fe78880a27bc",
+      "partUri": "/word/styles.xml",
+      "sourceSha256": "d057b3aaa2860498471914872aa3fe5c553c2acde3f058869a17fe78880a27bc"
+    },
+    {
+      "changed": true,
+      "outputSha256": "00f52f7370951d87d37b34efdcf8e97134786bf09c35085408e9f8fd3bc10ba6",
+      "partUri": "/word/_rels/document.xml.rels",
+      "sourceSha256": "a371fe9bad00dffc5a3c6d697739e6b282e04735a752592190cdd3bcbcf0156b"
+    },
+    {
+      "changed": true,
+      "outputSha256": "518c81e0f207c8274f326457055ce3154f057bd32e8b6ddd28d7a19aa343adfa",
+      "partUri": "/[Content_Types].xml",
+      "sourceSha256": "5c9412b4ce6e91ffbecd5aa650989f8d363e22e0506a63a79112f84325aa5271"
+    },
+    {
+      "changed": false,
+      "outputSha256": "dfe8ca92b00d3513ff30194bc94c45c589f059886a3fb8055a6c069d39abd478",
+      "partUri": "/_rels/.rels",
+      "sourceSha256": "dfe8ca92b00d3513ff30194bc94c45c589f059886a3fb8055a6c069d39abd478"
+    }
+  ],
+  "postPatchSdkErrors": [],
+  "sourceDocxPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s05\\old_en.docx",
+  "sourcePostSha256": "8edbaed09e31bc981c7a8ebe49edd80e29c97af8ccd73d61ba352286ccf7a426",
+  "sourcePreSha256": "8edbaed09e31bc981c7a8ebe49edd80e29c97af8ccd73d61ba352286ccf7a426",
+  "status": "PASS",
+  "succeeded": true,
+  "trackRevisionsSettingEnabled": true
+}

@@ -1,0 +1,198 @@
+{
+  "auditEvents": [
+    {
+      "action": "NUMERIC_TABLE_APPROVED",
+      "actor": "desktop-translator",
+      "afterHash": "a200c8307cc666ac948ed4b5bf347fa8884a88868345ec181731ef6ffc35de01",
+      "beforeHash": "374c2e9f527ec3577ca0c15cf00245a2e84778a73170a8a1880c90220325ab08",
+      "entityId": "21da8719-2b5a-4acc-af6f-776588d04cc5",
+      "id": "e358566f-28ef-4a20-b0c5-63f3f8175e77",
+      "projectId": "0aa7d0cf-0e1e-4c8f-806f-85213c26f60b",
+      "timeUtc": "2026-12-10T12:59:38.4572506+00:00"
+    },
+    {
+      "action": "NUMERIC_TABLE_APPLIED_REDLINE",
+      "actor": "DeltaCAT-Desktop",
+      "afterHash": "04a74603a641e81d5034e9425e4ad8ee45a9c555b65f163e53191faa39aee655",
+      "beforeHash": "04cd1974a8f954c6d8b069eaefa79a07d97650d8014aa540ff6a4123d2ab95f8",
+      "entityId": "21da8719-2b5a-4acc-af6f-776588d04cc5",
+      "id": "2f0d1b4b-d6bb-41e9-9ce2-160b5d50d328",
+      "projectId": "0aa7d0cf-0e1e-4c8f-806f-85213c26f60b",
+      "timeUtc": "2026-12-10T12:59:38.558779+00:00"
+    }
+  ],
+  "caseId": "n02",
+  "items": [
+    {
+      "approvedTargetText": "50,000",
+      "blockReason": "None",
+      "calendar": "Unknown",
+      "disposition": "Unchanged",
+      "evidence": [
+        {
+          "detail": "TableNumericCell",
+          "source": "Location"
+        },
+        {
+          "detail": "Amount (Calendar=Unknown)",
+          "source": "Semantic"
+        },
+        {
+          "detail": "營業收入 (NT$ 千元) > 財務年度 > 2025",
+          "source": "TableHeaders"
+        },
+        {
+          "detail": "Operating Revenue (NT$ Thousands)",
+          "source": "RowLabel"
+        },
+        {
+          "detail": "cell(gridSpan=1, vMerge=none); header(Fiscal Year:gridSpan=2)",
+          "source": "MergeSpan"
+        },
+        {
+          "detail": "1000 (NT$)",
+          "source": "TableScale"
+        }
+      ],
+      "id": "ecc2ff11-3f6b-4183-ab8e-709d9316ce75",
+      "kind": "TablePureNumeric",
+      "precision": 0,
+      "scale": 1000,
+      "semanticType": "Amount",
+      "tableStructure": {
+        "cellHash": "8b903801c302a30b71d289cbc31c5a3b9995e04705f75177db19f990d2c5a2ea",
+        "cellStructuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]",
+        "columnHeaders": [
+          "Fiscal Year",
+          "2025"
+        ],
+        "gridSpan": 1,
+        "hasIrregularGrid": false,
+        "hasNestedTables": false,
+        "isMergedContinuation": false,
+        "logicalColumnIndex": 1,
+        "logicalRowIndex": 2,
+        "mergeSpanSummary": "cell(gridSpan=1, vMerge=none); header(Fiscal Year:gridSpan=2)",
+        "rowLabel": "Operating Revenue (NT$ Thousands)",
+        "tableCurrency": "NT$",
+        "tableIndex": 0,
+        "tableScale": 1000,
+        "tableStructuralPath": "/w:document/w:body/w:tbl[1]",
+        "verticalMerge": null
+      },
+      "tmRoute": "NoneNumericTableCell"
+    },
+    {
+      "approvedTargetText": "56,000",
+      "blockReason": "None",
+      "calendar": "Unknown",
+      "disposition": "Applied",
+      "evidence": [
+        {
+          "detail": "TableNumericCell",
+          "source": "Location"
+        },
+        {
+          "detail": "Amount (Calendar=Unknown)",
+          "source": "Semantic"
+        },
+        {
+          "detail": "營業收入 (NT$ 千元) > 財務年度 > 2026",
+          "source": "TableHeaders"
+        },
+        {
+          "detail": "Operating Revenue (NT$ Thousands)",
+          "source": "RowLabel"
+        },
+        {
+          "detail": "cell(gridSpan=1, vMerge=none); header(Fiscal Year:gridSpan=2)",
+          "source": "MergeSpan"
+        },
+        {
+          "detail": "1000 (NT$)",
+          "source": "TableScale"
+        }
+      ],
+      "id": "0de9b36f-2f89-4dd4-82ea-54543bdbc54e",
+      "kind": "TablePureNumeric",
+      "precision": 0,
+      "scale": 1000,
+      "semanticType": "Amount",
+      "tableStructure": {
+        "cellHash": "11136a0f558d25c28e7350da43f1f8b146a8c062508a0f40bceff4d48ee87f4b",
+        "cellStructuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[3]",
+        "columnHeaders": [
+          "Fiscal Year",
+          "2026"
+        ],
+        "gridSpan": 1,
+        "hasIrregularGrid": false,
+        "hasNestedTables": false,
+        "isMergedContinuation": false,
+        "logicalColumnIndex": 2,
+        "logicalRowIndex": 2,
+        "mergeSpanSummary": "cell(gridSpan=1, vMerge=none); header(Fiscal Year:gridSpan=2)",
+        "rowLabel": "Operating Revenue (NT$ Thousands)",
+        "tableCurrency": "NT$",
+        "tableIndex": 0,
+        "tableScale": 1000,
+        "tableStructuralPath": "/w:document/w:body/w:tbl[1]",
+        "verticalMerge": null
+      },
+      "tmRoute": "NoneNumericTableCell"
+    }
+  ],
+  "newZhPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\n01-n12\\n02\\new_zh.docx",
+  "oldEnPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\n01-n12\\n02\\old_en.docx",
+  "projectId": "0aa7d0cf-0e1e-4c8f-806f-85213c26f60b",
+  "qaReport": {
+    "blockedCount": 0,
+    "errors": [],
+    "failedCount": 0,
+    "items": [
+      {
+        "actualAcceptedValue": "50,000",
+        "actualRejectedValue": null,
+        "calendarPassed": true,
+        "columnSemanticsPassed": true,
+        "detail": "Verified value, unit, calendar, precision, column semantics, and merge preservation.",
+        "expectedValue": "50,000",
+        "kind": "TablePureNumeric",
+        "mergeAndStructurePreserved": true,
+        "precisionPassed": true,
+        "reviewItemId": "ecc2ff11-3f6b-4183-ab8e-709d9316ce75",
+        "status": "Pass",
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]",
+        "unitPassed": true,
+        "valuePassed": true
+      },
+      {
+        "actualAcceptedValue": "56,000",
+        "actualRejectedValue": null,
+        "calendarPassed": true,
+        "columnSemanticsPassed": true,
+        "detail": "Verified value, unit, calendar, precision, column semantics, and merge preservation.",
+        "expectedValue": "56,000",
+        "kind": "TablePureNumeric",
+        "mergeAndStructurePreserved": true,
+        "precisionPassed": true,
+        "reviewItemId": "0de9b36f-2f89-4dd4-82ea-54543bdbc54e",
+        "status": "Pass",
+        "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[3]/w:p[1]",
+        "unitPassed": true,
+        "valuePassed": true
+      }
+    ],
+    "mode": "Redline",
+    "outputDocxPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\T-15\\n02-desktop-redline.docx",
+    "passedCount": 2,
+    "status": "PASS",
+    "succeeded": true,
+    "tableNumericTmEntryCount": 0,
+    "tmEntryCount": 0,
+    "totalItems": 2,
+    "zeroTableNumericTmPollutionVerified": true
+  },
+  "tableNumericTmEntryCount": 0,
+  "tmEntryCount": 0
+}

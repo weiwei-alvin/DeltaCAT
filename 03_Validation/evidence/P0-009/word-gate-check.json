@@ -1,0 +1,141 @@
+﻿{
+    "wordVersion":  "16.0",
+    "checkedAtUtc":  "2026-12-09T09:05:09.3031764+00:00",
+    "beforeWinwordPids":  [
+                              37452
+                          ],
+    "afterWinwordPids":  [
+                             37452
+                         ],
+    "newLingeringWinwordPids":  [
+
+                                ],
+    "documentCount":  9,
+    "allOpenedWithoutRepair":  true,
+    "documents":  [
+                      {
+                          "id":  "P0-003-s03-redline",
+                          "path":  "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\P0-003\\s03-redline.docx",
+                          "openedWithoutRepair":  true,
+                          "pageCount":  1,
+                          "paragraphCount":  6,
+                          "tableCount":  0,
+                          "shapeCount":  0,
+                          "trackRevisionsEnabled":  false,
+                          "revisionCount":  1,
+                          "contentPreview":  "Baseline blue notice revenue was NT$120 billion in 2024. See Note 1\nPrefix   updated phrase    suffix\nPage 1 end\nBefore inside after\nSurrogate test: 😀 end\nFixed inserted"
+                      },
+                      {
+                          "id":  "P0-004-s04-tracked",
+                          "path":  "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\P0-004\\s04-tracked.docx",
+                          "openedWithoutRepair":  true,
+                          "pageCount":  1,
+                          "paragraphCount":  4,
+                          "tableCount":  0,
+                          "shapeCount":  0,
+                          "trackRevisionsEnabled":  true,
+                          "revisionCount":  8,
+                          "contentPreview":  "Baseline blue notice revenue was NT$100 billionNT$120 billion in 20242025. See Note 1\nAlpha beta gamma delta.\nPrefix   old valuenew value   suffix\nUnchanged trailing paragraph."
+                      },
+                      {
+                          "id":  "P0-005-s05-redline",
+                          "path":  "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\P0-005\\s05-redline.docx",
+                          "openedWithoutRepair":  true,
+                          "pageCount":  2,
+                          "paragraphCount":  10,
+                          "tableCount":  0,
+                          "shapeCount":  0,
+                          "trackRevisionsEnabled":  false,
+                          "revisionCount":  0,
+                          "contentPreview":  "Section 1 Heading\nFirst numbered item.\nInserted numbered item.\nThird numbered item preserved.\nBody paragraph with section break.\fDuplicate paragraph.\nDuplicate paragraph.\nProtected bookmarked paragraph.\nFinal preserved paragraph.\nInserted t..."
+                      },
+                      {
+                          "id":  "P0-005-s05-tracked",
+                          "path":  "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\P0-005\\s05-tracked.docx",
+                          "openedWithoutRepair":  true,
+                          "pageCount":  2,
+                          "paragraphCount":  11,
+                          "tableCount":  0,
+                          "shapeCount":  0,
+                          "trackRevisionsEnabled":  true,
+                          "revisionCount":  3,
+                          "contentPreview":  "Section 1 Heading\nFirst numbered item.\nInserted numbered item.\nSecond numbered item to delete.\nThird numbered item preserved.\nBody paragraph with section break.\fDuplicate paragraph.\nDuplicate paragraph.\nProtected bookmarked paragraph.\nFinal..."
+                      },
+                      {
+                          "id":  "P0-006-s06-redline",
+                          "path":  "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\P0-006\\s06-redline.docx",
+                          "openedWithoutRepair":  true,
+                          "pageCount":  1,
+                          "paragraphCount":  26,
+                          "tableCount":  3,
+                          "shapeCount":  0,
+                          "trackRevisionsEnabled":  false,
+                          "revisionCount":  0,
+                          "contentPreview":  "S06 Table Fixture\nMetric\nUpdated Period\n\nTotal Revenue\n2024: 100\n2025: 120\n\n\nQ1: 25\nQ1: 30\n\nNotes\nUpdated merged cell text\n\nNested Table Section\nOuter cell\nInner nested cell\n\n\nOuter right\n\nIrregular Grid Section\nShifted cell"
+                      },
+                      {
+                          "id":  "P0-006-s06-tracked",
+                          "path":  "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\P0-006\\s06-tracked.docx",
+                          "openedWithoutRepair":  true,
+                          "pageCount":  1,
+                          "paragraphCount":  26,
+                          "tableCount":  3,
+                          "shapeCount":  0,
+                          "trackRevisionsEnabled":  true,
+                          "revisionCount":  6,
+                          "contentPreview":  "S06 Table Fixture\nMetric\nMerged PeriodUpdated Period\n\nRevenueTotal Revenue\n2024: 100\n2025: 120\n\n\nQ1: 25\nQ1: 30\n\nNotes\nTarget merged cell textUpdated merged cell text\n\nNested Table Section\nOuter cell\nInner nested cell\n\n\nOuter right\n\nIrregula..."
+                      },
+                      {
+                          "id":  "P0-007-s07-replaced",
+                          "path":  "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\P0-007\\s07-replaced.docx",
+                          "openedWithoutRepair":  true,
+                          "pageCount":  1,
+                          "paragraphCount":  5,
+                          "tableCount":  0,
+                          "shapeCount":  5,
+                          "trackRevisionsEnabled":  false,
+                          "revisionCount":  1,
+                          "contentPreview":  "Logo 1 (target): /\nLogo 2 (shared preserved): /\nChart 1: /\nFloating image: \nTracked image: /"
+                      },
+                      {
+                          "id":  "P0-009-numeric-redline",
+                          "path":  "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\P0-009\\numeric-patch-redline.docx",
+                          "openedWithoutRepair":  true,
+                          "pageCount":  1,
+                          "paragraphCount":  16,
+                          "tableCount":  1,
+                          "shapeCount":  0,
+                          "trackRevisionsEnabled":  false,
+                          "revisionCount":  0,
+                          "contentPreview":  "Year: 2026\nIn 2026, consolidated operating revenue was NT$5.6 billion, growing year-over-year, with a gross margin of 13.0%.\nUnit: NT$ Thousands\nMetric\n2025\n2026\n\nOperating Loss\n(1,100)\n(1,500)\n\nNet Income\n11,000\n13,456"
+                      },
+                      {
+                          "id":  "P0-009-numeric-tracked",
+                          "path":  "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\P0-009\\numeric-patch-tracked.docx",
+                          "openedWithoutRepair":  true,
+                          "pageCount":  1,
+                          "paragraphCount":  16,
+                          "tableCount":  1,
+                          "shapeCount":  0,
+                          "trackRevisionsEnabled":  true,
+                          "revisionCount":  12,
+                          "contentPreview":  "Year: 20252026\nIn 20252026, consolidated operating revenue was NT$5.0 billionNT$5.6 billion, growing year-over-year, with a gross margin of 12.5%13.0%.\nUnit: NT$ Thousands\nMetric\n2025\n2026\n\nOperating Loss\n(1,100)\n(1,200)(1,500)\n\nNet Income\n...",
+                          "acceptedVerify":  {
+                                                 "has2026":  true,
+                                                 "hasBillion56":  true,
+                                                 "hasPct130":  true,
+                                                 "hasNeg1500":  true,
+                                                 "hasNet13456":  true,
+                                                 "historical2025NegPreserved":  true,
+                                                 "historical2025NetPreserved":  true
+                                             },
+                          "rejectedVerify":  {
+                                                 "has2025":  true,
+                                                 "hasBillion50":  true,
+                                                 "hasPct125":  true,
+                                                 "hasNeg1200":  true,
+                                                 "hasNet12345":  true
+                                             }
+                      }
+                  ]
+}

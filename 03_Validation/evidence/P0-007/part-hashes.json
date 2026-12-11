@@ -1,0 +1,50 @@
+[
+  {
+    "changed": true,
+    "outputSha256": "46fae46b3fc10acbfae7ce4855b266557afdcdb3899450f71b6b3073e6f71920",
+    "partUri": "/media/image3.png",
+    "sourceSha256": ""
+  },
+  {
+    "changed": true,
+    "outputSha256": "7b1225b89ec85a5df9798388dcfdc23894c6bdc21398fa8747534337ef5176fb",
+    "partUri": "/word/document.xml",
+    "sourceSha256": "d0a71433a333d490758fa247bbcf187535e1efbe48d4be4db65487a356629f5c"
+  },
+  {
+    "changed": false,
+    "outputSha256": "d28164035ce93ee7a7834207e024840f16b052d6288656ed22f551b244e7f42b",
+    "partUri": "/word/media/image1.png",
+    "sourceSha256": "d28164035ce93ee7a7834207e024840f16b052d6288656ed22f551b244e7f42b"
+  },
+  {
+    "changed": false,
+    "outputSha256": "0151646fca36395dda40e102d79d049a0f21333b46e3a88ccc0c595f1e3eb543",
+    "partUri": "/word/media/image2.png",
+    "sourceSha256": "0151646fca36395dda40e102d79d049a0f21333b46e3a88ccc0c595f1e3eb543"
+  },
+  {
+    "changed": false,
+    "outputSha256": "0b69bf0118c99383d291ab04e2a7af156ec8ea334a1372ac16f772aa3c58360c",
+    "partUri": "/word/styles.xml",
+    "sourceSha256": "0b69bf0118c99383d291ab04e2a7af156ec8ea334a1372ac16f772aa3c58360c"
+  },
+  {
+    "changed": true,
+    "outputSha256": "4892a98959f2bca3eca682d3d8e4b5e135a269f1318923f5833c82a0009f95fb",
+    "partUri": "/word/_rels/document.xml.rels",
+    "sourceSha256": "c78139c2cbd1d53ab4afb7fa8fb2df990f5f88273eded16ca56ca8756ac9e8aa"
+  },
+  {
+    "changed": false,
+    "outputSha256": "b6c6153407a2d71f936e0338e371a91b4dd1200b89a1338ed998c33a350b2a22",
+    "partUri": "/[Content_Types].xml",
+    "sourceSha256": "b6c6153407a2d71f936e0338e371a91b4dd1200b89a1338ed998c33a350b2a22"
+  },
+  {
+    "changed": false,
+    "outputSha256": "dfe8ca92b00d3513ff30194bc94c45c589f059886a3fb8055a6c069d39abd478",
+    "partUri": "/_rels/.rels",
+    "sourceSha256": "dfe8ca92b00d3513ff30194bc94c45c589f059886a3fb8055a6c069d39abd478"
+  }
+]

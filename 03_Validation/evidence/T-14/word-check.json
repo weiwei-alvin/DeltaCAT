@@ -1,0 +1,36 @@
+﻿{
+    "wordVersion":  "16.0",
+    "beforeWinwordPids":  [
+                              37452
+                          ],
+    "afterWinwordPids":  [
+                             37452
+                         ],
+    "newLingeringWinwordPids":  [
+
+                                ],
+    "allOpenedWithoutRepair":  true,
+    "documents":  [
+                      {
+                          "id":  "s05-desktop-redline",
+                          "openedWithoutRepair":  true,
+                          "hasInserted":  true,
+                          "deletedRemoved":  true,
+                          "adjacentPreserved":  true,
+                          "modifiedFinal":  true
+                      },
+                      {
+                          "id":  "s05-desktop-tracked",
+                          "openedWithoutRepair":  true,
+                          "trackRevisionsEnabled":  true,
+                          "revisionCount":  4,
+                          "acceptedHasInserted":  true,
+                          "acceptedDeletedRemoved":  true,
+                          "acceptedAdjacentPreserved":  true,
+                          "acceptedModifiedFinal":  true,
+                          "rejectedInsertedRemoved":  true,
+                          "rejectedOriginalRestored":  true,
+                          "rejectedFinalRestored":  true
+                      }
+                  ]
+}

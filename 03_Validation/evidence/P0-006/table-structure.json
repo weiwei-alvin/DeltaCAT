@@ -1,0 +1,340 @@
+{
+  "filePath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s06\\old_en.docx",
+  "fileSha256": "b207effedbcce43a8ab9a069ac264660ff4b9048407eed978e3b4ffce3edb758",
+  "tables": [
+    {
+      "gridColumnCount": 3,
+      "gridColumnWidthsDxa": [
+        2400,
+        2400,
+        2400
+      ],
+      "hasIrregularGrid": false,
+      "hasNestedTables": false,
+      "irregularReason": null,
+      "rows": [
+        {
+          "cantSplit": true,
+          "cells": [
+            {
+              "cellHash": "57918350a86ec07ebcaf19649ad1f72163d34f60c7015a0b93ab39ee22dd6787",
+              "cellStructuralPath": "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[1]",
+              "gridSpan": 1,
+              "isMergedContinuation": false,
+              "logicalColumnIndex": 0,
+              "logicalRowIndex": 0,
+              "paragraphPaths": [
+                "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[1]/w:p[1]"
+              ],
+              "paragraphTexts": [
+                "Metric"
+              ],
+              "physicalCellIndex": 0,
+              "shadingFill": "D9E1F2",
+              "verticalMerge": null,
+              "widthDxa": 2400
+            },
+            {
+              "cellHash": "af9d0d7bab5c475a7b47484d20f2ca4d2ff41c033219e45c49299c33c4fbd821",
+              "cellStructuralPath": "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[2]",
+              "gridSpan": 2,
+              "isMergedContinuation": false,
+              "logicalColumnIndex": 1,
+              "logicalRowIndex": 0,
+              "paragraphPaths": [
+                "/w:document/w:body/w:tbl[1]/w:tr[1]/w:tc[2]/w:p[1]"
+              ],
+              "paragraphTexts": [
+                "Merged Period"
+              ],
+              "physicalCellIndex": 1,
+              "shadingFill": "D9E1F2",
+              "verticalMerge": null,
+              "widthDxa": 4800
+            }
+          ],
+          "gridAfter": 0,
+          "gridBefore": 0,
+          "isHeaderRow": true,
+          "rowIndex": 0
+        },
+        {
+          "cantSplit": true,
+          "cells": [
+            {
+              "cellHash": "12ee7ebf0a65905eb4178c1c8746852f67611d86a6027a3252cc1ef2b3ee1921",
+              "cellStructuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[1]",
+              "gridSpan": 1,
+              "isMergedContinuation": false,
+              "logicalColumnIndex": 0,
+              "logicalRowIndex": 1,
+              "paragraphPaths": [
+                "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[1]/w:p[1]"
+              ],
+              "paragraphTexts": [
+                "Revenue"
+              ],
+              "physicalCellIndex": 0,
+              "shadingFill": null,
+              "verticalMerge": "restart",
+              "widthDxa": 2400
+            },
+            {
+              "cellHash": "8f92300ad2104febc73151eef64152247dc12e625996bb43ad3552a63fdecefe",
+              "cellStructuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]",
+              "gridSpan": 1,
+              "isMergedContinuation": false,
+              "logicalColumnIndex": 1,
+              "logicalRowIndex": 1,
+              "paragraphPaths": [
+                "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]"
+              ],
+              "paragraphTexts": [
+                "2024: 100"
+              ],
+              "physicalCellIndex": 1,
+              "shadingFill": null,
+              "verticalMerge": null,
+              "widthDxa": 2400
+            },
+            {
+              "cellHash": "8a2eb814a715b3fd19efb6d4af089528b9019ac5c6b2b12def77d3f10db440ea",
+              "cellStructuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]",
+              "gridSpan": 1,
+              "isMergedContinuation": false,
+              "logicalColumnIndex": 2,
+              "logicalRowIndex": 1,
+              "paragraphPaths": [
+                "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]"
+              ],
+              "paragraphTexts": [
+                "2025: 120"
+              ],
+              "physicalCellIndex": 2,
+              "shadingFill": null,
+              "verticalMerge": null,
+              "widthDxa": 2400
+            }
+          ],
+          "gridAfter": 0,
+          "gridBefore": 0,
+          "isHeaderRow": false,
+          "rowIndex": 1
+        },
+        {
+          "cantSplit": true,
+          "cells": [
+            {
+              "cellHash": "e89d9fc96b01a0e5074f83f33d2bbaa7574ce440ea2960f3aae0b2c37fbc5a71",
+              "cellStructuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[1]",
+              "gridSpan": 1,
+              "isMergedContinuation": true,
+              "logicalColumnIndex": 0,
+              "logicalRowIndex": 2,
+              "paragraphPaths": [
+                "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[1]/w:p[1]"
+              ],
+              "paragraphTexts": [
+                ""
+              ],
+              "physicalCellIndex": 0,
+              "shadingFill": null,
+              "verticalMerge": "continue",
+              "widthDxa": 2400
+            },
+            {
+              "cellHash": "596e52a8e5e1d944d2569724548b77d982b55092808c9267be1253c96c18bc16",
+              "cellStructuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]",
+              "gridSpan": 1,
+              "isMergedContinuation": false,
+              "logicalColumnIndex": 1,
+              "logicalRowIndex": 2,
+              "paragraphPaths": [
+                "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]"
+              ],
+              "paragraphTexts": [
+                "Q1: 25"
+              ],
+              "physicalCellIndex": 1,
+              "shadingFill": null,
+              "verticalMerge": null,
+              "widthDxa": 2400
+            },
+            {
+              "cellHash": "bc71bc8e2f3c3260d7c8fd29a3a0f4d1971e356327204cf0eb98995fd5fbfd2c",
+              "cellStructuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[3]",
+              "gridSpan": 1,
+              "isMergedContinuation": false,
+              "logicalColumnIndex": 2,
+              "logicalRowIndex": 2,
+              "paragraphPaths": [
+                "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[3]/w:p[1]"
+              ],
+              "paragraphTexts": [
+                "Q1: 30"
+              ],
+              "physicalCellIndex": 2,
+              "shadingFill": null,
+              "verticalMerge": null,
+              "widthDxa": 2400
+            }
+          ],
+          "gridAfter": 0,
+          "gridBefore": 0,
+          "isHeaderRow": false,
+          "rowIndex": 2
+        },
+        {
+          "cantSplit": true,
+          "cells": [
+            {
+              "cellHash": "124e96edae0c101d2b0a06db59df9c5003f793c0bf79109e8e612eafc57dd0d6",
+              "cellStructuralPath": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[1]",
+              "gridSpan": 1,
+              "isMergedContinuation": false,
+              "logicalColumnIndex": 0,
+              "logicalRowIndex": 3,
+              "paragraphPaths": [
+                "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[1]/w:p[1]"
+              ],
+              "paragraphTexts": [
+                "Notes"
+              ],
+              "physicalCellIndex": 0,
+              "shadingFill": null,
+              "verticalMerge": null,
+              "widthDxa": 2400
+            },
+            {
+              "cellHash": "40b089401014621d67bfb3797b2a07fa7c28ff6b2b4b0aed740325c5f1f7a57f",
+              "cellStructuralPath": "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[2]",
+              "gridSpan": 2,
+              "isMergedContinuation": false,
+              "logicalColumnIndex": 1,
+              "logicalRowIndex": 3,
+              "paragraphPaths": [
+                "/w:document/w:body/w:tbl[1]/w:tr[4]/w:tc[2]/w:p[1]"
+              ],
+              "paragraphTexts": [
+                "Target merged cell text"
+              ],
+              "physicalCellIndex": 1,
+              "shadingFill": null,
+              "verticalMerge": null,
+              "widthDxa": 4800
+            }
+          ],
+          "gridAfter": 0,
+          "gridBefore": 0,
+          "isHeaderRow": false,
+          "rowIndex": 3
+        }
+      ],
+      "tableIndex": 0,
+      "tableStructuralPath": "/w:document/w:body/w:tbl[1]"
+    },
+    {
+      "gridColumnCount": 2,
+      "gridColumnWidthsDxa": [
+        3600,
+        3600
+      ],
+      "hasIrregularGrid": false,
+      "hasNestedTables": true,
+      "irregularReason": null,
+      "rows": [
+        {
+          "cantSplit": false,
+          "cells": [
+            {
+              "cellHash": "c0de0f54bcc0d1abd53771bdc2b0566fd61c0989d8cb370f4d006ac98952ca76",
+              "cellStructuralPath": "/w:document/w:body/w:tbl[2]/w:tr[1]/w:tc[1]",
+              "gridSpan": 1,
+              "isMergedContinuation": false,
+              "logicalColumnIndex": 0,
+              "logicalRowIndex": 0,
+              "paragraphPaths": [
+                "/w:document/w:body/w:tbl[2]/w:tr[1]/w:tc[1]/w:p[1]",
+                "/w:document/w:body/w:tbl[2]/w:tr[1]/w:tc[1]/w:p[2]"
+              ],
+              "paragraphTexts": [
+                "Outer cell",
+                ""
+              ],
+              "physicalCellIndex": 0,
+              "shadingFill": null,
+              "verticalMerge": null,
+              "widthDxa": null
+            },
+            {
+              "cellHash": "912305d4d76e0ce2617992581e1cfe07b7bea6207b5dbfde342ba1034f737905",
+              "cellStructuralPath": "/w:document/w:body/w:tbl[2]/w:tr[1]/w:tc[2]",
+              "gridSpan": 1,
+              "isMergedContinuation": false,
+              "logicalColumnIndex": 1,
+              "logicalRowIndex": 0,
+              "paragraphPaths": [
+                "/w:document/w:body/w:tbl[2]/w:tr[1]/w:tc[2]/w:p[1]"
+              ],
+              "paragraphTexts": [
+                "Outer right"
+              ],
+              "physicalCellIndex": 1,
+              "shadingFill": null,
+              "verticalMerge": null,
+              "widthDxa": null
+            }
+          ],
+          "gridAfter": 0,
+          "gridBefore": 0,
+          "isHeaderRow": false,
+          "rowIndex": 0
+        }
+      ],
+      "tableIndex": 1,
+      "tableStructuralPath": "/w:document/w:body/w:tbl[2]"
+    },
+    {
+      "gridColumnCount": 3,
+      "gridColumnWidthsDxa": [
+        2400,
+        2400,
+        2400
+      ],
+      "hasIrregularGrid": true,
+      "hasNestedTables": false,
+      "irregularReason": "Row 0 uses gridBefore=1/gridAfter=0.",
+      "rows": [
+        {
+          "cantSplit": false,
+          "cells": [
+            {
+              "cellHash": "40da9c74b836c686f6f5076ca40d07d6c8c098df9ea2803dea7d551b11cfdb53",
+              "cellStructuralPath": "/w:document/w:body/w:tbl[3]/w:tr[1]/w:tc[1]",
+              "gridSpan": 1,
+              "isMergedContinuation": false,
+              "logicalColumnIndex": 1,
+              "logicalRowIndex": 0,
+              "paragraphPaths": [
+                "/w:document/w:body/w:tbl[3]/w:tr[1]/w:tc[1]/w:p[1]"
+              ],
+              "paragraphTexts": [
+                "Shifted cell"
+              ],
+              "physicalCellIndex": 0,
+              "shadingFill": null,
+              "verticalMerge": null,
+              "widthDxa": null
+            }
+          ],
+          "gridAfter": 0,
+          "gridBefore": 1,
+          "isHeaderRow": false,
+          "rowIndex": 0
+        }
+      ],
+      "tableIndex": 2,
+      "tableStructuralPath": "/w:document/w:body/w:tbl[3]"
+    }
+  ]
+}

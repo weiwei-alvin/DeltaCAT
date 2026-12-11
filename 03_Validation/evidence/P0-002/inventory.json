@@ -1,0 +1,306 @@
+{
+  "byteSize": 3505,
+  "filePath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s08\\stories-and-protected.docx",
+  "fileSha256": "c2483c00a2105ad0ae48b64fd98336927a42f234b0aa731d3baca6add2acd136",
+  "mainBodyBlocks": [
+    {
+      "contextHash": "5f8fcc502e6de780d782f55bf89388d31f7c1138930de64569ac093bad3bb667",
+      "gridSpan": null,
+      "id": "/w:document/w:body/w:p[1]#f27f0949",
+      "kind": "Paragraph",
+      "ordinal": 1,
+      "partUri": "/word/document.xml",
+      "runSpans": [
+        {
+          "colorHex": null,
+          "endUtf16": 47,
+          "formatHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "isBold": false,
+          "isItalic": false,
+          "protectedBoundary": null,
+          "startUtf16": 0,
+          "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+        },
+        {
+          "colorHex": null,
+          "endUtf16": 47,
+          "formatHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "isBold": false,
+          "isItalic": false,
+          "protectedBoundary": null,
+          "startUtf16": 47,
+          "xmlPath": "/w:document/w:body/w:p[1]/w:r[2]"
+        },
+        {
+          "colorHex": null,
+          "endUtf16": 47,
+          "formatHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "isBold": false,
+          "isItalic": false,
+          "protectedBoundary": null,
+          "startUtf16": 47,
+          "xmlPath": "/w:document/w:body/w:p[1]/w:r[3]"
+        }
+      ],
+      "structuralPath": "/w:document/w:body/w:p[1]",
+      "styleId": null,
+      "tableColumnIndex": null,
+      "tableRowIndex": null,
+      "text": "Main story paragraph with footnote and comment.",
+      "textHash": "f27f0949b572b518e2a33e9d246d5754d02f2ba9ec491e3e7fa02110224af8d3",
+      "verticalMerge": null
+    },
+    {
+      "contextHash": "b37fc240b4b6fcb4fcf231db375b24ee82e9f398e6c16155e2b2f61657899fe1",
+      "gridSpan": null,
+      "id": "/w:document/w:body/w:p[2]#6b86b273",
+      "kind": "Paragraph",
+      "ordinal": 2,
+      "partUri": "/word/document.xml",
+      "runSpans": [
+        {
+          "colorHex": null,
+          "endUtf16": 1,
+          "formatHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "isBold": false,
+          "isItalic": false,
+          "protectedBoundary": "fldSimple",
+          "startUtf16": 0,
+          "xmlPath": "/w:document/w:body/w:p[2]/w:fldSimple/w:r[1]"
+        }
+      ],
+      "structuralPath": "/w:document/w:body/w:p[2]",
+      "styleId": null,
+      "tableColumnIndex": null,
+      "tableRowIndex": null,
+      "text": "1",
+      "textHash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "verticalMerge": null
+    },
+    {
+      "contextHash": "511937283c5b8dbb374ac4fecb996657f5778e0bd75f6f47ba41ee10b199b2a7",
+      "gridSpan": null,
+      "id": "/w:document/w:body/w:p[3]#e3b0c442",
+      "kind": "Paragraph",
+      "ordinal": 3,
+      "partUri": "/word/document.xml",
+      "runSpans": [
+        {
+          "colorHex": null,
+          "endUtf16": 0,
+          "formatHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "isBold": false,
+          "isItalic": false,
+          "protectedBoundary": null,
+          "startUtf16": 0,
+          "xmlPath": "/w:document/w:body/w:p[3]/w:r[1]"
+        }
+      ],
+      "structuralPath": "/w:document/w:body/w:p[3]",
+      "styleId": null,
+      "tableColumnIndex": null,
+      "tableRowIndex": null,
+      "text": "",
+      "textHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verticalMerge": null
+    },
+    {
+      "contextHash": "b907fb17b9bbdb2031a5c6c1131a70e464bdb462f5c2bdc9d3032f0930e2da40",
+      "gridSpan": null,
+      "id": "/w:document/w:body/w:p[4]#e3b0c442",
+      "kind": "Paragraph",
+      "ordinal": 4,
+      "partUri": "/word/document.xml",
+      "runSpans": [
+        {
+          "colorHex": null,
+          "endUtf16": 0,
+          "formatHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "isBold": false,
+          "isItalic": false,
+          "protectedBoundary": null,
+          "startUtf16": 0,
+          "xmlPath": "/w:document/w:body/w:p[4]/w:r[1]"
+        }
+      ],
+      "structuralPath": "/w:document/w:body/w:p[4]",
+      "styleId": null,
+      "tableColumnIndex": null,
+      "tableRowIndex": null,
+      "text": "",
+      "textHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verticalMerge": null
+    }
+  ],
+  "parts": [
+    {
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.comments+xml",
+      "isSupportedMainStory": false,
+      "partUri": "/word/comments.xml",
+      "relationships": [],
+      "uncompressedSha256": "29d78b8ac8f33d9d2580dd522bf54140526124398c3811bc4b807a0b01732200",
+      "uncompressedSize": 279
+    },
+    {
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml",
+      "isSupportedMainStory": true,
+      "partUri": "/word/document.xml",
+      "relationships": [
+        {
+          "id": "rId1",
+          "relationshipType": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/header",
+          "targetMode": "Internal",
+          "targetUri": "/word/header1.xml"
+        },
+        {
+          "id": "rId2",
+          "relationshipType": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer",
+          "targetMode": "Internal",
+          "targetUri": "/word/footer1.xml"
+        },
+        {
+          "id": "rId3",
+          "relationshipType": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes",
+          "targetMode": "Internal",
+          "targetUri": "/word/footnotes.xml"
+        },
+        {
+          "id": "rId4",
+          "relationshipType": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/endnotes",
+          "targetMode": "Internal",
+          "targetUri": "/word/endnotes.xml"
+        },
+        {
+          "id": "rId5",
+          "relationshipType": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments",
+          "targetMode": "Internal",
+          "targetUri": "/word/comments.xml"
+        },
+        {
+          "id": "rId6",
+          "relationshipType": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings",
+          "targetMode": "Internal",
+          "targetUri": "/word/settings.xml"
+        }
+      ],
+      "uncompressedSha256": "0054d3f4363a4686d1bb30032bac6c08be8c0ef4321467e4ae8d8f0b6693bb29",
+      "uncompressedSize": 1583
+    },
+    {
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.endnotes+xml",
+      "isSupportedMainStory": false,
+      "partUri": "/word/endnotes.xml",
+      "relationships": [],
+      "uncompressedSha256": "46492e3e0e98fc730802686d34d4751b2ea3d724053f28eca630a59b06072562",
+      "uncompressedSize": 227
+    },
+    {
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml",
+      "isSupportedMainStory": false,
+      "partUri": "/word/footer1.xml",
+      "relationships": [],
+      "uncompressedSha256": "77d77a0e76feef1760bc3fc03281e55b2d069ca5c38126749fd40757fb4a82f8",
+      "uncompressedSize": 188
+    },
+    {
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml",
+      "isSupportedMainStory": false,
+      "partUri": "/word/footnotes.xml",
+      "relationships": [],
+      "uncompressedSha256": "63d5050cc3890f27d23a91ee13fa142ad4a46a60d7dc293d4bc8dedfc866f252",
+      "uncompressedSize": 232
+    },
+    {
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml",
+      "isSupportedMainStory": false,
+      "partUri": "/word/header1.xml",
+      "relationships": [],
+      "uncompressedSha256": "32dd6e7f7f371bb8476002c13997667f2811b8d34d9ac1d2f0d09dc2f859df39",
+      "uncompressedSize": 188
+    },
+    {
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml",
+      "isSupportedMainStory": false,
+      "partUri": "/word/settings.xml",
+      "relationships": [],
+      "uncompressedSha256": "bae9f4eaf20c132cfc1b2d21e46e0d694effed26c0cc114cdca86233ca696f7e",
+      "uncompressedSize": 212
+    }
+  ],
+  "sdkValidationErrors": [
+    "/w:document[1]/w:body[1]/w:p[4]/w:r[1]/w:drawing[1]/wp:anchor[1]: The element has incomplete content. List of possible elements expected: <http://schemas.openxmlformats.org/drawingml/2006/main:graphic>.",
+    "/w:document[1]/w:body[1]/w:p[1]: The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:commentReference'."
+  ],
+  "unsupportedBoundaries": [
+    {
+      "description": "Word field (fldSimple) detected; field boundaries must not be split.",
+      "isBlocking": true,
+      "kind": "Field",
+      "partUri": "/word/document.xml",
+      "structuralPath": "/document/body/p/fldSimple"
+    },
+    {
+      "description": "Structured document tag / Content Control (w:sdt) detected.",
+      "isBlocking": true,
+      "kind": "ContentControl",
+      "partUri": "/word/document.xml",
+      "structuralPath": "/document/body/sdt"
+    },
+    {
+      "description": "TextBox (w:txbxContent) detected; reported explicitly and excluded from silent main-body patching.",
+      "isBlocking": true,
+      "kind": "TextBox",
+      "partUri": "/word/document.xml",
+      "structuralPath": "/document/body/p/r/pict/shape/textbox/txbxContent"
+    },
+    {
+      "description": "Floating drawing (wp:anchor) detected.",
+      "isBlocking": true,
+      "kind": "FloatingObject",
+      "partUri": "/word/document.xml",
+      "structuralPath": "/document/body/p/r/drawing/anchor"
+    },
+    {
+      "description": "Header story present at '/word/header1.xml'.",
+      "isBlocking": false,
+      "kind": "Header",
+      "partUri": "/word/header1.xml",
+      "structuralPath": "/w:hdr"
+    },
+    {
+      "description": "Footer story present at '/word/footer1.xml'.",
+      "isBlocking": false,
+      "kind": "Footer",
+      "partUri": "/word/footer1.xml",
+      "structuralPath": "/w:ftr"
+    },
+    {
+      "description": "1 footnote(s) present at '/word/footnotes.xml'.",
+      "isBlocking": false,
+      "kind": "Footnotes",
+      "partUri": "/word/footnotes.xml",
+      "structuralPath": "/w:footnotes"
+    },
+    {
+      "description": "1 endnote(s) present at '/word/endnotes.xml'.",
+      "isBlocking": false,
+      "kind": "Endnotes",
+      "partUri": "/word/endnotes.xml",
+      "structuralPath": "/w:endnotes"
+    },
+    {
+      "description": "1 comment(s) present at '/word/comments.xml'.",
+      "isBlocking": false,
+      "kind": "Comments",
+      "partUri": "/word/comments.xml",
+      "structuralPath": "/w:comments"
+    },
+    {
+      "description": "Document protection enabled (edit=DocumentProtectionValues { }, enforcement=True).",
+      "isBlocking": true,
+      "kind": "DocumentProtection",
+      "partUri": "/word/settings.xml",
+      "structuralPath": "/w:settings/w:documentProtection"
+    }
+  ]
+}

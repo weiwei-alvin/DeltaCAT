@@ -1,0 +1,23 @@
+﻿{
+    "openedWithoutRepair":  true,
+    "wordVersion":  "16.0",
+    "trackRevisionsEnabled":  true,
+    "revisionsBeforeAccept":  3,
+    "revisionsAfterAccept":  0,
+    "revisionsBeforeReject":  3,
+    "revisionsAfterReject":  0,
+    "redlineMatchesGolden":  true,
+    "acceptMatchesGolden":  true,
+    "rejectMatchesOld":  true,
+    "sections":  {
+                     "old":  2,
+                     "golden":  2,
+                     "redline":  2,
+                     "accepted":  2,
+                     "rejected":  2
+                 },
+    "preExistingWinwordPidCount":  2,
+    "newLingeringWinwordPids":  [
+
+                                ]
+}

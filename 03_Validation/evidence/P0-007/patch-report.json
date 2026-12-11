@@ -1,0 +1,86 @@
+{
+  "anyTargetXmlModified": true,
+  "baselineSdkErrors": [],
+  "blockReasons": [],
+  "createdMediaPartUris": [
+    "/media/image3.png"
+  ],
+  "deletedBlockCount": 0,
+  "deletedParagraphTexts": [],
+  "emittedDeletionCount": 0,
+  "emittedInsertionCount": 0,
+  "errors": [],
+  "insertedBlockCount": 0,
+  "itemOutcomes": [
+    {
+      "blockReason": "None",
+      "message": "Copy-on-write image replacement applied: newPart='/media/image3.png', newRelId='Rcb3b937923cb4481'.",
+      "patchId": "a254eae7-d4a8-4d0e-8801-334eb4189176",
+      "status": "Applied",
+      "structuralPath": "/w:document/w:body//w:drawing[1]",
+      "targetXmlModified": true
+    }
+  ],
+  "newSdkErrors": [],
+  "outputDocxPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\P0-007\\s07-replaced.docx",
+  "outputSha256": "2e112073aa8107bb1691a5c1c46889b0eb5978b4aa3fe518cb80b8f2d7ba590c",
+  "partHashes": [
+    {
+      "changed": true,
+      "outputSha256": "46fae46b3fc10acbfae7ce4855b266557afdcdb3899450f71b6b3073e6f71920",
+      "partUri": "/media/image3.png",
+      "sourceSha256": ""
+    },
+    {
+      "changed": true,
+      "outputSha256": "7b1225b89ec85a5df9798388dcfdc23894c6bdc21398fa8747534337ef5176fb",
+      "partUri": "/word/document.xml",
+      "sourceSha256": "d0a71433a333d490758fa247bbcf187535e1efbe48d4be4db65487a356629f5c"
+    },
+    {
+      "changed": false,
+      "outputSha256": "d28164035ce93ee7a7834207e024840f16b052d6288656ed22f551b244e7f42b",
+      "partUri": "/word/media/image1.png",
+      "sourceSha256": "d28164035ce93ee7a7834207e024840f16b052d6288656ed22f551b244e7f42b"
+    },
+    {
+      "changed": false,
+      "outputSha256": "0151646fca36395dda40e102d79d049a0f21333b46e3a88ccc0c595f1e3eb543",
+      "partUri": "/word/media/image2.png",
+      "sourceSha256": "0151646fca36395dda40e102d79d049a0f21333b46e3a88ccc0c595f1e3eb543"
+    },
+    {
+      "changed": false,
+      "outputSha256": "0b69bf0118c99383d291ab04e2a7af156ec8ea334a1372ac16f772aa3c58360c",
+      "partUri": "/word/styles.xml",
+      "sourceSha256": "0b69bf0118c99383d291ab04e2a7af156ec8ea334a1372ac16f772aa3c58360c"
+    },
+    {
+      "changed": true,
+      "outputSha256": "4892a98959f2bca3eca682d3d8e4b5e135a269f1318923f5833c82a0009f95fb",
+      "partUri": "/word/_rels/document.xml.rels",
+      "sourceSha256": "c78139c2cbd1d53ab4afb7fa8fb2df990f5f88273eded16ca56ca8756ac9e8aa"
+    },
+    {
+      "changed": false,
+      "outputSha256": "b6c6153407a2d71f936e0338e371a91b4dd1200b89a1338ed998c33a350b2a22",
+      "partUri": "/[Content_Types].xml",
+      "sourceSha256": "b6c6153407a2d71f936e0338e371a91b4dd1200b89a1338ed998c33a350b2a22"
+    },
+    {
+      "changed": false,
+      "outputSha256": "dfe8ca92b00d3513ff30194bc94c45c589f059886a3fb8055a6c069d39abd478",
+      "partUri": "/_rels/.rels",
+      "sourceSha256": "dfe8ca92b00d3513ff30194bc94c45c589f059886a3fb8055a6c069d39abd478"
+    }
+  ],
+  "postPatchSdkErrors": [],
+  "replacedCellCount": 0,
+  "replacedImageCount": 1,
+  "sourceDocxPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s07\\old_en.docx",
+  "sourcePostSha256": "045f9300719f54903525dc8a42fe9fa53fceb70478a8af1f353094e5efb1ce7f",
+  "sourcePreSha256": "045f9300719f54903525dc8a42fe9fa53fceb70478a8af1f353094e5efb1ce7f",
+  "status": "PASS",
+  "succeeded": true,
+  "trackRevisionsSettingEnabled": false
+}

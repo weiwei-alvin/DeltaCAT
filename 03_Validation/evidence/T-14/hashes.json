@@ -1,0 +1,21 @@
+{
+  "allPrePostHashesIdentical": true,
+  "fixtureDirectory": "tests/fixtures/synthetic/s05",
+  "outputs": {
+    "review-audit.json": "2e4ca45b3ec1e0d450752c8e155614d57f184df7bf78e46518ac73501c34a9c1",
+    "s05-desktop-accepted.docx": "24968a44b2fe48f16ea70893db87cf16179e5d448c7e8abd7cdefa50f88b7dec",
+    "s05-desktop-redline.docx": "f4df6675fabeed6318f422d5c597cdfc71daf418015618e29a961c40e7335f96",
+    "s05-desktop-rejected.docx": "5a42cbbdafe832c3af13e445d6488f71a1153ddb8312d98aa666a2002e8e2ca4",
+    "s05-desktop-tracked.docx": "d45690f3f0d8e160ca34e339cd2437e190ca9e5af109084d690e2ca43a79b7fb",
+    "t14-review-apply.png": "9b49f4d985f91f4ae8fef17bf2c1950f5669c811fd954c5097d703a6b133adcd",
+    "word-check.json": "992bb2c431e41a230bd2b4a4ee04fa316f7e8c664c3291ae67d6ce14b5642898"
+  },
+  "postRunSha256": {
+    "golden_en.docx": "11442e39326bfa4e038e34a464e7fcf6f2ec6ea98e416b8f1a5fd5dea3eac8ea",
+    "old_en.docx": "8edbaed09e31bc981c7a8ebe49edd80e29c97af8ccd73d61ba352286ccf7a426"
+  },
+  "preRunSha256": {
+    "golden_en.docx": "11442e39326bfa4e038e34a464e7fcf6f2ec6ea98e416b8f1a5fd5dea3eac8ea",
+    "old_en.docx": "8edbaed09e31bc981c7a8ebe49edd80e29c97af8ccd73d61ba352286ccf7a426"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "contradictoryComparison": {
+    "exitCode": 3,
+    "report": {
+      "comparisonPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s08-align\\comparison-contradictory.docx",
+      "excludeSectionPatterns": [],
+      "globalBlockReasons": [
+        "ContradictoryComparison"
+      ],
+      "hasBlockingItems": true,
+      "items": [],
+      "newZhPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s08-align\\new_zh.docx",
+      "oldEnPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s08-align\\old_en.docx",
+      "oldZhPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s08-align\\old_zh.docx",
+      "oldZhPresent": true,
+      "reportId": "bb4ecc74-34d8-43ec-ba5d-3e76941d2e2b",
+      "warnings": [
+        "Comparison document contradicts source new_zh/old_zh content; auto-emission blocked."
+      ]
+    }
+  },
+  "excludedSectionConfirmation": {
+    "exitCode": 3,
+    "result": {
+      "blockReasons": [
+        "ProtectedBoundaryCrossed"
+      ],
+      "confirmedItems": [],
+      "errors": [
+        "DiffId '027d7f39-a537-42d2-aef6-39ac5029a85e' belongs to an excluded section and cannot be confirmed for patching (AC06)."
+      ],
+      "status": "BLOCKED",
+      "succeeded": false
+    }
+  },
+  "staleHashConfirmation": {
+    "exitCode": 3,
+    "result": {
+      "blockReasons": [
+        "StaleLocator"
+      ],
+      "confirmedItems": [],
+      "errors": [
+        "Confirmed old_en hash mismatch at '/w:document/w:body/w:p[9]'."
+      ],
+      "status": "BLOCKED",
+      "succeeded": false
+    }
+  }
+}

@@ -1,0 +1,168 @@
+﻿{
+  "projectId": "9252c878-eb3b-4d63-a33f-4c96ba19c66d",
+  "batchName": "T17-Delivery-p0-009",
+  "mode": "TrackRevisions",
+  "generatedAtUtc": "2026-12-10T16:23:05.505867+00:00",
+  "sourceDocxPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\p0-009\\old_en.docx",
+  "sourceSha256": "53a03080c14d022998bb89426b57793a0d04cfb1276cf662ccf59ea413cde236",
+  "outputDocxPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\03_Validation\\evidence\\T-17\\sample-bundle\\output-delivery.docx",
+  "outputSha256": "3820b25ded5fc4642a9392d441f5d75c135c65bb41cdf9a6acaec0b52ab32593",
+  "totalChanges": 12,
+  "blockingOpenCount": 0,
+  "warningCount": 2,
+  "resolvedCount": 12,
+  "changes": [
+    {
+      "category": "Text",
+      "structuralPath": "/w:document/w:body/w:p[1]",
+      "actionOrKind": "Modify",
+      "status": "Approved",
+      "beforeSummary": "Year: 2025",
+      "afterSummary": "Year: 2026",
+      "detail": "Confidence=98%, Rev=#1"
+    },
+    {
+      "category": "Numeric",
+      "structuralPath": "/w:document/w:body/w:p[1]",
+      "actionOrKind": "ProseNumeric",
+      "status": "Approved",
+      "beforeSummary": "2025",
+      "afterSummary": "2026",
+      "detail": "TM=None; Deterministic numeric conversion verified (115 \u002B 1911 = 2026)."
+    },
+    {
+      "category": "Numeric",
+      "structuralPath": "/w:document/w:body/w:p[2]",
+      "actionOrKind": "ProseNumeric",
+      "status": "Approved",
+      "beforeSummary": "NT$5.0 billion",
+      "afterSummary": "NT$5.6 billion",
+      "detail": "TM=ApprovedFullParagraphOnly; Deterministic numeric conversion verified (decimal(\u65B0\u53F0\u5E6356\u5104\u5143) * 100000000 = 5600000000)."
+    },
+    {
+      "category": "Numeric",
+      "structuralPath": "/w:document/w:body/w:p[2]",
+      "actionOrKind": "ProseNumeric",
+      "status": "Approved",
+      "beforeSummary": "12.5%",
+      "afterSummary": "2026",
+      "detail": "TM=ApprovedFullParagraphOnly; Deterministic numeric conversion verified (115 \u002B 1911 = 2026)."
+    },
+    {
+      "category": "Numeric",
+      "structuralPath": "/w:document/w:body/w:p[2]",
+      "actionOrKind": "ProseNumeric",
+      "status": "Approved",
+      "beforeSummary": "12.5%",
+      "afterSummary": "13.0%",
+      "detail": "TM=ApprovedFullParagraphOnly; Deterministic numeric conversion verified (exact(13.0%) -\u003E 13.0)."
+    },
+    {
+      "category": "Numeric",
+      "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[2]/w:p[1]",
+      "actionOrKind": "TablePureNumeric",
+      "status": "Unchanged",
+      "beforeSummary": "(1,100)",
+      "afterSummary": "(1,100)",
+      "detail": "TM=NoneNumericTableCell; Value unchanged between old_zh and new_zh; existing target value preserved."
+    },
+    {
+      "category": "Numeric",
+      "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[3]/w:p[1]",
+      "actionOrKind": "TablePureNumeric",
+      "status": "Approved",
+      "beforeSummary": "(1,200)",
+      "afterSummary": "(1,500)",
+      "detail": "TM=NoneNumericTableCell; Deterministic numeric conversion verified (decimal((1,500)) * 1000 = -1500000)."
+    },
+    {
+      "category": "Numeric",
+      "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[2]/w:p[1]",
+      "actionOrKind": "TablePureNumeric",
+      "status": "Unchanged",
+      "beforeSummary": "11,000",
+      "afterSummary": "11,000",
+      "detail": "TM=NoneNumericTableCell; Value unchanged between old_zh and new_zh; existing target value preserved."
+    },
+    {
+      "category": "Numeric",
+      "structuralPath": "/w:document/w:body/w:tbl[1]/w:tr[3]/w:tc[3]/w:p[1]",
+      "actionOrKind": "TablePureNumeric",
+      "status": "Approved",
+      "beforeSummary": "12,345",
+      "afterSummary": "13,456",
+      "detail": "TM=NoneNumericTableCell; Deterministic numeric conversion verified (decimal(13,456) * 1000 = 13456000)."
+    },
+    {
+      "category": "Terminology",
+      "structuralPath": "/w:document/w:body/w:p[1]",
+      "actionOrKind": "OldReport",
+      "status": "ExistingConfirmed",
+      "beforeSummary": "\u5408\u4F75\u71DF\u696D\u6536\u5165",
+      "afterSummary": "consolidated operating revenue",
+      "detail": "114\u5E74\u5EA6\u5408\u4F75\u71DF\u696D\u6536\u5165\u70BA\u65B0\u53F0\u5E6356\u5104\u5143\u3002"
+    },
+    {
+      "category": "Terminology",
+      "structuralPath": "/w:document/w:body/w:p[2]",
+      "actionOrKind": "ClientGlossary",
+      "status": "PendingReview",
+      "beforeSummary": "\u71DF\u696D\u6BDB\u5229\u7387",
+      "afterSummary": "gross profit margin",
+      "detail": "\u71DF\u696D\u6BDB\u5229\u7387\u63D0\u5347\u81F313.0%\u3002"
+    },
+    {
+      "category": "Terminology",
+      "structuralPath": "/w:document/w:body/w:tbl[1]",
+      "actionOrKind": "RegulatoryRef",
+      "status": "ConflictNeedsTranslator",
+      "beforeSummary": "\u6DE8\u640D",
+      "afterSummary": "operating deficit",
+      "detail": "\u6B78\u5C6C\u6BCD\u516C\u53F8\u6DE8\u640D(1,500)\u5343\u5143\u3002"
+    }
+  ],
+  "partHashDiffs": [
+    {
+      "partUri": "/word/document.xml",
+      "sourceSha256": "b5805ed51b6994d619f9736162e93997960f69affa1db030269f1bd091edc0ea",
+      "outputSha256": "51da338d7250fc050f3be23890777b0aa1f46a754489bc8f569a664f178b8824",
+      "changed": true
+    },
+    {
+      "partUri": "/word/numbering.xml",
+      "sourceSha256": "b4c8bf935d25ea95ea66e18da3d9fc5f6a460c52f562cdce676833c71985cf24",
+      "outputSha256": "b4c8bf935d25ea95ea66e18da3d9fc5f6a460c52f562cdce676833c71985cf24",
+      "changed": false
+    },
+    {
+      "partUri": "/word/settings.xml",
+      "sourceSha256": "",
+      "outputSha256": "ab67dfe55e82c1e0da0b7d3677fcd14308c795622a7bc6e234afb7d3b105f3c9",
+      "changed": true
+    },
+    {
+      "partUri": "/word/styles.xml",
+      "sourceSha256": "d057b3aaa2860498471914872aa3fe5c553c2acde3f058869a17fe78880a27bc",
+      "outputSha256": "d057b3aaa2860498471914872aa3fe5c553c2acde3f058869a17fe78880a27bc",
+      "changed": false
+    },
+    {
+      "partUri": "/word/_rels/document.xml.rels",
+      "sourceSha256": "a371fe9bad00dffc5a3c6d697739e6b282e04735a752592190cdd3bcbcf0156b",
+      "outputSha256": "9734616f9ad3bf40e38de1380a54b2955a124140817f6d9cf212baa0918d6ec0",
+      "changed": true
+    },
+    {
+      "partUri": "/[Content_Types].xml",
+      "sourceSha256": "5c9412b4ce6e91ffbecd5aa650989f8d363e22e0506a63a79112f84325aa5271",
+      "outputSha256": "518c81e0f207c8274f326457055ce3154f057bd32e8b6ddd28d7a19aa343adfa",
+      "changed": true
+    },
+    {
+      "partUri": "/_rels/.rels",
+      "sourceSha256": "dfe8ca92b00d3513ff30194bc94c45c589f059886a3fb8055a6c069d39abd478",
+      "outputSha256": "dfe8ca92b00d3513ff30194bc94c45c589f059886a3fb8055a6c069d39abd478",
+      "changed": false
+    }
+  ]
+}

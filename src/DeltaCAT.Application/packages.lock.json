@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "net10.0": {
+      "deltacat.domain": {
+        "type": "Project"
+      }
+    }
+  },
+  "version": 1
+}

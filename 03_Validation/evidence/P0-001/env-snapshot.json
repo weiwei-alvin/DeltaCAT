@@ -1,0 +1,15 @@
+{
+  "blockingReasons": [],
+  "checkedAtUtc": "2026-12-08T16:51:52.5560201+00:00",
+  "dotNetSdkAvailable": true,
+  "dotNetSdkPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404",
+  "dotNetSdkVersion": "10.0.404",
+  "isWindows": true,
+  "osArchitecture": "X64",
+  "osCaption": "Microsoft Windows 10.0.26300",
+  "osVersion": "10.0.26300.0",
+  "status": "Ready",
+  "wordAvailable": true,
+  "wordPath": "C:\\Program Files\\Microsoft Office\\Root\\Office16\\WINWORD.EXE",
+  "wordVersion": "16.0.20625.20174"
+}

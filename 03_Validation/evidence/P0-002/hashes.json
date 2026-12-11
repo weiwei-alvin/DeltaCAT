@@ -1,0 +1,58 @@
+[
+  {
+    "byteSize": 1401,
+    "fixture": "s04/comparison-complex.docx",
+    "invariant": true,
+    "postSha256": "cee7ab367ff0a462ab49298f7ca4ab4d40ec9446d3ef615123a54a7b33108788",
+    "preSha256": "cee7ab367ff0a462ab49298f7ca4ab4d40ec9446d3ef615123a54a7b33108788"
+  },
+  {
+    "byteSize": 1463,
+    "fixture": "s04/comparison-simple.docx",
+    "invariant": true,
+    "postSha256": "0c7935967dd3a3362b080675806edacf1e04c89a6aef3916262202d0133ede35",
+    "preSha256": "0c7935967dd3a3362b080675806edacf1e04c89a6aef3916262202d0133ede35"
+  },
+  {
+    "byteSize": 3505,
+    "fixture": "s08/stories-and-protected.docx",
+    "invariant": true,
+    "postSha256": "c2483c00a2105ad0ae48b64fd98336927a42f234b0aa731d3baca6add2acd136",
+    "preSha256": "c2483c00a2105ad0ae48b64fd98336927a42f234b0aa731d3baca6add2acd136"
+  },
+  {
+    "byteSize": 1330,
+    "fixture": "s09/comparison-contradictory.docx",
+    "invariant": true,
+    "postSha256": "105cbbc2d7aafffdeb261658f534755b5cf54b109a28bafbffec110147f5447e",
+    "preSha256": "105cbbc2d7aafffdeb261658f534755b5cf54b109a28bafbffec110147f5447e"
+  },
+  {
+    "byteSize": 1352,
+    "fixture": "s09/comparison-matching.docx",
+    "invariant": true,
+    "postSha256": "23bb3e655b97671f4da87b2c0c2120ce9336a082ac6fdfe5fb0f740291ec8b54",
+    "preSha256": "23bb3e655b97671f4da87b2c0c2120ce9336a082ac6fdfe5fb0f740291ec8b54"
+  },
+  {
+    "byteSize": 1252,
+    "fixture": "s09/new_zh.docx",
+    "invariant": true,
+    "postSha256": "e13fbbe81ebafc33a3818364446ff855b790bb1f2735ba3e88318c99c08a866d",
+    "preSha256": "e13fbbe81ebafc33a3818364446ff855b790bb1f2735ba3e88318c99c08a866d"
+  },
+  {
+    "byteSize": 1226,
+    "fixture": "s09/old_en.docx",
+    "invariant": true,
+    "postSha256": "c8b218b94aeee80c9de9a2b9d3e4b259454aae2a8918dfdb52428357db9afe9e",
+    "preSha256": "c8b218b94aeee80c9de9a2b9d3e4b259454aae2a8918dfdb52428357db9afe9e"
+  },
+  {
+    "byteSize": 1252,
+    "fixture": "s09/old_zh.docx",
+    "invariant": true,
+    "postSha256": "a3cfbeae6a85e2237c3af15ebc127b56cb02bf3ffb7ed70ae7a062fe74b80c91",
+    "preSha256": "a3cfbeae6a85e2237c3af15ebc127b56cb02bf3ffb7ed70ae7a062fe74b80c91"
+  }
+]

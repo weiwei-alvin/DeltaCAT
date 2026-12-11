@@ -1,0 +1,97 @@
+{
+  "blocks": [
+    {
+      "blockId": "/w:document/w:body/w:p[1]",
+      "blockedRevisions": [],
+      "hasSimpleDeletions": true,
+      "hasSimpleInsertions": true,
+      "kind": "Paragraph",
+      "latestText": "Simple part: new",
+      "originalText": "Simple part: old",
+      "structuralPath": "/w:document/w:body/w:p[1]"
+    },
+    {
+      "blockId": "/w:document/w:body/w:p[2]",
+      "blockedRevisions": [
+        {
+          "description": "Move revision (w:moveFromRangeStart) is unsupported for automatic projection.",
+          "isBlocking": true,
+          "kind": "MoveRevision",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:p[2]/w:moveFromRangeStart"
+        },
+        {
+          "description": "Move revision (w:moveFrom) is unsupported for automatic projection.",
+          "isBlocking": true,
+          "kind": "MoveRevision",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:p[2]/w:moveFrom"
+        }
+      ],
+      "hasSimpleDeletions": false,
+      "hasSimpleInsertions": false,
+      "kind": "Paragraph",
+      "latestText": "",
+      "originalText": "",
+      "structuralPath": "/w:document/w:body/w:p[2]"
+    },
+    {
+      "blockId": "/w:document/w:body/w:p[3]",
+      "blockedRevisions": [
+        {
+          "description": "Unsupported revision element (w:pPrChange) blocked rather than silently accepted.",
+          "isBlocking": true,
+          "kind": "FormattingRevision",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:p[3]/w:pPrChange"
+        },
+        {
+          "description": "Unsupported revision element (w:rPrChange) blocked rather than silently accepted.",
+          "isBlocking": true,
+          "kind": "FormattingRevision",
+          "partUri": "/word/document.xml",
+          "structuralPath": "/w:document/w:body/w:p[3]/w:rPrChange"
+        }
+      ],
+      "hasSimpleDeletions": false,
+      "hasSimpleInsertions": false,
+      "kind": "Paragraph",
+      "latestText": "Formatted change",
+      "originalText": "Formatted change",
+      "structuralPath": "/w:document/w:body/w:p[3]"
+    }
+  ],
+  "filePath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s04\\comparison-complex.docx",
+  "fileSha256": "cee7ab367ff0a462ab49298f7ca4ab4d40ec9446d3ef615123a54a7b33108788",
+  "hasBlockingRevisions": true,
+  "unsupportedRevisions": [
+    {
+      "description": "Move revision (w:moveFromRangeStart) is unsupported for automatic projection.",
+      "isBlocking": true,
+      "kind": "MoveRevision",
+      "partUri": "/word/document.xml",
+      "structuralPath": "/w:document/w:body/w:p[2]/w:moveFromRangeStart"
+    },
+    {
+      "description": "Move revision (w:moveFrom) is unsupported for automatic projection.",
+      "isBlocking": true,
+      "kind": "MoveRevision",
+      "partUri": "/word/document.xml",
+      "structuralPath": "/w:document/w:body/w:p[2]/w:moveFrom"
+    },
+    {
+      "description": "Unsupported revision element (w:pPrChange) blocked rather than silently accepted.",
+      "isBlocking": true,
+      "kind": "FormattingRevision",
+      "partUri": "/word/document.xml",
+      "structuralPath": "/w:document/w:body/w:p[3]/w:pPrChange"
+    },
+    {
+      "description": "Unsupported revision element (w:rPrChange) blocked rather than silently accepted.",
+      "isBlocking": true,
+      "kind": "FormattingRevision",
+      "partUri": "/word/document.xml",
+      "structuralPath": "/w:document/w:body/w:p[3]/w:rPrChange"
+    }
+  ]
+}

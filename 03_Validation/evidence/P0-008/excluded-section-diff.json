@@ -1,0 +1,262 @@
+{
+  "approvedModifiedBlockAfter": {
+    "contextHash": "c3de8c40d16852e1c690b7427f93d23b2b7e2df2849051aad73465dc1f430b06",
+    "gridSpan": null,
+    "id": "/w:document/w:body/w:p[5]#edd8695a",
+    "kind": "Paragraph",
+    "ordinal": 5,
+    "partUri": "/word/document.xml",
+    "runSpans": [
+      {
+        "colorHex": "FF0000",
+        "endUtf16": 69,
+        "formatHash": "87dc59218aaea7aad50e8a3b99bfb6a6fc78a3517d57a876de52825d0836e40a",
+        "isBold": false,
+        "isItalic": false,
+        "protectedBoundary": null,
+        "startUtf16": 0,
+        "xmlPath": "/w:document/w:body/w:p[5]/w:r[1]"
+      }
+    ],
+    "structuralPath": "/w:document/w:body/w:p[5]",
+    "styleId": null,
+    "tableColumnIndex": null,
+    "tableRowIndex": null,
+    "text": "2025 operating revenue was NT$5.6 billion, up 12% from 2024 baseline.",
+    "textHash": "edd8695af42c28d7e6a5900eaa00338a295649a64983d5981a9c133d02c2f5a7",
+    "verticalMerge": null
+  },
+  "approvedModifiedBlockBefore": {
+    "contextHash": "c3de8c40d16852e1c690b7427f93d23b2b7e2df2849051aad73465dc1f430b06",
+    "gridSpan": null,
+    "id": "/w:document/w:body/w:p[5]#e5a68dcf",
+    "kind": "Paragraph",
+    "ordinal": 5,
+    "partUri": "/word/document.xml",
+    "runSpans": [
+      {
+        "colorHex": null,
+        "endUtf16": 60,
+        "formatHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "isBold": false,
+        "isItalic": false,
+        "protectedBoundary": null,
+        "startUtf16": 0,
+        "xmlPath": "/w:document/w:body/w:p[5]/w:r[1]"
+      }
+    ],
+    "structuralPath": "/w:document/w:body/w:p[5]",
+    "styleId": null,
+    "tableColumnIndex": null,
+    "tableRowIndex": null,
+    "text": "2024 operating revenue was NT$5.0 billion, up 10% from 2023.",
+    "textHash": "e5a68dcf0967c84952c424c3bd066b0067544f3c669948af9699c352869b7b0a",
+    "verticalMerge": null
+  },
+  "excludedCandidateInReport": [
+    {
+      "alignmentMethod": "SectionExclusionRule",
+      "blockReason": "None",
+      "canAutoEmitPatch": false,
+      "confidence": 1,
+      "diffId": "027d7f39-a537-42d2-aef6-39ac5029a85e",
+      "kind": "Excluded",
+      "newZhBlocks": [
+        {
+          "contextHash": "05ace37f95e4d34ce873ba87e6480528932b7c856a987375a50296af455d2bf2",
+          "headingPath": "壹、致股東會報告書",
+          "ordinal": 1,
+          "structuralPath": "/w:document/w:body/w:p[1]",
+          "styleId": "Heading1",
+          "text": "壹、致股東會報告書",
+          "textHash": "642654aa8804b778d9929f32e900ed911817bcb7cf4a878456ac48e60f4c4395"
+        }
+      ],
+      "oldEnBlocks": [
+        {
+          "contextHash": "9ac6c784859a7e5eeed1b5095f168a253c0b37e68616284c7da947596af7db38",
+          "headingPath": "I. Letter to Shareholders",
+          "ordinal": 1,
+          "structuralPath": "/w:document/w:body/w:p[1]",
+          "styleId": "Heading1",
+          "text": "I. Letter to Shareholders",
+          "textHash": "ea7adefab061b10975e1c2694cf10765c5e1a043aa8ed73e896191fc13dfa51d"
+        }
+      ],
+      "oldZhBlocks": [
+        {
+          "contextHash": "05eb86409b27ef6c787df28635f54a48709d67467e3bf4ad58a5b58fc0d4a73b",
+          "headingPath": "壹、致股東會報告書",
+          "ordinal": 1,
+          "structuralPath": "/w:document/w:body/w:p[1]",
+          "styleId": "Heading1",
+          "text": "壹、致股東會報告書",
+          "textHash": "642654aa8804b778d9929f32e900ed911817bcb7cf4a878456ac48e60f4c4395"
+        }
+      ],
+      "proposedPatchLocator": null,
+      "reason": "Block belongs to an excluded section (AC06); zero patches permitted.",
+      "status": "Excluded"
+    },
+    {
+      "alignmentMethod": "SectionExclusionRule",
+      "blockReason": "None",
+      "canAutoEmitPatch": false,
+      "confidence": 1,
+      "diffId": "183cb931-a898-496f-9660-0214762d2717",
+      "kind": "Excluded",
+      "newZhBlocks": [
+        {
+          "contextHash": "6a4441e6629884ee662201e49c1cca9fbd75f4f23c49f3b8a5e1f1f98a3c9489",
+          "headingPath": "壹、致股東會報告書",
+          "ordinal": 2,
+          "structuralPath": "/w:document/w:body/w:p[2]",
+          "styleId": null,
+          "text": "本公司114年度營運大幅成長，新增致詞段落。",
+          "textHash": "757233f31058d3158b6cf94cbd0d4ae881da14221a0b5dd98c0b84a2320aceee"
+        }
+      ],
+      "oldEnBlocks": [
+        {
+          "contextHash": "aca8099e1bf40ff331d99fd82563caf2a79349a685edb9d305fb505a79e59127",
+          "headingPath": "I. Letter to Shareholders",
+          "ordinal": 2,
+          "structuralPath": "/w:document/w:body/w:p[2]",
+          "styleId": null,
+          "text": "In 2024, the Company achieved steady operational growth.",
+          "textHash": "b0a962aaa5c9219e663af03783a24456bd90d767b9eb918e5c07b1605997239d"
+        }
+      ],
+      "oldZhBlocks": [
+        {
+          "contextHash": "6a4441e6629884ee662201e49c1cca9fbd75f4f23c49f3b8a5e1f1f98a3c9489",
+          "headingPath": "壹、致股東會報告書",
+          "ordinal": 2,
+          "structuralPath": "/w:document/w:body/w:p[2]",
+          "styleId": null,
+          "text": "本公司113年度營運穩健成長。",
+          "textHash": "69e107b988ff909c6108c23366464bcae3003d14fbb1b8057c240bcbe8676efe"
+        }
+      ],
+      "proposedPatchLocator": null,
+      "reason": "Block belongs to an excluded section (AC06); zero patches permitted.",
+      "status": "Excluded"
+    }
+  ],
+  "excludedSectionAfter": [
+    {
+      "contextHash": "9ac6c784859a7e5eeed1b5095f168a253c0b37e68616284c7da947596af7db38",
+      "gridSpan": null,
+      "id": "/w:document/w:body/w:p[1]#ea7adefa",
+      "kind": "Paragraph",
+      "ordinal": 1,
+      "partUri": "/word/document.xml",
+      "runSpans": [
+        {
+          "colorHex": null,
+          "endUtf16": 25,
+          "formatHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "isBold": false,
+          "isItalic": false,
+          "protectedBoundary": null,
+          "startUtf16": 0,
+          "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+        }
+      ],
+      "structuralPath": "/w:document/w:body/w:p[1]",
+      "styleId": "Heading1",
+      "tableColumnIndex": null,
+      "tableRowIndex": null,
+      "text": "I. Letter to Shareholders",
+      "textHash": "ea7adefab061b10975e1c2694cf10765c5e1a043aa8ed73e896191fc13dfa51d",
+      "verticalMerge": null
+    },
+    {
+      "contextHash": "aca8099e1bf40ff331d99fd82563caf2a79349a685edb9d305fb505a79e59127",
+      "gridSpan": null,
+      "id": "/w:document/w:body/w:p[2]#b0a962aa",
+      "kind": "Paragraph",
+      "ordinal": 2,
+      "partUri": "/word/document.xml",
+      "runSpans": [
+        {
+          "colorHex": null,
+          "endUtf16": 56,
+          "formatHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "isBold": false,
+          "isItalic": false,
+          "protectedBoundary": null,
+          "startUtf16": 0,
+          "xmlPath": "/w:document/w:body/w:p[2]/w:r[1]"
+        }
+      ],
+      "structuralPath": "/w:document/w:body/w:p[2]",
+      "styleId": null,
+      "tableColumnIndex": null,
+      "tableRowIndex": null,
+      "text": "In 2024, the Company achieved steady operational growth.",
+      "textHash": "b0a962aaa5c9219e663af03783a24456bd90d767b9eb918e5c07b1605997239d",
+      "verticalMerge": null
+    }
+  ],
+  "excludedSectionBefore": [
+    {
+      "contextHash": "9ac6c784859a7e5eeed1b5095f168a253c0b37e68616284c7da947596af7db38",
+      "gridSpan": null,
+      "id": "/w:document/w:body/w:p[1]#ea7adefa",
+      "kind": "Paragraph",
+      "ordinal": 1,
+      "partUri": "/word/document.xml",
+      "runSpans": [
+        {
+          "colorHex": null,
+          "endUtf16": 25,
+          "formatHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "isBold": false,
+          "isItalic": false,
+          "protectedBoundary": null,
+          "startUtf16": 0,
+          "xmlPath": "/w:document/w:body/w:p[1]/w:r[1]"
+        }
+      ],
+      "structuralPath": "/w:document/w:body/w:p[1]",
+      "styleId": "Heading1",
+      "tableColumnIndex": null,
+      "tableRowIndex": null,
+      "text": "I. Letter to Shareholders",
+      "textHash": "ea7adefab061b10975e1c2694cf10765c5e1a043aa8ed73e896191fc13dfa51d",
+      "verticalMerge": null
+    },
+    {
+      "contextHash": "aca8099e1bf40ff331d99fd82563caf2a79349a685edb9d305fb505a79e59127",
+      "gridSpan": null,
+      "id": "/w:document/w:body/w:p[2]#b0a962aa",
+      "kind": "Paragraph",
+      "ordinal": 2,
+      "partUri": "/word/document.xml",
+      "runSpans": [
+        {
+          "colorHex": null,
+          "endUtf16": 56,
+          "formatHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "isBold": false,
+          "isItalic": false,
+          "protectedBoundary": null,
+          "startUtf16": 0,
+          "xmlPath": "/w:document/w:body/w:p[2]/w:r[1]"
+        }
+      ],
+      "structuralPath": "/w:document/w:body/w:p[2]",
+      "styleId": null,
+      "tableColumnIndex": null,
+      "tableRowIndex": null,
+      "text": "In 2024, the Company achieved steady operational growth.",
+      "textHash": "b0a962aaa5c9219e663af03783a24456bd90d767b9eb918e5c07b1605997239d",
+      "verticalMerge": null
+    }
+  ],
+  "excludedSectionIdentical": true,
+  "inspectAfterExitCode": 0,
+  "inspectBeforeExitCode": 0,
+  "patchRedlineExitCode": 0
+}

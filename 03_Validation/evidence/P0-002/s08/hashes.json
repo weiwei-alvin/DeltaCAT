@@ -1,0 +1,43 @@
+{
+  "inputPath": "D:\\Workplace\\01_Projects\\DeltaCat\\DeltaCAT\\tests\\fixtures\\synthetic\\s08\\stories-and-protected.docx",
+  "parts": [
+    {
+      "partUri": "/word/comments.xml",
+      "uncompressedSha256": "29d78b8ac8f33d9d2580dd522bf54140526124398c3811bc4b807a0b01732200",
+      "uncompressedSize": 279
+    },
+    {
+      "partUri": "/word/document.xml",
+      "uncompressedSha256": "0054d3f4363a4686d1bb30032bac6c08be8c0ef4321467e4ae8d8f0b6693bb29",
+      "uncompressedSize": 1583
+    },
+    {
+      "partUri": "/word/endnotes.xml",
+      "uncompressedSha256": "46492e3e0e98fc730802686d34d4751b2ea3d724053f28eca630a59b06072562",
+      "uncompressedSize": 227
+    },
+    {
+      "partUri": "/word/footer1.xml",
+      "uncompressedSha256": "77d77a0e76feef1760bc3fc03281e55b2d069ca5c38126749fd40757fb4a82f8",
+      "uncompressedSize": 188
+    },
+    {
+      "partUri": "/word/footnotes.xml",
+      "uncompressedSha256": "63d5050cc3890f27d23a91ee13fa142ad4a46a60d7dc293d4bc8dedfc866f252",
+      "uncompressedSize": 232
+    },
+    {
+      "partUri": "/word/header1.xml",
+      "uncompressedSha256": "32dd6e7f7f371bb8476002c13997667f2811b8d34d9ac1d2f0d09dc2f859df39",
+      "uncompressedSize": 188
+    },
+    {
+      "partUri": "/word/settings.xml",
+      "uncompressedSha256": "bae9f4eaf20c132cfc1b2d21e46e0d694effed26c0cc114cdca86233ca696f7e",
+      "uncompressedSize": 212
+    }
+  ],
+  "postSha256": "c2483c00a2105ad0ae48b64fd98336927a42f234b0aa731d3baca6add2acd136",
+  "preSha256": "c2483c00a2105ad0ae48b64fd98336927a42f234b0aa731d3baca6add2acd136",
+  "sha256Invariant": true
+}

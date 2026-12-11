@@ -1,0 +1,38 @@
+[
+  {
+    "changed": true,
+    "outputSha256": "7ece345c6f480050ff8fcd555777883c08e1a784d78f66c4157082b8fd10b4d5",
+    "partUri": "/word/document.xml",
+    "sourceSha256": "b75131289ce7362d04fa5eb70f16e6fb04fb1acaff2238532bb93b4cd0e59a79"
+  },
+  {
+    "changed": false,
+    "outputSha256": "d1242bed7f8b92a48975ccf3939a506bd5731bd3b384cc34241be00dba4d4d90",
+    "partUri": "/word/header1.xml",
+    "sourceSha256": "d1242bed7f8b92a48975ccf3939a506bd5731bd3b384cc34241be00dba4d4d90"
+  },
+  {
+    "changed": false,
+    "outputSha256": "0b69bf0118c99383d291ab04e2a7af156ec8ea334a1372ac16f772aa3c58360c",
+    "partUri": "/word/styles.xml",
+    "sourceSha256": "0b69bf0118c99383d291ab04e2a7af156ec8ea334a1372ac16f772aa3c58360c"
+  },
+  {
+    "changed": false,
+    "outputSha256": "1e778584636333cf4ddf15d39ec3ed2456b96f86800d70b3b8984334323ba565",
+    "partUri": "/word/_rels/document.xml.rels",
+    "sourceSha256": "1e778584636333cf4ddf15d39ec3ed2456b96f86800d70b3b8984334323ba565"
+  },
+  {
+    "changed": false,
+    "outputSha256": "05c220edb903e5da02b31e071cae9464e9c7ec2540c0e992e10615aef510e12b",
+    "partUri": "/[Content_Types].xml",
+    "sourceSha256": "05c220edb903e5da02b31e071cae9464e9c7ec2540c0e992e10615aef510e12b"
+  },
+  {
+    "changed": false,
+    "outputSha256": "dfe8ca92b00d3513ff30194bc94c45c589f059886a3fb8055a6c069d39abd478",
+    "partUri": "/_rels/.rels",
+    "sourceSha256": "dfe8ca92b00d3513ff30194bc94c45c589f059886a3fb8055a6c069d39abd478"
+  }
+]
