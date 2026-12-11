@@ -1,0 +1,2 @@
+# Claude Code instructions
+Use AGENTS.md as canonical policy; read it first. Follow README and P0/README order. Before implementation inspect the current repo and report actual prerequisites. Prefer CLI spikes and deterministic tests; avoid speculative UI or new providers. When acting as reviewer, independently rerun tests and check original hashes, revision semantics and evidence; report PASS/FAIL/BLOCKED per AC, not generic approval.

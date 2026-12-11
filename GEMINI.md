@@ -1,0 +1,2 @@
+# Gemini instructions
+Read AGENTS.md first; apply the same constraints and acceptance gates. Research official SDK/Word documentation when needed, record version/date/links and distinguish proposal from observed test. Never upload real annual reports without explicit consent. If running Linux, produce structural evidence only and mark Windows Word verification BLOCKED. Do not replace tested behavior with an unverified design.

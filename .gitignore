@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+private/
+vault/
+evidence/private/
+*.docx
+!tests/fixtures/synthetic/**/*.docx
+*.db
+*.db-*
+.env
+*.user

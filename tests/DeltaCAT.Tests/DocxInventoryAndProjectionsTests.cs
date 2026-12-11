@@ -1,0 +1,159 @@
+using DeltaCAT.Application;
+using DeltaCAT.Domain;
+using DeltaCAT.FixtureGenerator;
+using DeltaCAT.Infrastructure;
+
+namespace DeltaCAT.Tests;
+
+public sealed class DocxInventoryAndProjectionsTests : IDisposable
+{
+    private readonly string _rootDir;
+    private readonly string _s04Dir;
+    private readonly string _s08Dir;
+    private readonly string _s10Dir;
+    private readonly Sha256FileHasher _hasher = new();
+    private readonly DocxSafetyInspector _safety = new();
+
+    public DocxInventoryAndProjectionsTests()
+    {
+        _rootDir = Path.Combine(Path.GetTempPath(), "deltacat-p0-002-tests-" + Guid.NewGuid().ToString("N"));
+        _s04Dir = Path.Combine(_rootDir, "s04");
+        _s08Dir = Path.Combine(_rootDir, "s08");
+        _s10Dir = Path.Combine(_rootDir, "s10");
+        SyntheticFixtureGenerator.GenerateS04Fixtures(_s04Dir);
+        SyntheticFixtureGenerator.GenerateS08Fixtures(_s08Dir);
+        SyntheticFixtureGenerator.GenerateS10Fixtures(_s10Dir);
+    }
+
+    public void Dispose()
+    {
+        if (Directory.Exists(_rootDir))
+        {
+            Directory.Delete(_rootDir, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void S04_SimpleComparison_ProducesExpectedOriginalAndLatestProjections_WithoutMutatingInput()
+    {
+        string path = Path.Combine(_s04Dir, "comparison-simple.docx");
+        FileIntegritySnapshot before = _hasher.CaptureSnapshot(path);
+
+        var projector = new OpenXmlRevisionProjector(_safety, _hasher);
+        RevisionProjectionResult projection = projector.ProjectRevisions(path);
+
+        FileIntegritySnapshot after = _hasher.CaptureSnapshot(path);
+        Assert.Equal(before.Sha256, after.Sha256);
+        Assert.Equal(before.LastWriteTimeUtc, after.LastWriteTimeUtc);
+
+        Assert.False(projection.HasBlockingRevisions);
+        Assert.Empty(projection.UnsupportedRevisions);
+        Assert.Equal(4, projection.Blocks.Count);
+
+        Assert.Equal("Baseline paragraph unchanged.", projection.Blocks[0].OriginalText);
+        Assert.Equal("Baseline paragraph unchanged.", projection.Blocks[0].LatestText);
+
+        Assert.Equal("Revenue 100 million.", projection.Blocks[1].OriginalText);
+        Assert.Equal("Revenue 120 million.", projection.Blocks[1].LatestText);
+        Assert.True(projection.Blocks[1].HasSimpleDeletions);
+        Assert.True(projection.Blocks[1].HasSimpleInsertions);
+
+        Assert.Equal("Metric", projection.Blocks[2].OriginalText);
+        Assert.Equal("Metric", projection.Blocks[2].LatestText);
+
+        Assert.Equal("2024", projection.Blocks[3].OriginalText);
+        Assert.Equal("2025", projection.Blocks[3].LatestText);
+    }
+
+    [Fact]
+    public void S04_ComplexComparison_FlagsMoveAndFormattingRevisionsAsBlocked()
+    {
+        string path = Path.Combine(_s04Dir, "comparison-complex.docx");
+        FileIntegritySnapshot before = _hasher.CaptureSnapshot(path);
+
+        var projector = new OpenXmlRevisionProjector(_safety, _hasher);
+        RevisionProjectionResult projection = projector.ProjectRevisions(path);
+
+        FileIntegritySnapshot after = _hasher.CaptureSnapshot(path);
+        Assert.Equal(before.Sha256, after.Sha256);
+        Assert.Equal(before.LastWriteTimeUtc, after.LastWriteTimeUtc);
+
+        Assert.True(projection.HasBlockingRevisions);
+        Assert.Contains(projection.UnsupportedRevisions, u => u.Kind == UnsupportedBoundaryKind.MoveRevision && u.IsBlocking);
+        Assert.Contains(projection.UnsupportedRevisions, u => u.Kind == UnsupportedBoundaryKind.FormattingRevision && u.IsBlocking);
+
+        Assert.Equal("Simple part: old", projection.Blocks[0].OriginalText);
+        Assert.Equal("Simple part: new", projection.Blocks[0].LatestText);
+    }
+
+    [Fact]
+    public void S08_StoriesAndProtected_EnumeratesAllPartsHashesAndUnsupportedBoundaries()
+    {
+        string path = Path.Combine(_s08Dir, "stories-and-protected.docx");
+        FileIntegritySnapshot before = _hasher.CaptureSnapshot(path);
+
+        var reader = new OpenXmlDocxInventoryReader(_safety, _hasher);
+        DocxStructureInventory inventory = reader.ReadInventory(path);
+
+        FileIntegritySnapshot after = _hasher.CaptureSnapshot(path);
+        Assert.Equal(before.Sha256, after.Sha256);
+        Assert.Equal(before.LastWriteTimeUtc, after.LastWriteTimeUtc);
+
+        Assert.Contains(inventory.Parts, p => p.PartUri == "/word/document.xml" && p.IsSupportedMainStory);
+        Assert.Contains(inventory.Parts, p => p.PartUri == "/word/header1.xml" && !p.IsSupportedMainStory);
+        Assert.Contains(inventory.Parts, p => p.PartUri == "/word/footer1.xml" && !p.IsSupportedMainStory);
+        Assert.Contains(inventory.Parts, p => p.PartUri == "/word/footnotes.xml" && !p.IsSupportedMainStory);
+        Assert.Contains(inventory.Parts, p => p.PartUri == "/word/endnotes.xml" && !p.IsSupportedMainStory);
+        Assert.Contains(inventory.Parts, p => p.PartUri == "/word/comments.xml" && !p.IsSupportedMainStory);
+        Assert.Contains(inventory.Parts, p => p.PartUri == "/word/settings.xml" && !p.IsSupportedMainStory);
+        Assert.All(inventory.Parts, p => Assert.Equal(64, p.UncompressedSha256.Length));
+
+        Assert.NotEmpty(inventory.MainBodyBlocks);
+        Assert.All(inventory.MainBodyBlocks, b =>
+        {
+            Assert.False(string.IsNullOrWhiteSpace(b.TextHash));
+            Assert.False(string.IsNullOrWhiteSpace(b.ContextHash));
+        });
+
+        UnsupportedBoundaryKind[] expectedKinds =
+        [
+            UnsupportedBoundaryKind.Header,
+            UnsupportedBoundaryKind.Footer,
+            UnsupportedBoundaryKind.Footnotes,
+            UnsupportedBoundaryKind.Endnotes,
+            UnsupportedBoundaryKind.Comments,
+            UnsupportedBoundaryKind.TextBox,
+            UnsupportedBoundaryKind.Field,
+            UnsupportedBoundaryKind.FloatingObject,
+            UnsupportedBoundaryKind.ContentControl,
+            UnsupportedBoundaryKind.DocumentProtection
+        ];
+
+        foreach (UnsupportedBoundaryKind kind in expectedKinds)
+        {
+            Assert.Contains(inventory.UnsupportedBoundaries, b => b.Kind == kind);
+        }
+    }
+
+    [Fact]
+    public void InspectDocxUseCase_RejectsUnsafeDocx_AndPreservesInputHash()
+    {
+        string unsafePath = Path.Combine(_s10Dir, "zip-slip.docx");
+        FileIntegritySnapshot before = _hasher.CaptureSnapshot(unsafePath);
+
+        var useCase = new InspectDocxUseCase(
+            _hasher,
+            _safety,
+            new OpenXmlDocxInventoryReader(_safety, _hasher),
+            new OpenXmlRevisionProjector(_safety, _hasher));
+
+        DocxInspectionOutcome outcome = useCase.Execute(unsafePath);
+
+        FileIntegritySnapshot after = _hasher.CaptureSnapshot(unsafePath);
+        Assert.False(outcome.Succeeded);
+        Assert.Equal("BLOCKED", outcome.Status);
+        Assert.Contains(BlockReason.ZipSlipPathTraversal, outcome.BlockReasons);
+        Assert.Equal(before.Sha256, after.Sha256);
+        Assert.Equal(before.LastWriteTimeUtc, after.LastWriteTimeUtc);
+    }
+}

@@ -1,0 +1,2 @@
+# Fake TM Sink Log (Entries=1)
+[2026-12-09T08:57:55.9011176+00:00] case=n06 route=ApprovedFullParagraphOnly path=/w:document/w:body/w:p[1] approved=True qa=True zh="115年度合併營業收入為新台幣56億元，較去年成長。" en="In 2026, consolidated operating revenue was NT$5.6 billion, growing year-over-year."

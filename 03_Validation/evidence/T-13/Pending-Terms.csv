@@ -1,0 +1,6 @@
+﻿中文,建議英文,舊譯證據位置,上下文,狀態,法規參考版本,法規日期,是否官方譯文
+營業收入,Operating Revenue,/w:document/w:body/w:p[5],2024 operating revenue was NT$5.0 billion.,ExistingConfirmed,,,false
+公司治理評鑑,Corporate Governance Evaluation,/w:document/w:body/w:p[12],依金管會公司治理評鑑指標揭露治理成效。,ConflictNeedsTranslator,2025-12-01 Amendment,2025-12-01,false
+永續發展目標,Sustainability Goals,/w:document/w:body/w:p[10],永續發展目標整合為減碳與節水雙軌推動。,PendingReview,,,false
+供應鏈韌性,Supply Chain Resilience,/w:document/w:body/w:p[12],新增風險揭露段落：說明供應鏈韌性。,PendingReview,,,false
+'+調整後EBITDA,'=Adjusted EBITDA,/w:document/w:body/w:tbl[1]/w:tr[2]/w:tc[1],'-Summary table formula neutralization verification,PendingReview,,,false

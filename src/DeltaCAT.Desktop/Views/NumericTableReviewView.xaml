@@ -1,0 +1,288 @@
+<UserControl x:Class="DeltaCAT.Desktop.Views.NumericTableReviewView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             Background="#F7F8FA"
+             FontFamily="Segoe UI Variable Text, Microsoft JhengHei UI, Segoe UI">
+
+    <UserControl.Resources>
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#E2E8F0" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="12" />
+        </Style>
+
+        <Style x:Key="HeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#0F172A" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="385" />
+            <ColumnDefinition Width="12" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left: Numeric & Table Review Queue -->
+        <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,8">
+                    <TextBlock DockPanel.Dock="Left" Text="Numeric &amp; Table Queue" Style="{StaticResource HeaderStyle}" VerticalAlignment="Center" />
+                    <Button DockPanel.Dock="Right"
+                            Content="Approve All Exact"
+                            Command="{Binding ApproveAllExactCommand}"
+                            Padding="10,5"
+                            FontSize="11.5"
+                            FontWeight="SemiBold"
+                            Background="#EFF6FF"
+                            BorderBrush="#93C5FD"
+                            Foreground="#1D4ED8"
+                            AutomationProperties.Name="Approve All Exact Numeric Items" />
+                </DockPanel>
+
+                <!-- Optional Case Switcher -->
+                <DockPanel Grid.Row="1" Margin="0,0,0,8" LastChildFill="True">
+                    <TextBlock DockPanel.Dock="Left" Text="Case:" FontSize="11.5" FontWeight="SemiBold" Foreground="#475569" VerticalAlignment="Center" Margin="0,0,6,0" />
+                    <ComboBox ItemsSource="{Binding AvailableCaseIds}"
+                              SelectedItem="{Binding SelectedCaseId}"
+                              FontSize="11.5"
+                              Padding="6,3"
+                              AutomationProperties.Name="Numeric Case Selector" />
+                </DockPanel>
+
+                <ListBox Grid.Row="2"
+                         ItemsSource="{Binding ReviewItems}"
+                         SelectedItem="{Binding SelectedItem}"
+                         BorderThickness="0"
+                         HorizontalContentAlignment="Stretch"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         AutomationProperties.Name="Numeric Table Review Queue List">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="9" Margin="0,0,0,7">
+                                <StackPanel>
+                                    <DockPanel LastChildFill="False">
+                                        <Border DockPanel.Dock="Left" Background="#E2E8F0" CornerRadius="6" Padding="6,2">
+                                            <TextBlock Text="{Binding KindBadge}" FontSize="10.5" FontWeight="SemiBold" Foreground="#1E293B" />
+                                        </Border>
+                                        <Border DockPanel.Dock="Right" CornerRadius="8" Padding="7,2" BorderThickness="1">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Background" Value="#F1F5F9" />
+                                                    <Setter Property="BorderBrush" Value="#CBD5E1" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding DispositionBadge}" Value="Approved">
+                                                            <Setter Property="Background" Value="#DCFCE7" />
+                                                            <Setter Property="BorderBrush" Value="#86EFAC" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding DispositionBadge}" Value="Applied">
+                                                            <Setter Property="Background" Value="#DBEAFE" />
+                                                            <Setter Property="BorderBrush" Value="#93C5FD" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding DispositionBadge}" Value="NeedsManualConfirmation">
+                                                            <Setter Property="Background" Value="#FEF3C7" />
+                                                            <Setter Property="BorderBrush" Value="#FCD34D" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding DispositionBadge}" Value="Reopened">
+                                                            <Setter Property="Background" Value="#FEF3C7" />
+                                                            <Setter Property="BorderBrush" Value="#F59E0B" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding DispositionBadge}" Value="StaleInvalidated">
+                                                            <Setter Property="Background" Value="#FEE2E2" />
+                                                            <Setter Property="BorderBrush" Value="#FCA5A5" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding DispositionBadge}" Value="Blocked">
+                                                            <Setter Property="Background" Value="#FEE2E2" />
+                                                            <Setter Property="BorderBrush" Value="#FCA5A5" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding DispositionBadge}" Value="Unchanged">
+                                                            <Setter Property="Background" Value="#F1F5F9" />
+                                                            <Setter Property="BorderBrush" Value="#94A3B8" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <TextBlock Text="{Binding DispositionBadge}" FontSize="10.5" FontWeight="Bold" Foreground="#0F172A" />
+                                        </Border>
+                                    </DockPanel>
+                                    <TextBlock Text="{Binding TablePositionSummary}" FontFamily="Consolas" FontSize="10.5" Foreground="#64748B" Margin="0,4,0,0" />
+                                    <TextBlock Text="{Binding RowLabelDisplay, StringFormat='Row: {0}'}" FontSize="11.5" FontWeight="SemiBold" Foreground="#0F172A" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                                    <TextBlock Text="{Binding ColumnHeadersDisplay, StringFormat='Col: {0}'}" FontSize="11" Foreground="#475569" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding ValueTransitionSummary}" FontSize="12" FontWeight="SemiBold" Foreground="#1D4ED8" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding TmRouteDisplay}" FontSize="10.5" Foreground="#0F766E" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <!-- TM Isolation Badge -->
+                <Border Grid.Row="3" Background="#ECFDF5" BorderBrush="#A7F3D0" BorderThickness="1" CornerRadius="8" Padding="8" Margin="0,8,0,0">
+                    <TextBlock Text="{Binding TmIsolationSummary}" FontSize="11" FontWeight="SemiBold" Foreground="#065F46" TextWrapping="Wrap" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Right: Table Context, NIE Evidence, Manual Gate, Previews, Apply & Independent Post-Update QA -->
+        <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Header + Action Buttons -->
+                <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,8">
+                    <TextBlock DockPanel.Dock="Left" Text="Table Header, Merge Span &amp; NIE Classification Evidence" Style="{StaticResource HeaderStyle}" VerticalAlignment="Center" />
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button Content="Simulate Drift" Command="{Binding SimulateStaleCommand}" Padding="9,5" FontSize="11.5" FontWeight="SemiBold" Background="#FEF2F2" BorderBrush="#FCA5A5" Foreground="#991B1B" Margin="0,0,6,0" />
+                        <Button Content="Reopen &amp; Void" Command="{Binding ReopenSelectedCommand}" Padding="9,5" FontSize="11.5" FontWeight="SemiBold" Background="#F1F5F9" BorderBrush="#CBD5E1" Margin="0,0,6,0" />
+                        <Button Content="Confirm &amp; Approve" Command="{Binding ConfirmSelectedCommand}" Padding="11,5" FontSize="11.5" FontWeight="SemiBold" Background="#1D4ED8" BorderBrush="#1E40AF" Foreground="#FFFFFF" />
+                    </StackPanel>
+                </DockPanel>
+
+                <!-- Table Structure & NIE Evidence -->
+                <Grid Grid.Row="1" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.2*" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="9">
+                        <StackPanel>
+                            <TextBlock Text="Table Structural Context &amp; Semantic Classification" FontSize="11.5" FontWeight="SemiBold" Foreground="#334155" Margin="0,0,0,4" />
+                            <TextBlock Text="{Binding SelectedItem.RowLabelDisplay, StringFormat='Row Label: {0}'}" FontSize="11.5" Foreground="#0F172A" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding SelectedItem.ColumnHeadersDisplay, StringFormat='Column Headers: {0}'}" FontSize="11.5" Foreground="#0F172A" TextWrapping="Wrap" Margin="0,2,0,0" />
+                            <TextBlock Text="{Binding SelectedItem.MergeSpanDisplay, StringFormat='Merge Span: {0}'}" FontSize="11.5" Foreground="#1E40AF" TextWrapping="Wrap" Margin="0,2,0,0" />
+                            <TextBlock Text="{Binding SelectedItem.SemanticSummary}" FontSize="11" Foreground="#475569" TextWrapping="Wrap" Margin="0,3,0,0" />
+                            <TextBlock Text="{Binding SelectedItem.TransformationFormula, StringFormat='Formula: {0}'}" FontFamily="Consolas" FontSize="11" Foreground="#334155" TextWrapping="Wrap" Margin="0,2,0,0" />
+                            <TextBlock Text="{Binding SelectedItem.Reason, StringFormat='Policy Gate: {0}'}" FontSize="11" FontWeight="SemiBold" Foreground="#9A3412" TextWrapping="Wrap" Margin="0,3,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="9">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="NIE Evidence &amp; TM Isolation" FontSize="11.5" FontWeight="SemiBold" Foreground="#334155" Margin="0,0,0,3" />
+                            <TextBlock DockPanel.Dock="Bottom" Text="{Binding SelectedItem.TmRouteDisplay, StringFormat='TM Route: {0}'}" FontSize="11" FontWeight="SemiBold" Foreground="#0F766E" TextWrapping="Wrap" Margin="0,4,0,0" />
+                            <ListBox ItemsSource="{Binding EvidenceItems}" MaxHeight="84" FontSize="11" BorderThickness="0" Background="Transparent" Foreground="#334155" />
+                        </DockPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Source / Old EN / Editable Target + Manual Confirmation Gate -->
+                <Grid Grid.Row="2" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="9">
+                        <StackPanel>
+                            <TextBlock Text="Source ZH &amp; Old EN Baseline" FontSize="11.5" FontWeight="SemiBold" Foreground="#475569" />
+                            <TextBlock Text="{Binding SelectedItem.SourceZhText}" FontSize="12" FontWeight="SemiBold" Foreground="#0F172A" TextWrapping="Wrap" Margin="0,3,0,3" />
+                            <TextBlock Text="{Binding SelectedItem.OldEnBlockText, StringFormat='Old EN: {0}'}" FontSize="11.5" Foreground="#475569" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="8" Padding="9">
+                        <StackPanel>
+                            <DockPanel LastChildFill="False" Margin="0,0,0,4">
+                                <TextBlock DockPanel.Dock="Left" Text="Target Value (Hash-Bound)" FontSize="11.5" FontWeight="SemiBold" Foreground="#475569" VerticalAlignment="Center" />
+                                <CheckBox DockPanel.Dock="Right"
+                                          Content="Explicit Manual Confirmation"
+                                          IsChecked="{Binding IsExplicitlyConfirmed}"
+                                          FontSize="11"
+                                          FontWeight="SemiBold"
+                                          Foreground="#B45309"
+                                          AutomationProperties.Name="Explicit Manual Confirmation Checkbox" />
+                            </DockPanel>
+                            <TextBox Text="{Binding EditableTargetText, UpdateSourceTrigger=PropertyChanged}"
+                                     AcceptsReturn="False"
+                                     FontSize="12.5"
+                                     Padding="6"
+                                     BorderBrush="#CBD5E1"
+                                     AutomationProperties.Name="Target Numeric Value Editor" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Pre-Approval Redline & TrackRevisions Previews -->
+                <Grid Grid.Row="3" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="#FEF2F2" BorderBrush="#FECACA" BorderThickness="1" CornerRadius="8" Padding="8">
+                        <StackPanel>
+                            <TextBlock Text="Redline Preview (FF0000)" FontSize="11" FontWeight="Bold" Foreground="#B91C1C" />
+                            <TextBlock Text="{Binding RedlinePreviewText}" FontSize="11.5" Foreground="#7F1D1D" TextWrapping="Wrap" Margin="0,3,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="8" Padding="8">
+                        <StackPanel>
+                            <TextBlock Text="Tracked Revisions Preview (w:ins / w:del)" FontSize="11" FontWeight="Bold" Foreground="#1D4ED8" />
+                            <TextBlock Text="{Binding TrackedPreviewText}" FontSize="11.5" Foreground="#1E3A8A" TextWrapping="Wrap" Margin="0,3,0,0" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Apply & Post-Update Independent QA Strip -->
+                <DockPanel Grid.Row="4" LastChildFill="False" Margin="0,0,0,8">
+                    <TextBlock DockPanel.Dock="Left" Text="{Binding QaSummaryText}" FontSize="12" FontWeight="SemiBold" Foreground="#1E293B" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="430" />
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button Content="Re-Verify QA" Command="{Binding VerifyQaCommand}" Padding="9,5" FontSize="11.5" FontWeight="SemiBold" Background="#F1F5F9" BorderBrush="#CBD5E1" Margin="0,0,6,0" />
+                        <Button Content="Apply Redline DOCX..." Click="ApplyRedline_Click" Padding="10,5" FontSize="11.5" FontWeight="SemiBold" Background="#DC2626" Foreground="#FFFFFF" BorderBrush="#B91C1C" Margin="0,0,6,0" />
+                        <Button Content="Apply Tracked DOCX..." Click="ApplyTracked_Click" Padding="10,5" FontSize="11.5" FontWeight="SemiBold" Background="#0F172A" Foreground="#FFFFFF" BorderBrush="#0F172A" />
+                    </StackPanel>
+                </DockPanel>
+
+                <!-- Independent QA Report & Audit History -->
+                <Grid Grid.Row="5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.2*" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="8">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="Independent Post-Update NIE QA (Value, Unit, Calendar, Precision, Column)" FontSize="11" FontWeight="SemiBold" Foreground="#334155" Margin="0,0,0,4" />
+                            <ListBox ItemsSource="{Binding QaItems}" FontSize="11" Foreground="#1E293B" BorderThickness="0" Background="Transparent" AutomationProperties.Name="Numeric QA Results List" />
+                        </DockPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="8">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="Audit Trail" FontSize="11" FontWeight="SemiBold" Foreground="#334155" Margin="0,0,0,4" />
+                            <ListBox ItemsSource="{Binding AuditEvents}" FontSize="11" Foreground="#334155" BorderThickness="0" Background="Transparent" AutomationProperties.Name="Numeric Audit History" />
+                        </DockPanel>
+                    </Border>
+                </Grid>
+
+                <TextBlock Grid.Row="6" Text="{Binding ActionFeedback}" FontSize="11.5" Foreground="#334155" TextWrapping="Wrap" Margin="2,6,0,0" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
