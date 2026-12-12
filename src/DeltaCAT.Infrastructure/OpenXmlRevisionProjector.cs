@@ -387,10 +387,11 @@ public sealed class OpenXmlRevisionProjector(
         };
 
         // Formatting revisions (rPrChange/pPrChange/table property changes)
-        // do not alter the projected text, so they are recorded for audit
-        // but must not block projection. Section and unknown revisions can
-        // change document structure/attribution and stay blocking.
-        bool isBlocking = kind != UnsupportedBoundaryKind.FormattingRevision;
+        // and section property revisions (sectPrChange: page size, margins,
+        // columns, header/footer bindings) do not alter the projected text,
+        // so they are recorded for audit but must not block projection.
+        // Unknown revisions can change structure/attribution and stay blocking.
+        bool isBlocking = kind is not (UnsupportedBoundaryKind.FormattingRevision or UnsupportedBoundaryKind.SectionRevision);
 
         return new UnsupportedBoundaryFinding(
             kind,
@@ -398,7 +399,7 @@ public sealed class OpenXmlRevisionProjector(
             $"{structuralPath}/w:{el.LocalName}",
             isBlocking
                 ? $"Unsupported revision element (w:{el.LocalName}) blocked rather than silently accepted."
-                : $"Formatting revision element (w:{el.LocalName}) recorded; projected text unaffected.",
+                : $"Formatting/section revision element (w:{el.LocalName}) recorded; projected text unaffected.",
             IsBlocking: isBlocking);
     }
 

@@ -86,6 +86,11 @@ public static class SyntheticFixtureGenerator
             all[$"s12-anchor/{kv.Key}"] = kv.Value;
         }
 
+        foreach (var kv in GenerateSectionRevisionFixtures(Path.Combine(syntheticRootDir, "s13-section-revision")))
+        {
+            all[$"s13-section-revision/{kv.Key}"] = kv.Value;
+        }
+
         return all;
     }
 
@@ -586,6 +591,50 @@ public static class SyntheticFixtureGenerator
             $"<w:moveFromRangeStart w:id=\"1\" w:name=\"moveC\" {author}/>" +
             $"<w:moveFrom w:id=\"2\" {author}><w:r><w:t>Orphan moved clause.</w:t></w:r></w:moveFrom>" +
             "<w:moveFromRangeEnd w:id=\"1\"/></w:p>");
+
+        return FinalizeFixtureDirectory(outputDirectory);
+    }
+
+    // Word records a section-properties change as w:sectPr/w:sectPrChange,
+    // both for an inline section break (w:pPr/w:sectPr) and for the final
+    // body-level sectPr. Both carry page setup only, so comparison mode must
+    // record them without blocking text projection.
+    public static IReadOnlyDictionary<string, string> GenerateSectionRevisionFixtures(string outputDirectory)
+    {
+        Directory.CreateDirectory(outputDirectory);
+        const string author = "w:author=\"Reviewer\" w:date=\"2026-01-01T00:00:00Z\"";
+
+        const string zhBlocks =
+            "<w:p><w:r><w:t>年報封面。</w:t></w:r></w:p>" +
+            "<w:p><w:pPr><w:sectPr>" +
+            "<w:pgSz w:w=\"11906\" w:h=\"16838\"/>" +
+            "<w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1134\"/>" +
+            $"<w:sectPrChange w:id=\"1\" {author}><w:sectPr><w:pgSz w:w=\"12240\" w:h=\"15840\"/>" +
+            "<w:pgMar w:top=\"1800\" w:right=\"1440\" w:bottom=\"1440\" w:left=\"1440\"/></w:sectPr></w:sectPrChange>" +
+            "</w:sectPr></w:pPr><w:r><w:t>直向章節結束於此。</w:t></w:r></w:p>" +
+            "<w:p><w:r><w:t>後續為橫向財務報表。</w:t></w:r></w:p>" +
+            "<w:p><w:pPr><w:sectPr>" +
+            "<w:pgSz w:w=\"16838\" w:h=\"11906\" w:orient=\"landscape\"/>" +
+            $"<w:sectPrChange w:id=\"2\" {author}><w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/></w:sectPr></w:sectPrChange>" +
+            "</w:sectPr></w:pPr><w:r><w:t>附錄自此開始。</w:t></w:r></w:p>";
+
+        const string enBlocks =
+            "<w:p><w:r><w:t>Annual report cover page.</w:t></w:r></w:p>" +
+            "<w:p><w:r><w:t>Portrait section ends here.</w:t></w:r></w:p>" +
+            "<w:p><w:r><w:t>Landscape financial tables follow.</w:t></w:r></w:p>" +
+            "<w:p><w:r><w:t>Appendix starts here.</w:t></w:r></w:p>";
+
+        string finalSectPr =
+            "<w:sectPr>" +
+            "<w:pgSz w:w=\"11906\" w:h=\"16838\"/>" +
+            "<w:cols w:space=\"708\"/>" +
+            $"<w:sectPrChange w:id=\"3\" {author}><w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/></w:sectPr></w:sectPrChange>" +
+            "</w:sectPr>";
+
+        WriteBodyDocx(Path.Combine(outputDirectory, "comparison-section-revision.docx"), zhBlocks, finalSectPr);
+        WriteBodyDocx(Path.Combine(outputDirectory, "old_zh.docx"), zhBlocks);
+        WriteBodyDocx(Path.Combine(outputDirectory, "new_zh.docx"), zhBlocks);
+        WriteBodyDocx(Path.Combine(outputDirectory, "old_en.docx"), enBlocks);
 
         return FinalizeFixtureDirectory(outputDirectory);
     }
@@ -1316,7 +1365,7 @@ public static class SyntheticFixtureGenerator
         AddTextEntry(archive, "word/settings.xml", settingsXml);
     }
 
-    private static void WriteBodyDocx(string path, string bodyContent)
+    private static void WriteBodyDocx(string path, string bodyContent, string finalSectPr = "<w:sectPr/>")
     {
         using var fs = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None);
         using var archive = new ZipArchive(fs, ZipArchiveMode.Create, leaveOpen: false);
@@ -1324,7 +1373,7 @@ public static class SyntheticFixtureGenerator
         string documentXml =
             "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n" +
             "<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\">\n" +
-            $"  <w:body>{bodyContent}<w:sectPr/></w:body>\n" +
+            $"  <w:body>{bodyContent}{finalSectPr}</w:body>\n" +
             "</w:document>\n";
 
         AddTextEntry(archive, "[Content_Types].xml", BuildContentTypesXml(includeVba: false));

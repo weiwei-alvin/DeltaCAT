@@ -209,4 +209,36 @@ public sealed class DocxInventoryAndProjectionsTests : IDisposable
         Assert.Contains(projection.UnsupportedRevisions,
             u => u.Kind == UnsupportedBoundaryKind.MoveRevision && u.IsBlocking);
     }
+
+    [Fact]
+    public void S13_SectionPropertyRevisions_AreRecordedNonBlocking_AndPreserveTextAndInput()
+    {
+        string dir = Path.Combine(_rootDir, "s13-section-revision");
+        SyntheticFixtureGenerator.GenerateSectionRevisionFixtures(dir);
+        string path = Path.Combine(dir, "comparison-section-revision.docx");
+        FileIntegritySnapshot before = _hasher.CaptureSnapshot(path);
+        var projector = new OpenXmlRevisionProjector(_safety, _hasher);
+
+        RevisionProjectionResult projection = projector.ProjectRevisions(path);
+
+        FileIntegritySnapshot after = _hasher.CaptureSnapshot(path);
+        Assert.Equal(before.Sha256, after.Sha256);
+        Assert.Equal(before.LastWriteTimeUtc, after.LastWriteTimeUtc);
+
+        Assert.False(projection.HasBlockingRevisions);
+        Assert.Equal(2, projection.UnsupportedRevisions.Count);
+        Assert.All(projection.UnsupportedRevisions, u => Assert.Equal(UnsupportedBoundaryKind.SectionRevision, u.Kind));
+        Assert.All(projection.UnsupportedRevisions, u => Assert.False(u.IsBlocking));
+        Assert.Contains(projection.UnsupportedRevisions, u => u.StructuralPath == "/w:document/w:body/w:p[2]/w:sectPrChange");
+
+        string[] expected =
+        [
+            "年報封面。",
+            "直向章節結束於此。",
+            "後續為橫向財務報表。",
+            "附錄自此開始。",
+        ];
+        Assert.Equal(expected, projection.Blocks.Select(b => b.OriginalText));
+        Assert.Equal(expected, projection.Blocks.Select(b => b.LatestText));
+    }
 }

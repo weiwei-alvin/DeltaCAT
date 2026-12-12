@@ -75,6 +75,30 @@ public sealed class MultiRoleBatchImportTests : IDisposable
     }
 
     [Fact]
+    public void ComparisonWithSectionPropertyRevisions_IsAccepted()
+    {
+        string dir = Path.Combine(_rootDir, "s13-section-revision");
+        SyntheticFixtureGenerator.GenerateSectionRevisionFixtures(dir);
+        string ws = Path.Combine(_rootDir, "ws-section-revision");
+
+        ProjectCreationResult result = BuildUseCase().Execute(new CreateProjectRequest(
+            WorkspacePath: ws,
+            ProjectName: "S13-SectionRevision",
+            Documents:
+            [
+                new("old_zh", Path.Combine(dir, "old_zh.docx")),
+                new("old_en", Path.Combine(dir, "old_en.docx")),
+                new("new_zh", Path.Combine(dir, "new_zh.docx")),
+                new("comparison", Path.Combine(dir, "comparison-section-revision.docx")),
+            ],
+            ValidateBatchRoles: true));
+
+        Assert.True(result.Succeeded);
+        Assert.Equal("PASS", result.Status);
+        Assert.DoesNotContain(BlockReason.UnsupportedRevision, result.BlockReasons);
+    }
+
+    [Fact]
     public void MissingRequiredRole_IsBlocked()
     {
         string ws = Path.Combine(_rootDir, "ws-missing");

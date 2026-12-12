@@ -310,6 +310,26 @@ public sealed class CrossLanguageAlignmentTests : IDisposable
 
 
     [Fact]
+    public void ComparisonOnly_SectionPropertyRevisions_AreProjectable()
+    {
+        string dir = Path.Combine(_rootDir, "s13-section-revision");
+        SyntheticFixtureGenerator.GenerateSectionRevisionFixtures(dir);
+
+        // Section breaks carry w:sectPrChange (page setup only). Comparison
+        // mode must record them without blocking the comparison file.
+        AlignmentReport report = BuildUseCase().CompareAndAlign(new CompareAndAlignRequest(
+            OldZhPath: null,
+            NewZhPath: null,
+            OldEnPath: Path.Combine(dir, "old_en.docx"),
+            ComparisonPath: Path.Combine(dir, "comparison-section-revision.docx")));
+
+        Assert.False(report.HasBlockingItems);
+        Assert.DoesNotContain(BlockReason.UnsupportedRevision, report.GlobalBlockReasons);
+        Assert.NotEmpty(report.Items);
+    }
+
+
+    [Fact]
     public void AnchorAlignment_InsertedEnglishSection_StillLocatesCorrectOldEn()
     {
         string dir = Path.Combine(_rootDir, "s12-anchor");

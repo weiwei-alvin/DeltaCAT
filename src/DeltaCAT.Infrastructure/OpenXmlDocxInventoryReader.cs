@@ -369,8 +369,8 @@ public sealed class OpenXmlDocxInventoryReader(
                         UnsupportedBoundaryKind.SectionRevision,
                         partUri,
                         GetApproximatePath(el),
-                        "Section property revision (w:sectPrChange) detected.",
-                        IsBlocking: true));
+                        "Section property revision (w:sectPrChange) detected; page-setup only, projected text unaffected.",
+                        IsBlocking: false));
                     break;
                 case "ins":
                 case "del":
