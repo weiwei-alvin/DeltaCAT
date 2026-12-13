@@ -631,10 +631,35 @@ public static class SyntheticFixtureGenerator
             $"<w:sectPrChange w:id=\"3\" {author}><w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/></w:sectPr></w:sectPrChange>" +
             "</w:sectPr>";
 
+        // old_en master carrying the same kind of section revisions, with
+        // high revision ids so patching tests can prove newly emitted
+        // tracked revisions never reuse an existing sectPrChange id.
+        string enSectionRevisionBlocks =
+            "<w:p><w:r><w:t>Annual report cover page.</w:t></w:r></w:p>" +
+            "<w:p><w:pPr><w:sectPr>" +
+            "<w:pgSz w:w=\"11906\" w:h=\"16838\"/>" +
+            "<w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1134\"/>" +
+            $"<w:sectPrChange w:id=\"41\" {author}><w:sectPr><w:pgSz w:w=\"12240\" w:h=\"15840\"/>" +
+            "<w:pgMar w:top=\"1800\" w:right=\"1440\" w:bottom=\"1440\" w:left=\"1440\"/></w:sectPr></w:sectPrChange>" +
+            "</w:sectPr></w:pPr><w:r><w:t>Portrait section ends here.</w:t></w:r></w:p>" +
+            "<w:p><w:r><w:t>Landscape financial tables follow.</w:t></w:r></w:p>" +
+            "<w:p><w:pPr><w:sectPr>" +
+            "<w:pgSz w:w=\"16838\" w:h=\"11906\" w:orient=\"landscape\"/>" +
+            $"<w:sectPrChange w:id=\"42\" {author}><w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/></w:sectPr></w:sectPrChange>" +
+            "</w:sectPr></w:pPr><w:r><w:t>Appendix starts here.</w:t></w:r></w:p>";
+
+        string enFinalSectPr =
+            "<w:sectPr>" +
+            "<w:pgSz w:w=\"11906\" w:h=\"16838\"/>" +
+            "<w:cols w:space=\"708\"/>" +
+            $"<w:sectPrChange w:id=\"43\" {author}><w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/></w:sectPr></w:sectPrChange>" +
+            "</w:sectPr>";
+
         WriteBodyDocx(Path.Combine(outputDirectory, "comparison-section-revision.docx"), zhBlocks, finalSectPr);
         WriteBodyDocx(Path.Combine(outputDirectory, "old_zh.docx"), zhBlocks);
         WriteBodyDocx(Path.Combine(outputDirectory, "new_zh.docx"), zhBlocks);
         WriteBodyDocx(Path.Combine(outputDirectory, "old_en.docx"), enBlocks);
+        WriteBodyDocx(Path.Combine(outputDirectory, "old_en-section-revision.docx"), enSectionRevisionBlocks, enFinalSectPr);
 
         return FinalizeFixtureDirectory(outputDirectory);
     }

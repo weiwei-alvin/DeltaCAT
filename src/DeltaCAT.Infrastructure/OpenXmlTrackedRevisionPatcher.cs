@@ -82,7 +82,7 @@ public sealed class OpenXmlTrackedRevisionPatcher(
                         [],
                         baselineSdkErrors,
                         [BlockReason.UnsupportedRevision],
-                        ["Source DOCX contains unsupported complex revisions (move/formatting/section/paragraph-mark); blocked."]);
+                        ["Source DOCX contains unsupported complex revisions (move/formatting/paragraph-mark); blocked."]);
                 }
 
                 if (hasSimpleRevisions)
@@ -609,8 +609,18 @@ public sealed class OpenXmlTrackedRevisionPatcher(
                 case "trPrChange":
                 case "tcPrChange":
                 case "tblGridChange":
-                case "sectPrChange":
                     hasUnsupported = true;
+                    break;
+
+                case "sectPrChange":
+                    // Page-setup only (ADR-008/ADR-009): preserved untouched
+                    // in the output, never silently accepted, and not a
+                    // reason to block patching old_en. Its revision id is
+                    // still reserved so emitted revisions cannot reuse it.
+                    if (TryGetRevisionId(el, out int sectId))
+                    {
+                        maxId = Math.Max(maxId, sectId);
+                    }
                     break;
             }
         }

@@ -364,13 +364,18 @@ internal static class OpenXmlPatchHelper
     public static bool HasSectionBreak(Paragraph paragraph) =>
         paragraph.ParagraphProperties?.SectionProperties is not null;
 
+    // sectPrChange is deliberately absent: it is page-setup only, lives
+    // inside w:pPr/w:sectPr, and is preserved untouched (ADR-009). The
+    // section-break paragraph itself stays protected by HasSectionBreak
+    // checks (no delete, no insert-after); insert-before is safe because
+    // BuildClonedParagraphProperties strips w:sectPr from the new paragraph.
     public static bool HasProtectedBlockElements(Paragraph paragraph) =>
         paragraph.Descendants().Any(d => d.LocalName is
             "bookmarkStart" or "bookmarkEnd" or
             "fldSimple" or "fldChar" or
             "sdt" or "drawing" or "pict" or
             "ins" or "del" or "moveFrom" or "moveTo" or
-            "rPrChange" or "pPrChange" or "sectPrChange");
+            "rPrChange" or "pPrChange");
 
     public static ParagraphProperties BuildClonedParagraphProperties(
         Paragraph anchor,

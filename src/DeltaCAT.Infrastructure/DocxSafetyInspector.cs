@@ -397,6 +397,16 @@ public sealed class DocxSafetyInspector : IDocxSafetyInspector
             return true;
         }
 
+        // A leading "/" is a package-absolute OPC part URI (e.g. the
+        // "/word/settings.xml" target the OpenXML SDK writes when a
+        // settings part is created), not an external file path. Uri
+        // parsing would otherwise misread it as a file:// URI. An
+        // explicit TargetMode="External" is still blocked by the caller.
+        if (trimmed.StartsWith("/", StringComparison.Ordinal))
+        {
+            return false;
+        }
+
         return Uri.TryCreate(trimmed, UriKind.Absolute, out Uri? uri) &&
                !string.IsNullOrEmpty(uri.Scheme);
     }
