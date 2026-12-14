@@ -565,7 +565,39 @@ public sealed class OpenXmlTrackedRevisionPatcher(
         settingsPart.Settings ??= new Settings();
         if (settingsPart.Settings.GetFirstChild<TrackRevisions>() is null)
         {
-            settingsPart.Settings.PrependChild(new TrackRevisions());
+            // CT_Settings is a strict sequence: trackRevisions follows
+            // revisionView and precedes doNotTrackMoves. Prepending it
+            // before w:zoom etc. fails SDK validation on real documents.
+            var trackRevisions = new TrackRevisions();
+            OpenXmlElement? before = settingsPart.Settings.ChildElements.FirstOrDefault(e =>
+                e.LocalName is "doNotTrackMoves" or "doNotTrackFormatting" or "documentProtection"
+                    or "autoFormatOverride" or "styleLockTheme" or "styleLockQFSet" or "defaultTabStop"
+                    or "autoHyphenation" or "consecutiveHyphenLimit" or "hyphenationZone"
+                    or "doNotHyphenateCaps" or "showEnvelope" or "summaryLength" or "clickAndTypeStyle"
+                    or "defaultTableStyle" or "evenAndOddHeaders" or "bookFoldRevPrinting"
+                    or "bookFoldPrinting" or "bookFoldPrintingSheets" or "drawingGridHorizontalSpacing"
+                    or "drawingGridVerticalSpacing" or "displayHorizontalDrawingGridEvery"
+                    or "displayVerticalDrawingGridEvery" or "doNotUseMarginsForDrawingGridOrigin"
+                    or "drawingGridHorizontalOrigin" or "drawingGridVerticalOrigin"
+                    or "doNotShadeFormData" or "noPunctuationKerning" or "characterSpacingControl"
+                    or "printTwoOnOne" or "strictFirstAndLastChars" or "noLineBreaksAfter"
+                    or "noLineBreaksBefore" or "savePreviewPicture" or "doNotValidateAgainstSchema"
+                    or "saveInvalidXml" or "ignoreMixedContent" or "alwaysShowPlaceholderText"
+                    or "doNotDemarcateInvalidXml" or "saveXmlDataOnly" or "useXSLTWhenSaving"
+                    or "showXmlTags" or "alwaysMergeEmptyNamespace" or "updateFields" or "hdrShapeDefaults"
+                    or "footnotePr" or "endnotePr" or "compat" or "docVars" or "rsids" or "mathPr"
+                    or "attachedSchema" or "themeFontLang" or "clrSchemeMapping" or "doNotIncludeSubdocsInStats"
+                    or "doNotAutoCompressPictures" or "forceUpgrade" or "captions" or "readModeInkLockDown"
+                    or "smartTagType" or "sl" or "schemaLibrary" or "shapeDefaults" or "decimalSymbol"
+                    or "listSeparator");
+            if (before is not null)
+            {
+                settingsPart.Settings.InsertBefore(trackRevisions, before);
+            }
+            else
+            {
+                settingsPart.Settings.AppendChild(trackRevisions);
+            }
         }
 
         settingsPart.Settings.Save();

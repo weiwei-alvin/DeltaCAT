@@ -946,7 +946,10 @@ public sealed class CrossLanguageAlignmentUseCase(
             zhFeatures[i], enFeatures[j],
             (n > 1 ? (double)i / (n - 1) : 0) - (m > 1 ? (double)j / (m - 1) : 0));
 
-        int band = Math.Clamp(Math.Abs(n - m) + 80, 80, 320);
+        // Band must cover the full count difference or the DP endpoint
+        // (n, m) is unreachable and the anchor map silently comes back
+        // empty (real annual reports: ~1080 zh body blocks vs ~628 en).
+        int band = Math.Abs(n - m) + 80;
         int width = 2 * band + 1;
         const double gapPenalty = -0.6;
         const double negInf = -1e18;
