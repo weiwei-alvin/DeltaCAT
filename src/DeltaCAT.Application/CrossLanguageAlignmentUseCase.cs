@@ -806,6 +806,35 @@ public sealed class CrossLanguageAlignmentUseCase(
                 CanAutoEmitPatch: false,
                 ProposedPatchLocator: null));
         }
+
+        // Coverage guarantee: every active old_en body paragraph must
+        // appear in some item. Anchor gaps otherwise drop paragraphs
+        // silently, and a changed-but-uncovered paragraph is a missed
+        // edit nobody sees. Surface them for manual checking instead.
+        var coveredEnPaths = new HashSet<string>(
+            items.SelectMany(i => i.OldEnBlocks).Select(b => b.StructuralPath),
+            StringComparer.Ordinal);
+        foreach (DiffBlockRef en in oldEnActive)
+        {
+            if (coveredEnPaths.Contains(en.StructuralPath))
+            {
+                continue;
+            }
+
+            items.Add(new AlignmentCandidate(
+                Guid.NewGuid(),
+                DiffKind.Blocked,
+                AlignmentStatus.NeedsReview,
+                0.30,
+                "UncoveredOldEn",
+                [],
+                [],
+                [en],
+                BlockReason.RequiresManualConfirmation,
+                "old_en paragraph has no aligned Chinese counterpart; check manually whether it needs updating.",
+                CanAutoEmitPatch: false,
+                ProposedPatchLocator: null));
+        }
     }
 
 
