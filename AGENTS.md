@@ -6,6 +6,7 @@ Read README, Charter, PRD, Architecture, Acceptance-Criteria and assigned ticket
 3. Implement the minimum safe patch; fail closed for unsupported OOXML.
 4. Run tests; report actual commands, exit codes, limitations, evidence paths.
 5. Update Progress and Decision-Log; request independent review for release gate.
+6. 完成工單或一項工作後，請自動將目前進度寫進 Progress（`00_Governance/Progress.md`）中，不需使用者提醒；推送仍依既有核准規則。
 ## Non-negotiable
 Never overwrite inputs; no wholesale document reconstruction; preserve unchanged parts, formatting and protected elements; no silent acceptance of revisions, no blind translation alignment or global year replacement. No real client data outside approved local vault. AI suggestions require review and explicit consent for transmission.
 ## Gate
