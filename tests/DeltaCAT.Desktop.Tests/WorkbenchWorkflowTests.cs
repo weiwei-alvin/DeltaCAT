@@ -41,8 +41,26 @@ public sealed class WorkbenchWorkflowTests : IDisposable
             comparisonPath: null,
             excludeSectionsText: "壹、致股東會報告書, I. Letter to Shareholders");
 
-        Assert.Equal(12, wb.AllDiffRows.Count);
-        Assert.Equal(12, wb.FilteredDiffRows.Count);
+        // 12 original rows plus exactly one uncovered-old-EN warning row.
+        var warningRows = wb.AllDiffRows.Where(r => r.Candidate.AlignmentMethod == "UncoveredOldEn").ToList();
+        DiffRowViewModel warning = Assert.Single(warningRows);
+        Assert.Equal(12, wb.AllDiffRows.Count(r => r.Candidate.AlignmentMethod != "UncoveredOldEn"));
+        Assert.Equal(13, wb.AllDiffRows.Count);
+        Assert.Equal(13, wb.FilteredDiffRows.Count);
+        var initialIds = wb.AllDiffRows.Select(r => r.DiffId).ToArray();
+        Assert.Equal(initialIds.OrderBy(x => x), wb.FilteredDiffRows.Select(r => r.DiffId).OrderBy(x => x));
+
+        // Warning row: exact old EN path (w:p[8], not duplicate w:p[7]), no Chinese, blocked, manual review only.
+        Assert.Empty(warning.OldZhBlocks);
+        Assert.Empty(warning.NewZhBlocks);
+        Assert.Equal("/w:document/w:body/w:p[8]", Assert.Single(warning.OldEnBlocks).StructuralPath);
+        Assert.Equal(DiffKind.Blocked, warning.Kind);
+        Assert.True(warning.IsBlocked);
+        Assert.Equal(BlockReason.RequiresManualConfirmation, warning.BlockReason);
+        Assert.Equal(AlignmentStatus.NeedsReview, warning.Status);
+        Assert.False(warning.CanAutoEmitPatch);
+        Assert.Null(warning.Candidate.ProposedPatchLocator);
+
         Assert.NotEmpty(wb.OldZhPaneBlocks);
         Assert.NotEmpty(wb.NewZhPaneBlocks);
         Assert.NotEmpty(wb.OldEnPaneBlocks);
@@ -72,7 +90,9 @@ public sealed class WorkbenchWorkflowTests : IDisposable
         Assert.Contains(wb.NewZhPaneBlocks, b => b.IsSelected && b.Text.Contains("56億元", StringComparison.Ordinal));
 
         wb.SearchText = string.Empty;
-        Assert.Equal(12, wb.FilteredDiffRows.Count);
+        Assert.Equal(13, wb.AllDiffRows.Count);
+        Assert.Equal(13, wb.FilteredDiffRows.Count);
+        Assert.Equal(initialIds.OrderBy(x => x), wb.FilteredDiffRows.Select(r => r.DiffId).OrderBy(x => x));
 
         foreach (var kv in hashes)
         {
