@@ -298,8 +298,11 @@ public sealed class QaAndDeliveryBundleTests : IDisposable
         using var conn = new SqliteConnection($"Data Source={created.DatabasePath};Pooling=false");
         conn.Open();
         using var migCmd = conn.CreateCommand();
-        migCmd.CommandText = "SELECT MAX(Version) FROM SchemaMigrations;";
-        Assert.Equal(4L, (long)(migCmd.ExecuteScalar() ?? 0L));
+        migCmd.CommandText = "SELECT COUNT(1) FROM SchemaMigrations WHERE Version = 4;";
+        Assert.Equal(1L, (long)(migCmd.ExecuteScalar() ?? 0L));
+        using var maxCmd = conn.CreateCommand();
+        maxCmd.CommandText = "SELECT MAX(Version) FROM SchemaMigrations;";
+        Assert.True((long)(maxCmd.ExecuteScalar() ?? 0L) >= 4L);
     }
 
     [Fact]

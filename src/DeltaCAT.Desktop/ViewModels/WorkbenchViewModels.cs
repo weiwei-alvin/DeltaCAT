@@ -627,6 +627,7 @@ public sealed class MainShellViewModel : ViewModelBase
         NumericViewModel = new NumericTableReviewViewModel(services, services.NumericTableReviewUseCase, services.TmSink);
         ImageReviewViewModel = new ImageReviewViewModel(services.ImageReviewUseCase, services.Hasher);
         QaDeliveryViewModel = new QaDeliveryViewModel(services);
+        BatchReusePricingViewModel = new BatchReusePricingViewModel(services);
 
         ShowImportCommand = new RelayCommand(_ => SelectedTabIndex = 0);
         ShowWorkbenchCommand = new RelayCommand(_ => OpenWorkbenchFromCurrentBatch());
@@ -635,6 +636,7 @@ public sealed class MainShellViewModel : ViewModelBase
         ShowNumericCommand = new RelayCommand(_ => SelectedTabIndex = 4);
         ShowImageCommand = new RelayCommand(_ => SelectedTabIndex = 5);
         ShowDeliveryCommand = new RelayCommand(_ => SelectedTabIndex = 6);
+        ShowPricingCommand = new RelayCommand(_ => SelectedTabIndex = 7);
     }
 
     public MainImportViewModel ImportViewModel { get; }
@@ -644,6 +646,7 @@ public sealed class MainShellViewModel : ViewModelBase
     public NumericTableReviewViewModel NumericViewModel { get; }
     public ImageReviewViewModel ImageReviewViewModel { get; }
     public QaDeliveryViewModel QaDeliveryViewModel { get; }
+    public BatchReusePricingViewModel BatchReusePricingViewModel { get; }
 
     public int SelectedTabIndex
     {
@@ -659,6 +662,7 @@ public sealed class MainShellViewModel : ViewModelBase
                 OnPropertyChanged(nameof(IsNumericActive));
                 OnPropertyChanged(nameof(IsImageActive));
                 OnPropertyChanged(nameof(IsDeliveryActive));
+                OnPropertyChanged(nameof(IsPricingActive));
             }
         }
     }
@@ -670,6 +674,7 @@ public sealed class MainShellViewModel : ViewModelBase
     public bool IsNumericActive => SelectedTabIndex == 4;
     public bool IsImageActive => SelectedTabIndex == 5;
     public bool IsDeliveryActive => SelectedTabIndex == 6;
+    public bool IsPricingActive => SelectedTabIndex == 7;
 
     public RelayCommand ShowImportCommand { get; }
     public RelayCommand ShowWorkbenchCommand { get; }
@@ -678,6 +683,7 @@ public sealed class MainShellViewModel : ViewModelBase
     public RelayCommand ShowNumericCommand { get; }
     public RelayCommand ShowImageCommand { get; }
     public RelayCommand ShowDeliveryCommand { get; }
+    public RelayCommand ShowPricingCommand { get; }
 
     public void OpenWorkbenchFromCurrentBatch()
     {
@@ -753,5 +759,12 @@ public sealed class MainShellViewModel : ViewModelBase
         ImportViewModel.BatchName = "2026-Annual-Report-QA-Delivery";
         QaDeliveryViewModel.LoadDemoScenario(fixtureDir, workspaceDir);
         SelectedTabIndex = 6;
+    }
+
+    public void LoadBatchPricingDemo(string fixtureDir, string workspaceDir)
+    {
+        ImportViewModel.BatchName = "2026-Annual-Report-Batch-Pricing";
+        BatchReusePricingViewModel.LoadDemoScenario(fixtureDir, workspaceDir);
+        SelectedTabIndex = 7;
     }
 }

@@ -53,5 +53,8 @@ public enum BlockReason
     UnresolvedQaBlockers,
     OfflinePolicyBlocked,
     MissingPrerequisite,
+    UnacceptedBaselineSnapshot,
+    UnconfirmedPricingPolicy,
+    SnapshotNotFound,
     IoError
 }

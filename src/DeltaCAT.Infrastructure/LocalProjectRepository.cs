@@ -6,7 +6,7 @@ using Microsoft.Data.Sqlite;
 
 namespace DeltaCAT.Infrastructure;
 
-public sealed class LocalProjectRepository(string? defaultDbPath = null) : IProjectRepository, ITermRepository, IReviewRepository, IQaDeliveryRepository
+public sealed class LocalProjectRepository(string? defaultDbPath = null) : IProjectRepository, ITermRepository, IReviewRepository, IQaDeliveryRepository, IBatchReusePricingRepository
 {
     private readonly Dictionary<Guid, string> _projectDbPaths = [];
 
@@ -137,11 +137,13 @@ public sealed class LocalProjectRepository(string? defaultDbPath = null) : IProj
     }
 
     public IReadOnlyList<AuditEventRecord> GetAuditEvents(Guid projectId) =>
-        GetAuditEvents(Path.GetDirectoryName(ResolveDbPath(projectId))!, projectId);
+        GetAuditEventsFromDb(ResolveDbPath(projectId), projectId);
 
-    public IReadOnlyList<AuditEventRecord> GetAuditEvents(string workspacePath, Guid projectId)
+    public IReadOnlyList<AuditEventRecord> GetAuditEvents(string workspacePath, Guid projectId) =>
+        GetAuditEventsFromDb(Path.Combine(Path.GetFullPath(workspacePath), "deltacat.db"), projectId);
+
+    private static IReadOnlyList<AuditEventRecord> GetAuditEventsFromDb(string dbPath, Guid projectId)
     {
-        string dbPath = Path.Combine(Path.GetFullPath(workspacePath), "deltacat.db");
         if (!File.Exists(dbPath))
         {
             return [];
@@ -326,11 +328,105 @@ public sealed class LocalProjectRepository(string? defaultDbPath = null) : IProj
                 VerifiedAtUtc TEXT NOT NULL
             );
 
+            CREATE TABLE IF NOT EXISTS BatchSnapshots (
+                Id TEXT PRIMARY KEY,
+                ProjectId TEXT NOT NULL REFERENCES Projects(Id) ON DELETE CASCADE,
+                BatchId TEXT NOT NULL,
+                ParentBatchId TEXT NULL,
+                BaselineSnapshotId TEXT NULL,
+                BatchName TEXT NOT NULL,
+                SnapshotLabel TEXT NOT NULL,
+                Status TEXT NOT NULL,
+                IsExplicitlyAccepted INTEGER NOT NULL DEFAULT 0,
+                ContainsUnacceptedRevisions INTEGER NOT NULL DEFAULT 0,
+                IsActive INTEGER NOT NULL DEFAULT 0,
+                StateSha256 TEXT NOT NULL,
+                PayloadJson TEXT NOT NULL,
+                CreatedAtUtc TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS PricingPolicies (
+                Id TEXT PRIMARY KEY,
+                ProjectId TEXT NOT NULL REFERENCES Projects(Id) ON DELETE CASCADE,
+                PolicyVersion TEXT NOT NULL,
+                Currency TEXT NOT NULL,
+                IsClientConfirmed INTEGER NOT NULL DEFAULT 0,
+                ConfirmedBy TEXT NULL,
+                ConfirmedAtUtc TEXT NULL,
+                PayloadJson TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS PricingLedgers (
+                Id TEXT PRIMARY KEY,
+                ProjectId TEXT NOT NULL REFERENCES Projects(Id) ON DELETE CASCADE,
+                BatchId TEXT NOT NULL,
+                ParentBatchId TEXT NOT NULL,
+                BaselineSnapshotId TEXT NOT NULL,
+                PolicyVersion TEXT NOT NULL,
+                Currency TEXT NOT NULL,
+                TotalBillableAmount TEXT NOT NULL,
+                PayloadJson TEXT NOT NULL,
+                GeneratedAtUtc TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS ChargeItems (
+                Id TEXT PRIMARY KEY,
+                ProjectId TEXT NOT NULL REFERENCES Projects(Id) ON DELETE CASCADE,
+                BatchId TEXT NOT NULL,
+                DiffId TEXT NOT NULL,
+                Category TEXT NOT NULL,
+                Unit TEXT NOT NULL,
+                Quantity TEXT NOT NULL,
+                Rate TEXT NOT NULL,
+                Amount TEXT NOT NULL,
+                Currency TEXT NOT NULL,
+                PolicyVersion TEXT NOT NULL,
+                BaselineSnapshotId TEXT NOT NULL,
+                PayloadJson TEXT NOT NULL,
+                UNIQUE(BatchId, DiffId, PolicyVersion)
+            );
+
+            CREATE TABLE IF NOT EXISTS SnapshotRollbacks (
+                Id TEXT PRIMARY KEY,
+                ProjectId TEXT NOT NULL REFERENCES Projects(Id) ON DELETE CASCADE,
+                BatchId TEXT NULL,
+                FromSnapshotId TEXT NOT NULL,
+                RestoredSnapshotId TEXT NOT NULL,
+                Actor TEXT NOT NULL,
+                Reason TEXT NOT NULL,
+                BeforeStateHash TEXT NOT NULL,
+                AfterStateHash TEXT NOT NULL,
+                PayloadJson TEXT NOT NULL,
+                RolledBackAtUtc TEXT NOT NULL
+            );
+
             INSERT OR IGNORE INTO SchemaMigrations (Version, AppliedAtUtc)
-            VALUES (3, $appliedAt), (4, $appliedAt);
+            VALUES (3, $appliedAt), (4, $appliedAt), (5, $appliedAt);
             """;
         cmd.Parameters.AddWithValue("$appliedAt", DateTimeOffset.UtcNow.ToString("O"));
         cmd.ExecuteNonQuery();
+
+        EnsureColumnExists(conn, "Batches", "BaselineSnapshotId", "TEXT NULL");
+        EnsureColumnExists(conn, "Batches", "BatchName", "TEXT NULL");
+        EnsureColumnExists(conn, "Batches", "CreatedBy", "TEXT NULL");
+    }
+
+    private static void EnsureColumnExists(SqliteConnection conn, string tableName, string columnName, string columnDefinition)
+    {
+        using var checkCmd = conn.CreateCommand();
+        checkCmd.CommandText = $"PRAGMA table_info({tableName});";
+        using SqliteDataReader reader = checkCmd.ExecuteReader();
+        while (reader.Read())
+        {
+            if (string.Equals(reader.GetString(1), columnName, StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+        }
+
+        using var alterCmd = conn.CreateCommand();
+        alterCmd.CommandText = $"ALTER TABLE {tableName} ADD COLUMN {columnName} {columnDefinition};";
+        alterCmd.ExecuteNonQuery();
     }
 
     public void SaveTerms(Guid projectId, IEnumerable<TermEntry> terms)
@@ -877,6 +973,448 @@ public sealed class LocalProjectRepository(string? defaultDbPath = null) : IProj
         cmd.Parameters.AddWithValue("$timeUtc", ev.TimeUtc.ToString("O"));
         cmd.Parameters.AddWithValue("$beforeHash", ev.BeforeHash ?? (object)DBNull.Value);
         cmd.Parameters.AddWithValue("$afterHash", ev.AfterHash ?? (object)DBNull.Value);
+        cmd.ExecuteNonQuery();
+    }
+
+    public void SaveBatchLineage(BatchLineageRecord batch, IEnumerable<AuditEventRecord> audits)
+    {
+        ArgumentNullException.ThrowIfNull(batch);
+        ArgumentNullException.ThrowIfNull(audits);
+        string dbPath = ResolveDbPath(batch.ProjectId);
+        using var conn = OpenConnection(dbPath);
+        EnsureSchema(conn);
+
+        using SqliteTransaction tx = conn.BeginTransaction();
+        UpsertBatchLineage(conn, tx, batch);
+        InsertMissingAuditEvents(conn, tx, audits);
+        tx.Commit();
+    }
+
+    public IReadOnlyList<BatchLineageRecord> GetBatches(Guid projectId)
+    {
+        string dbPath = ResolveDbPath(projectId);
+        if (!File.Exists(dbPath))
+        {
+            return [];
+        }
+
+        using var conn = OpenConnection(dbPath);
+        EnsureSchema(conn);
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText =
+            """
+            SELECT Id, ProjectId, ParentBatchId, BaselineSnapshotId, BaselineVersionId, BatchName, Status, CreatedAtUtc, CreatedBy
+            FROM Batches
+            WHERE ProjectId = $projectId
+            ORDER BY CreatedAtUtc ASC;
+            """;
+        cmd.Parameters.AddWithValue("$projectId", projectId.ToString());
+
+        var result = new List<BatchLineageRecord>();
+        using SqliteDataReader reader = cmd.ExecuteReader();
+        while (reader.Read())
+        {
+            string statusRaw = reader.GetString(6);
+            BatchLifecycleStatus status = Enum.TryParse<BatchLifecycleStatus>(statusRaw, ignoreCase: true, out var parsed)
+                ? parsed
+                : BatchLifecycleStatus.Initialized;
+
+            result.Add(new BatchLineageRecord(
+                BatchId: Guid.Parse(reader.GetString(0)),
+                ProjectId: Guid.Parse(reader.GetString(1)),
+                ParentBatchId: reader.IsDBNull(2) ? null : Guid.Parse(reader.GetString(2)),
+                BaselineSnapshotId: reader.IsDBNull(3) ? null : Guid.Parse(reader.GetString(3)),
+                BaselineVersionId: reader.IsDBNull(4) ? null : Guid.Parse(reader.GetString(4)),
+                BatchName: reader.IsDBNull(5) ? $"Batch-{reader.GetString(0)[..8]}" : reader.GetString(5),
+                Status: status,
+                CreatedAtUtc: DateTimeOffset.Parse(reader.GetString(7)),
+                CreatedBy: reader.IsDBNull(8) ? "deltacat" : reader.GetString(8)));
+        }
+
+        return result;
+    }
+
+    public void SaveBatchSnapshot(BatchSnapshotRecord snapshot, IEnumerable<AuditEventRecord> audits)
+    {
+        ArgumentNullException.ThrowIfNull(snapshot);
+        ArgumentNullException.ThrowIfNull(audits);
+        string dbPath = ResolveDbPath(snapshot.ProjectId);
+        using var conn = OpenConnection(dbPath);
+        EnsureSchema(conn);
+
+        using SqliteTransaction tx = conn.BeginTransaction();
+        if (snapshot.IsActive)
+        {
+            using var clearActive = conn.CreateCommand();
+            clearActive.Transaction = tx;
+            clearActive.CommandText = "UPDATE BatchSnapshots SET IsActive = 0 WHERE ProjectId = $projectId AND Id <> $id;";
+            clearActive.Parameters.AddWithValue("$projectId", snapshot.ProjectId.ToString());
+            clearActive.Parameters.AddWithValue("$id", snapshot.SnapshotId.ToString());
+            clearActive.ExecuteNonQuery();
+        }
+        UpsertBatchSnapshot(conn, tx, snapshot);
+        InsertMissingAuditEvents(conn, tx, audits);
+        tx.Commit();
+    }
+
+    public IReadOnlyList<BatchSnapshotRecord> GetBatchSnapshots(Guid projectId)
+    {
+        string dbPath = ResolveDbPath(projectId);
+        if (!File.Exists(dbPath))
+        {
+            return [];
+        }
+
+        using var conn = OpenConnection(dbPath);
+        EnsureSchema(conn);
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = "SELECT PayloadJson, IsActive, Status FROM BatchSnapshots WHERE ProjectId = $projectId ORDER BY CreatedAtUtc ASC;";
+        cmd.Parameters.AddWithValue("$projectId", projectId.ToString());
+
+        var result = new List<BatchSnapshotRecord>();
+        using SqliteDataReader reader = cmd.ExecuteReader();
+        while (reader.Read())
+        {
+            BatchSnapshotRecord? snap = JsonSerializer.Deserialize<BatchSnapshotRecord>(reader.GetString(0), JsonOptions);
+            if (snap is not null)
+            {
+                bool isActive = reader.GetInt32(1) != 0;
+                BatchSnapshotStatus status = Enum.TryParse<BatchSnapshotStatus>(reader.GetString(2), ignoreCase: true, out var st)
+                    ? st
+                    : snap.Status;
+                result.Add(snap with { IsActive = isActive, Status = status });
+            }
+        }
+        return result;
+    }
+
+    public void SavePricingPolicy(PricingPolicyVersion policy, IEnumerable<AuditEventRecord> audits)
+    {
+        ArgumentNullException.ThrowIfNull(policy);
+        ArgumentNullException.ThrowIfNull(audits);
+        string dbPath = ResolveDbPath(policy.ProjectId);
+        using var conn = OpenConnection(dbPath);
+        EnsureSchema(conn);
+
+        using SqliteTransaction tx = conn.BeginTransaction();
+        using (var cmd = conn.CreateCommand())
+        {
+            cmd.Transaction = tx;
+            cmd.CommandText =
+                """
+                INSERT INTO PricingPolicies (
+                    Id, ProjectId, PolicyVersion, Currency, IsClientConfirmed, ConfirmedBy, ConfirmedAtUtc, PayloadJson)
+                VALUES (
+                    $id, $projectId, $policyVersion, $currency, $confirmed, $confirmedBy, $confirmedAt, $payload)
+                ON CONFLICT(Id) DO UPDATE SET
+                    PolicyVersion = excluded.PolicyVersion,
+                    Currency = excluded.Currency,
+                    IsClientConfirmed = excluded.IsClientConfirmed,
+                    ConfirmedBy = excluded.ConfirmedBy,
+                    ConfirmedAtUtc = excluded.ConfirmedAtUtc,
+                    PayloadJson = excluded.PayloadJson;
+                """;
+            cmd.Parameters.AddWithValue("$id", policy.PolicyId.ToString());
+            cmd.Parameters.AddWithValue("$projectId", policy.ProjectId.ToString());
+            cmd.Parameters.AddWithValue("$policyVersion", policy.PolicyVersion);
+            cmd.Parameters.AddWithValue("$currency", policy.Currency);
+            cmd.Parameters.AddWithValue("$confirmed", policy.IsClientConfirmed ? 1 : 0);
+            cmd.Parameters.AddWithValue("$confirmedBy", policy.ConfirmedBy ?? (object)DBNull.Value);
+            cmd.Parameters.AddWithValue("$confirmedAt", policy.ConfirmedAtUtc?.ToString("O") ?? (object)DBNull.Value);
+            cmd.Parameters.AddWithValue("$payload", JsonSerializer.Serialize(policy, JsonOptions));
+            cmd.ExecuteNonQuery();
+        }
+        InsertMissingAuditEvents(conn, tx, audits);
+        tx.Commit();
+    }
+
+    public IReadOnlyList<PricingPolicyVersion> GetPricingPolicies(Guid projectId)
+    {
+        string dbPath = ResolveDbPath(projectId);
+        if (!File.Exists(dbPath))
+        {
+            return [];
+        }
+
+        using var conn = OpenConnection(dbPath);
+        EnsureSchema(conn);
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = "SELECT PayloadJson FROM PricingPolicies WHERE ProjectId = $projectId;";
+        cmd.Parameters.AddWithValue("$projectId", projectId.ToString());
+
+        var result = new List<PricingPolicyVersion>();
+        using SqliteDataReader reader = cmd.ExecuteReader();
+        while (reader.Read())
+        {
+            PricingPolicyVersion? p = JsonSerializer.Deserialize<PricingPolicyVersion>(reader.GetString(0), JsonOptions);
+            if (p is not null)
+            {
+                result.Add(p);
+            }
+        }
+        return result;
+    }
+
+    public void SavePricingLedger(BatchDiffPricingSummary ledger, IEnumerable<AuditEventRecord> audits)
+    {
+        ArgumentNullException.ThrowIfNull(ledger);
+        ArgumentNullException.ThrowIfNull(audits);
+        string dbPath = ResolveDbPath(ledger.ProjectId);
+        using var conn = OpenConnection(dbPath);
+        EnsureSchema(conn);
+
+        using SqliteTransaction tx = conn.BeginTransaction();
+        using (var cmd = conn.CreateCommand())
+        {
+            cmd.Transaction = tx;
+            cmd.CommandText =
+                """
+                INSERT INTO PricingLedgers (
+                    Id, ProjectId, BatchId, ParentBatchId, BaselineSnapshotId, PolicyVersion,
+                    Currency, TotalBillableAmount, PayloadJson, GeneratedAtUtc)
+                VALUES (
+                    $id, $projectId, $batchId, $parentBatchId, $baselineSnapshotId, $policyVersion,
+                    $currency, $total, $payload, $generatedAt)
+                ON CONFLICT(Id) DO UPDATE SET
+                    TotalBillableAmount = excluded.TotalBillableAmount,
+                    PayloadJson = excluded.PayloadJson,
+                    GeneratedAtUtc = excluded.GeneratedAtUtc;
+                """;
+            cmd.Parameters.AddWithValue("$id", ledger.LedgerId.ToString());
+            cmd.Parameters.AddWithValue("$projectId", ledger.ProjectId.ToString());
+            cmd.Parameters.AddWithValue("$batchId", ledger.BatchId.ToString());
+            cmd.Parameters.AddWithValue("$parentBatchId", ledger.ParentBatchId.ToString());
+            cmd.Parameters.AddWithValue("$baselineSnapshotId", ledger.BaselineSnapshotId.ToString());
+            cmd.Parameters.AddWithValue("$policyVersion", ledger.PolicyVersion);
+            cmd.Parameters.AddWithValue("$currency", ledger.Currency);
+            cmd.Parameters.AddWithValue("$total", ledger.TotalBillableAmount.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            cmd.Parameters.AddWithValue("$payload", JsonSerializer.Serialize(ledger, JsonOptions));
+            cmd.Parameters.AddWithValue("$generatedAt", ledger.GeneratedAtUtc.ToString("O"));
+            cmd.ExecuteNonQuery();
+        }
+
+        foreach (TraceablePricingLineItem item in ledger.LineItems)
+        {
+            using var itemCmd = conn.CreateCommand();
+            itemCmd.Transaction = tx;
+            itemCmd.CommandText =
+                """
+                INSERT INTO ChargeItems (
+                    Id, ProjectId, BatchId, DiffId, Category, Unit, Quantity, Rate, Amount,
+                    Currency, PolicyVersion, BaselineSnapshotId, PayloadJson)
+                VALUES (
+                    $id, $projectId, $batchId, $diffId, $category, $unit, $qty, $rate, $amount,
+                    $currency, $policyVersion, $baselineSnapshotId, $payload)
+                ON CONFLICT(BatchId, DiffId, PolicyVersion) DO UPDATE SET
+                    Category = excluded.Category,
+                    Quantity = excluded.Quantity,
+                    Rate = excluded.Rate,
+                    Amount = excluded.Amount,
+                    PayloadJson = excluded.PayloadJson;
+                """;
+            itemCmd.Parameters.AddWithValue("$id", item.ChargeItemId.ToString());
+            itemCmd.Parameters.AddWithValue("$projectId", item.ProjectId.ToString());
+            itemCmd.Parameters.AddWithValue("$batchId", item.BatchId.ToString());
+            itemCmd.Parameters.AddWithValue("$diffId", item.DiffId.ToString());
+            itemCmd.Parameters.AddWithValue("$category", item.Category.ToString());
+            itemCmd.Parameters.AddWithValue("$unit", item.Unit);
+            itemCmd.Parameters.AddWithValue("$qty", item.Quantity.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            itemCmd.Parameters.AddWithValue("$rate", item.Rate.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            itemCmd.Parameters.AddWithValue("$amount", item.Amount.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            itemCmd.Parameters.AddWithValue("$currency", item.Currency);
+            itemCmd.Parameters.AddWithValue("$policyVersion", item.PolicyVersion);
+            itemCmd.Parameters.AddWithValue("$baselineSnapshotId", item.BaselineSnapshotId.ToString());
+            itemCmd.Parameters.AddWithValue("$payload", JsonSerializer.Serialize(item, JsonOptions));
+            itemCmd.ExecuteNonQuery();
+        }
+
+        InsertMissingAuditEvents(conn, tx, audits);
+        tx.Commit();
+    }
+
+    public IReadOnlyList<BatchDiffPricingSummary> GetPricingLedgers(Guid projectId)
+    {
+        string dbPath = ResolveDbPath(projectId);
+        if (!File.Exists(dbPath))
+        {
+            return [];
+        }
+
+        using var conn = OpenConnection(dbPath);
+        EnsureSchema(conn);
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = "SELECT PayloadJson FROM PricingLedgers WHERE ProjectId = $projectId ORDER BY GeneratedAtUtc ASC;";
+        cmd.Parameters.AddWithValue("$projectId", projectId.ToString());
+
+        var result = new List<BatchDiffPricingSummary>();
+        using SqliteDataReader reader = cmd.ExecuteReader();
+        while (reader.Read())
+        {
+            BatchDiffPricingSummary? ledger = JsonSerializer.Deserialize<BatchDiffPricingSummary>(reader.GetString(0), JsonOptions);
+            if (ledger is not null)
+            {
+                result.Add(ledger);
+            }
+        }
+        return result;
+    }
+
+    public void SaveSnapshotRollback(
+        SnapshotRollbackRecord rollback,
+        BatchSnapshotRecord restoredSnapshot,
+        BatchSnapshotRecord? deactivatedSnapshot,
+        BatchLineageRecord? updatedBatch,
+        IEnumerable<AuditEventRecord> audits)
+    {
+        ArgumentNullException.ThrowIfNull(rollback);
+        ArgumentNullException.ThrowIfNull(restoredSnapshot);
+        ArgumentNullException.ThrowIfNull(audits);
+        string dbPath = ResolveDbPath(rollback.ProjectId);
+        using var conn = OpenConnection(dbPath);
+        EnsureSchema(conn);
+
+        using SqliteTransaction tx = conn.BeginTransaction();
+
+        using (var clearActive = conn.CreateCommand())
+        {
+            clearActive.Transaction = tx;
+            clearActive.CommandText = "UPDATE BatchSnapshots SET IsActive = 0 WHERE ProjectId = $projectId;";
+            clearActive.Parameters.AddWithValue("$projectId", rollback.ProjectId.ToString());
+            clearActive.ExecuteNonQuery();
+        }
+
+        if (deactivatedSnapshot is not null)
+        {
+            UpsertBatchSnapshot(conn, tx, deactivatedSnapshot);
+        }
+
+        UpsertBatchSnapshot(conn, tx, restoredSnapshot);
+
+        if (updatedBatch is not null)
+        {
+            UpsertBatchLineage(conn, tx, updatedBatch);
+        }
+
+        using (var rbCmd = conn.CreateCommand())
+        {
+            rbCmd.Transaction = tx;
+            rbCmd.CommandText =
+                """
+                INSERT INTO SnapshotRollbacks (
+                    Id, ProjectId, BatchId, FromSnapshotId, RestoredSnapshotId, Actor, Reason,
+                    BeforeStateHash, AfterStateHash, PayloadJson, RolledBackAtUtc)
+                VALUES (
+                    $id, $projectId, $batchId, $fromId, $restoredId, $actor, $reason,
+                    $beforeHash, $afterHash, $payload, $rolledBackAt);
+                """;
+            rbCmd.Parameters.AddWithValue("$id", rollback.RollbackId.ToString());
+            rbCmd.Parameters.AddWithValue("$projectId", rollback.ProjectId.ToString());
+            rbCmd.Parameters.AddWithValue("$batchId", rollback.BatchId?.ToString() ?? (object)DBNull.Value);
+            rbCmd.Parameters.AddWithValue("$fromId", rollback.FromSnapshotId.ToString());
+            rbCmd.Parameters.AddWithValue("$restoredId", rollback.RestoredSnapshotId.ToString());
+            rbCmd.Parameters.AddWithValue("$actor", rollback.Actor);
+            rbCmd.Parameters.AddWithValue("$reason", rollback.Reason);
+            rbCmd.Parameters.AddWithValue("$beforeHash", rollback.BeforeStateHash);
+            rbCmd.Parameters.AddWithValue("$afterHash", rollback.AfterStateHash);
+            rbCmd.Parameters.AddWithValue("$payload", JsonSerializer.Serialize(rollback, JsonOptions));
+            rbCmd.Parameters.AddWithValue("$rolledBackAt", rollback.RolledBackAtUtc.ToString("O"));
+            rbCmd.ExecuteNonQuery();
+        }
+
+        InsertMissingAuditEvents(conn, tx, audits);
+        tx.Commit();
+    }
+
+    public IReadOnlyList<SnapshotRollbackRecord> GetSnapshotRollbacks(Guid projectId)
+    {
+        string dbPath = ResolveDbPath(projectId);
+        if (!File.Exists(dbPath))
+        {
+            return [];
+        }
+
+        using var conn = OpenConnection(dbPath);
+        EnsureSchema(conn);
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = "SELECT PayloadJson FROM SnapshotRollbacks WHERE ProjectId = $projectId ORDER BY RolledBackAtUtc ASC;";
+        cmd.Parameters.AddWithValue("$projectId", projectId.ToString());
+
+        var result = new List<SnapshotRollbackRecord>();
+        using SqliteDataReader reader = cmd.ExecuteReader();
+        while (reader.Read())
+        {
+            SnapshotRollbackRecord? rb = JsonSerializer.Deserialize<SnapshotRollbackRecord>(reader.GetString(0), JsonOptions);
+            if (rb is not null)
+            {
+                result.Add(rb);
+            }
+        }
+        return result;
+    }
+
+    private static void UpsertBatchLineage(SqliteConnection conn, SqliteTransaction tx, BatchLineageRecord batch)
+    {
+        using var cmd = conn.CreateCommand();
+        cmd.Transaction = tx;
+        cmd.CommandText =
+            """
+            INSERT INTO Batches (
+                Id, ProjectId, ParentBatchId, BaselineVersionId, BaselineSnapshotId, BatchName, Status, CreatedAtUtc, CreatedBy)
+            VALUES (
+                $id, $projectId, $parentBatchId, $baselineVersionId, $baselineSnapshotId, $batchName, $status, $createdAt, $createdBy)
+            ON CONFLICT(Id) DO UPDATE SET
+                ParentBatchId = excluded.ParentBatchId,
+                BaselineVersionId = excluded.BaselineVersionId,
+                BaselineSnapshotId = excluded.BaselineSnapshotId,
+                BatchName = excluded.BatchName,
+                Status = excluded.Status;
+            """;
+        cmd.Parameters.AddWithValue("$id", batch.BatchId.ToString());
+        cmd.Parameters.AddWithValue("$projectId", batch.ProjectId.ToString());
+        cmd.Parameters.AddWithValue("$parentBatchId", batch.ParentBatchId?.ToString() ?? (object)DBNull.Value);
+        cmd.Parameters.AddWithValue("$baselineVersionId", batch.BaselineVersionId?.ToString() ?? (object)DBNull.Value);
+        cmd.Parameters.AddWithValue("$baselineSnapshotId", batch.BaselineSnapshotId?.ToString() ?? (object)DBNull.Value);
+        cmd.Parameters.AddWithValue("$batchName", batch.BatchName);
+        cmd.Parameters.AddWithValue("$status", batch.Status.ToString());
+        cmd.Parameters.AddWithValue("$createdAt", batch.CreatedAtUtc.ToString("O"));
+        cmd.Parameters.AddWithValue("$createdBy", batch.CreatedBy);
+        cmd.ExecuteNonQuery();
+    }
+
+    private static void UpsertBatchSnapshot(SqliteConnection conn, SqliteTransaction tx, BatchSnapshotRecord snapshot)
+    {
+        using var cmd = conn.CreateCommand();
+        cmd.Transaction = tx;
+        cmd.CommandText =
+            """
+            INSERT INTO BatchSnapshots (
+                Id, ProjectId, BatchId, ParentBatchId, BaselineSnapshotId, BatchName, SnapshotLabel,
+                Status, IsExplicitlyAccepted, ContainsUnacceptedRevisions, IsActive, StateSha256, PayloadJson, CreatedAtUtc)
+            VALUES (
+                $id, $projectId, $batchId, $parentBatchId, $baselineSnapshotId, $batchName, $snapshotLabel,
+                $status, $accepted, $unacceptedRevs, $isActive, $stateSha, $payload, $createdAt)
+            ON CONFLICT(Id) DO UPDATE SET
+                Status = excluded.Status,
+                IsExplicitlyAccepted = excluded.IsExplicitlyAccepted,
+                ContainsUnacceptedRevisions = excluded.ContainsUnacceptedRevisions,
+                IsActive = excluded.IsActive,
+                StateSha256 = excluded.StateSha256,
+                PayloadJson = excluded.PayloadJson;
+            """;
+        cmd.Parameters.AddWithValue("$id", snapshot.SnapshotId.ToString());
+        cmd.Parameters.AddWithValue("$projectId", snapshot.ProjectId.ToString());
+        cmd.Parameters.AddWithValue("$batchId", snapshot.BatchId.ToString());
+        cmd.Parameters.AddWithValue("$parentBatchId", snapshot.ParentBatchId?.ToString() ?? (object)DBNull.Value);
+        cmd.Parameters.AddWithValue("$baselineSnapshotId", snapshot.BaselineSnapshotId?.ToString() ?? (object)DBNull.Value);
+        cmd.Parameters.AddWithValue("$batchName", snapshot.BatchName);
+        cmd.Parameters.AddWithValue("$snapshotLabel", snapshot.SnapshotLabel);
+        cmd.Parameters.AddWithValue("$status", snapshot.Status.ToString());
+        cmd.Parameters.AddWithValue("$accepted", snapshot.IsExplicitlyAccepted ? 1 : 0);
+        cmd.Parameters.AddWithValue("$unacceptedRevs", snapshot.ContainsUnacceptedRevisions ? 1 : 0);
+        cmd.Parameters.AddWithValue("$isActive", snapshot.IsActive ? 1 : 0);
+        cmd.Parameters.AddWithValue("$stateSha", snapshot.StateSha256);
+        cmd.Parameters.AddWithValue("$payload", JsonSerializer.Serialize(snapshot, JsonOptions));
+        cmd.Parameters.AddWithValue("$createdAt", snapshot.CreatedAtUtc.ToString("O"));
         cmd.ExecuteNonQuery();
     }
 }

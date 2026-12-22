@@ -21,7 +21,8 @@ public sealed record DesktopServices(
     NumericTableReviewUseCase NumericTableReviewUseCase,
     OpenXmlImageInventoryReader ImageReader,
     ImageReviewAndReplaceUseCase ImageReviewUseCase,
-    QaAndDeliveryBundleUseCase QaDeliveryUseCase);
+    QaAndDeliveryBundleUseCase QaDeliveryUseCase,
+    NextBatchReuseAndPricingUseCase BatchReusePricingUseCase);
 
 public static class DesktopServiceFactory
 {
@@ -65,6 +66,7 @@ public static class DesktopServiceFactory
         var imageReviewUseCase = new ImageReviewAndReplaceUseCase(hasher, imageReader, redlineApply);
         var qaDeliveryUseCase = new QaAndDeliveryBundleUseCase(
             hasher, safety, invReader, revProjector, redlineApply, trackedApply, tableReader);
+        var batchReusePricingUseCase = new NextBatchReuseAndPricingUseCase(hasher, revProjector);
 
         return new DesktopServices(
             hasher,
@@ -84,6 +86,7 @@ public static class DesktopServiceFactory
             numericTableReviewUseCase,
             imageReader,
             imageReviewUseCase,
-            qaDeliveryUseCase);
+            qaDeliveryUseCase,
+            batchReusePricingUseCase);
     }
 }
