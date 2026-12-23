@@ -26,6 +26,7 @@ public partial class App : System.Windows.Application
         string? trackedOut = null;
         string? bundleOut = null;
         string? wordTrace = null;
+        string? ledgerOut = null;
         string? workspaceDir = null;
         int width = 1280;
         int height = 840;
@@ -54,6 +55,7 @@ public partial class App : System.Windows.Application
                 case "--tracked-out": trackedOut = args[++i]; break;
                 case "--bundle-out": bundleOut = args[++i]; break;
                 case "--word-trace": wordTrace = args[++i]; break;
+                case "--ledger-out": ledgerOut = args[++i]; break;
                 case "--workspace": workspaceDir = args[++i]; break;
                 case "--width":
                     if (int.TryParse(args[++i], out int w) && w >= 640) width = w;
@@ -72,7 +74,14 @@ public partial class App : System.Windows.Application
         {
             try
             {
-                if (string.Equals(view, "delivery", StringComparison.OrdinalIgnoreCase))
+                if (string.Equals(view, "pricing", StringComparison.OrdinalIgnoreCase))
+                {
+                    string s08Dir = demoFixture ?? Path.Combine(AppContext.BaseDirectory, "tests", "fixtures", "synthetic", "s08-align");
+                    string ws = workspaceDir ?? Path.Combine(Path.GetTempPath(), $"deltacat-pricing-smoke-{Guid.NewGuid():N}");
+                    shellVm.LoadBatchPricingDemo(s08Dir, ws);
+                    shellVm.BatchReusePricingViewModel.ExportLedgerAndAuditJson(ledgerOut, reviewOut);
+                }
+                else if (string.Equals(view, "delivery", StringComparison.OrdinalIgnoreCase))
                 {
                     string p009Dir = demoFixture ?? Path.Combine(AppContext.BaseDirectory, "tests", "fixtures", "synthetic", "p0-009");
                     string ws = workspaceDir ?? Path.Combine(Path.GetTempPath(), $"deltacat-delivery-smoke-{Guid.NewGuid():N}");
